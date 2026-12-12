@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-critters-container>
+  <head>
+    <meta charset="utf-8">
+    <meta name="google-adsense-account" content="ca-pub-4951849890377415">
+    <title>RO Calculator - zalimjoke</title>
+    <base href="./">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link id="theme-css" rel="stylesheet" type="text/css" href="assets/layout/styles/theme/vela-green/theme.css">
+    <script>
+      // Apply the saved display mode before the application renders any images.
+      try {
+        if (localStorage.getItem('minimalMode') === 'true') {
+          document.documentElement.classList.add('minimal-mode');
+          const minimalTheme = document.createElement('link');
+          minimalTheme.id = 'minimal-theme-css';
+          minimalTheme.rel = 'stylesheet';
+          minimalTheme.href = 'assets/minimal-theme/theme.css';
+          document.head.appendChild(minimalTheme);
+        }
+      } catch (_) {}
+    </script>
+    <script>
+      if (!document.documentElement.classList.contains('minimal-mode')) {
+        const ads = document.createElement('script');
+        ads.async = true;
+        ads.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1347571462452425';
+        ads.crossOrigin = 'anonymous';
+        document.head.appendChild(ads);
+      }
+    </script>
+  <style>@-webkit-keyframes p-fadein{0%{opacity:0}to{opacity:1}}@-webkit-keyframes p-icon-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0deg);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}*{box-sizing:border-box}html{height:100%;font-size:14px}body{font-family:var(--font-family);color:var(--text-color);background-color:var(--surface-ground);margin:0;padding:0;min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+</style><link rel="stylesheet" href="styles.PYQJLL7P.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js"><link rel="modulepreload" href="chunk-3PTS44TU.js"><link rel="modulepreload" href="chunk-IQZEYFR4.js"><link rel="modulepreload" href="chunk-36WVAQTV.js"><link rel="modulepreload" href="chunk-QDKH3UGX.js"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style></head>
+
+  <body>
+    <app-root></app-root>
+  <script src="polyfills.AFW2LLU2.js" type="module"></script><script src="scripts.4FWRIP5I.js" defer></script><script src="main.VGX2PA2L.js" type="module"></script></body>
+</html>
