@@ -31,13 +31,195 @@
       }
     </script>
   <style>@-webkit-keyframes p-fadein{0%{opacity:0}to{opacity:1}}@-webkit-keyframes p-icon-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0deg);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}*{box-sizing:border-box}html{height:100%;font-size:14px}body{font-family:var(--font-family);color:var(--text-color);background-color:var(--surface-ground);margin:0;padding:0;min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=484d12d4ae" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=484d12d4ae"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=484d12d4ae"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=484d12d4ae"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=484d12d4ae"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=484d12d4ae"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=484d12d4ae"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><script id="zj-auto-refresh">(function(){try{var v='484d12d4ae';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=dcdcf68a67" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=dcdcf68a67"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=dcdcf68a67"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=dcdcf68a67"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=dcdcf68a67"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=dcdcf68a67"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=dcdcf68a67"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
+ * Soft Morroc Twilight Desert Theme (แสงมนๆ สบายตา ไม่แย่งความเด่นตัวอักษร)
+ * Applies globally to both Local and GitHub Pages (dist/) builds.
+ * ============================================================================ */
+
+:root {
+  --surface-a: #271f19 !important;
+  --surface-b: #1d1713 !important;
+  --surface-c: rgba(235, 198, 150, 0.04) !important;
+  --surface-d: #4c3c2e !important;
+  --surface-e: #271f19 !important;
+  --surface-f: #271f19 !important;
+  --surface-ground: #1c1612 !important;
+  --surface-section: rgba(34, 26, 21, 0.84) !important;
+  --surface-card: rgba(37, 29, 23, 0.84) !important;
+  --surface-overlay: #271f19 !important;
+  --surface-border: rgba(176, 138, 96, 0.28) !important;
+  --surface-hover: rgba(218, 174, 120, 0.09) !important;
+  --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+html,
+body {
+  background-color: #1a1410 !important;
+  color: #f0e6d8;
+}
+
+/* Soft Morroc desert backdrop (fixed, gently blurred & dimmed for comfort) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("assets/demo/images/morroc-bg.jpg") center center / cover no-repeat;
+  filter: blur(2.5px) brightness(0.38) saturate(0.72);
+  transform: scale(1.03);
+}
+
+/* Rounded twilight amber glow + warm sandstone vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 15%,
+    rgba(204, 152, 96, 0.12) 0%,
+    rgba(26, 20, 16, 0.68) 58%,
+    rgba(16, 12, 10, 0.88) 100%
+  );
+}
+
+app-root,
+.layout-wrapper,
+.layout-main-container,
+.layout-main {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+/* Main Cards, Panels & Accordions */
+.card,
+.p-panel .p-panel-content,
+.p-panel .p-panel-header,
+.p-accordion .p-accordion-content {
+  background: rgba(34, 26, 21, 0.80) !important;
+  border-color: rgba(176, 138, 96, 0.24) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.p-accordion .p-accordion-header .p-accordion-header-link {
+  background: rgba(54, 41, 32, 0.88) !important;
+  border-color: rgba(176, 138, 96, 0.28) !important;
+  color: #efe4d4 !important;
+}
+
+.p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link,
+.p-accordion .p-accordion-header .p-accordion-header-link:hover {
+  background: rgba(74, 55, 41, 0.92) !important;
+  border-color: rgba(204, 158, 104, 0.42) !important;
+  color: #f8efe2 !important;
+}
+
+/* Form Inputs & Dropdown Controls */
+.p-dropdown,
+.p-cascadeselect,
+.p-inputtext,
+.p-multiselect,
+.p-inputnumber-input {
+  background: rgba(26, 20, 16, 0.86) !important;
+  border-color: rgba(166, 130, 90, 0.32) !important;
+  color: #f3eadc !important;
+}
+
+.p-dropdown:not(.p-disabled):hover,
+.p-cascadeselect:not(.p-disabled):hover,
+.p-inputtext:enabled:hover,
+.p-multiselect:not(.p-disabled):hover {
+  border-color: rgba(206, 162, 108, 0.50) !important;
+}
+
+.p-dropdown:not(.p-disabled).p-focus,
+.p-cascadeselect:not(.p-disabled).p-focus,
+.p-inputtext:enabled:focus,
+.p-multiselect:not(.p-disabled).p-focus {
+  border-color: rgba(218, 172, 114, 0.65) !important;
+  box-shadow: 0 0 0 0.15rem rgba(218, 172, 114, 0.18) !important;
+}
+
+/* Tables & Dividers */
+.p-datatable .p-datatable-thead > tr > th,
+.p-datatable .p-datatable-tbody > tr {
+  background: rgba(31, 24, 19, 0.78) !important;
+  border-color: rgba(176, 138, 96, 0.22) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr:nth-child(even) {
+  background: rgba(41, 31, 24, 0.72) !important;
+}
+
+.p-divider.p-divider-horizontal::before {
+  border-top-color: rgba(176, 138, 96, 0.24) !important;
+}
+
+/* Opaque Popups, Overlays, Dialogs & Tooltips (zero bleed-through) */
+.p-dropdown-panel,
+.p-cascadeselect-panel,
+.p-multiselect-panel,
+.p-dialog,
+.p-dialog .p-dialog-header,
+.p-dialog .p-dialog-content,
+.p-dialog .p-dialog-footer,
+.p-overlaypanel,
+.p-tooltip .p-tooltip-text,
+.p-menu {
+  background: #261d17 !important;
+  border-color: rgba(188, 146, 98, 0.38) !important;
+}
+
+.p-dropdown-panel .p-dropdown-header,
+.p-multiselect-panel .p-multiselect-header {
+  background: #2e231b !important;
+  border-bottom-color: rgba(176, 138, 96, 0.28) !important;
+}
+
+/* Harmonize RO Alt+Q Outer Shell with Morroc Twilight (keep inner RO windows untouched) */
+#ro-altq-root .roq-shell {
+  background: linear-gradient(180deg, rgba(38, 29, 23, 0.88), rgba(24, 18, 14, 0.93)) !important;
+  border-color: rgba(176, 138, 96, 0.34) !important;
+}
+
+#ro-altq-root .roq-banner {
+  color: #f0e4d2 !important;
+  border-bottom-color: rgba(214, 174, 122, 0.16) !important;
+}
+
+#ro-altq-root .roq-banner-pill {
+  background: rgba(94, 65, 42, 0.75) !important;
+  color: #f4d6a8 !important;
+  border-color: rgba(204, 158, 102, 0.45) !important;
+}
+
+#ro-altq-root .roq-topbtn {
+  background: #2b211a !important;
+  color: #efe2cf !important;
+  border-color: rgba(176, 138, 96, 0.38) !important;
+}
+
+#ro-altq-root .roq-topbtn:hover {
+  background: #3a2c22 !important;
+  border-color: rgba(218, 172, 114, 0.60) !important;
+}
+
+#ro-altq-root .roq-topbtn.active {
+  background: #5c4028 !important;
+  border-color: rgba(226, 180, 120, 0.75) !important;
+  color: #fff6e8 !important;
+}
+</style><script id="zj-auto-refresh">(function(){try{var v='dcdcf68a67';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <script id="data-cache-buster">(function(){var v='4730d871',re=/assets\/demo\/data\/[^?#]+\.json$/i;var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==='string'&&re.test(u))u+='?v='+v;return xo.apply(this,[m,u].concat([].slice.call(arguments,2)));};if(window.fetch){var wf=window.fetch;window.fetch=function(i,n){if(typeof i==='string'&&re.test(i))i+='?v='+v;return wf.call(this,i,n);};}})();</script>
 </head>
 
   <body>
     <app-root></app-root>
-  <script src="polyfills.AFW2LLU2.js?v=484d12d4ae" type="module"></script><script src="scripts.4FWRIP5I.js?v=484d12d4ae" defer></script><script src="main.VGX2PA2L.js?v=484d12d4ae" type="module"></script><script id="ro-altq-ui-script">(function () {
+  <script src="polyfills.AFW2LLU2.js?v=dcdcf68a67" type="module"></script><script src="scripts.4FWRIP5I.js?v=dcdcf68a67" defer></script><script src="main.VGX2PA2L.js?v=dcdcf68a67" type="module"></script><script id="ro-altq-ui-script">(function () {
   'use strict';
 
   var ROOT_ID = 'ro-altq-root';
