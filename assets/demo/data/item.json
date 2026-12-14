@@ -313096,6 +313096,45 @@
                                                           ]
                              }
               },
+    "27390":  {
+                  "id":  27390,
+                  "aegisName":  "S_Wolf_Card_E",
+                  "name":  "Wolf Lugenburg Card",
+                  "unidName":  "Wolf Lugenburg Card",
+                  "resName":  "이름없는카드",
+                  "description":  "เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูเผ่า Insect 15%\nเมื่อใช้ร่วมกับ Poe Richard Card,\nATK +5%, MATK +5% และเพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูขนาดกลาง 5%\nประเภท : ^777777Card^000000\nใช้กับ : ^777777Weapon^000000\nน้ำหนัก : ^7777771^000000",
+                  "slots":  0,
+                  "itemTypeId":  6,
+                  "itemSubTypeId":  0,
+                  "itemLevel":  null,
+                  "attack":  null,
+                  "defense":  null,
+                  "weight":  1,
+                  "requiredLevel":  null,
+                  "location":  null,
+                  "compositionPos":  0,
+                  "cardPrefix":  "of Wolfe Lugenburg",
+                  "script":  {
+                                 "p_race_insect":  [
+                                                       "15"
+                                                   ],
+                                 "m_race_insect":  [
+                                                       "15"
+                                                   ],
+                                 "atkPercent":  [
+                                                    "EQUIP[Poe Richard Card]===5"
+                                                ],
+                                 "matkPercent":  [
+                                                     "EQUIP[Poe Richard Card]===5"
+                                                 ],
+                                 "p_size_m":  [
+                                                  "EQUIP[Poe Richard Card]===5"
+                                              ],
+                                 "m_size_m":  [
+                                                  "EQUIP[Poe Richard Card]===5"
+                                              ]
+                             }
+              },
     "28022":  {
                   "id":  28022,
                   "aegisName":  "Infiltrator_IL",
