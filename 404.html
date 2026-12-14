@@ -36,5 +36,1056 @@
 
   <body>
     <app-root></app-root>
-  <script src="polyfills.AFW2LLU2.js" type="module"></script><script src="scripts.4FWRIP5I.js" defer></script><script src="main.VGX2PA2L.js" type="module"></script></body>
+  <script src="polyfills.AFW2LLU2.js" type="module"></script><script src="scripts.4FWRIP5I.js" defer></script><script src="main.VGX2PA2L.js" type="module"></script><script id="ro-altq-ui-script">(function () {
+  'use strict';
+
+  var ROOT_ID = 'ro-altq-root';
+  var STYLE_ID = 'ro-altq-style';
+
+  var state = {
+    comp: null,
+    rafId: 0,
+    statusCollapsed: false,
+    advCollapsed: false,
+    equipShown: true,
+    activeTab: 'general',
+    showEquipStatus: true,
+    selectedSlotKey: null,
+    selectedSubItemId: null,
+    panelHidden: false
+  };
+
+  function esc(v) {
+    if (v === null || v === undefined) return '';
+    return String(v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function num(v, d) {
+    var n = Number(v);
+    return Number.isFinite(n) ? n : (d || 0);
+  }
+
+  function fmt(v) {
+    return num(v, 0).toLocaleString('en-US');
+  }
+
+  function fmtSigned(v, suffix) {
+    var n = num(v, 0);
+    return (n >= 0 ? '+' : '') + fmt(n) + (suffix || '');
+  }
+
+  function cap(s) {
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  function nextStatCost(baseVal) {
+    var v = num(baseVal, 1);
+    if (v >= 130) return 0;
+    if (v >= 100) return 4 * Math.floor((v - 100) / 5) + 16;
+    if (v < 1) return 2;
+    return Math.floor((v - 1) / 10) + 2;
+  }
+
+  function nextTraitCost(baseVal) {
+    return num(baseVal, 0) >= 100 ? 0 : 1;
+  }
+
+  function injectStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+    var css = [
+      '#' + ROOT_ID + '{margin:18px auto 10px;max-width:100%;font-family:"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;font-size:13px;color:#0d0d0d;user-select:none;-webkit-font-smoothing:subpixel-antialiased;text-rendering:optimizeLegibility;}',
+      '#' + ROOT_ID + ' *,#ro-altq-root *::before,#ro-altq-root *::after{box-sizing:border-box;}',
+      '.roq-shell{background:linear-gradient(180deg,rgba(19,26,37,.92),rgba(13,18,26,.96));border:1px solid #2b384d;border-radius:10px;padding:12px 14px 16px;box-shadow:0 8px 26px rgba(0,0,0,.45);}',
+      '.roq-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08);color:#e4edf9;}',
+      '.roq-banner-title{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;letter-spacing:.2px;}',
+      '.roq-banner-pill{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#1f3b5b;color:#99d7ff;border:1px solid #325a85;font-weight:600;}',
+      '.roq-banner-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}',
+      '.roq-topbtn{background:#1d2738;color:#e3ecfa;border:1px solid #3a4c68;border-radius:5px;padding:4px 11px;font-size:12.5px;font-family:inherit;font-weight:600;cursor:pointer;}',
+      '.roq-topbtn:hover{background:#28364d;border-color:#5a77a3;}',
+      '.roq-topbtn.active{background:#234366;border-color:#5ea8e6;color:#fff;}',
+      '.roq-stage{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:12px;overflow-x:auto;padding-bottom:4px;}',
+      '.roq-left-col{width:380px;flex:0 0 380px;display:flex;flex-direction:column;gap:3px;}',
+      '.roq-right-col{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:12px;flex:0 0 auto;}',
+      '.roq-win{background:#ffffff;border:1px solid #6b6b6b;border-radius:5px 5px 2px 2px;box-shadow:inset 1px 1px 0 #fff,2px 3px 8px rgba(0,0,0,.38);overflow:hidden;}',
+      '.roq-titlebar{height:24px;padding:0 7px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#fdf5f4 0%,#ecd9d6 48%,#dfc3bf 52%,#f4e6e4 100%);border-bottom:1px solid #9d8b89;font-size:13px;font-weight:700;color:#111;}',
+      '.roq-tb-left{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+      '.roq-dot{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffb6c1,#b05060);border:1px solid #8a3a48;flex:0 0 auto;}',
+      '.roq-winbtn{width:16px;height:16px;line-height:14px;text-align:center;font-size:12px;font-weight:700;background:linear-gradient(180deg,#fff,#dadada);border:1px solid #888;border-radius:2px;color:#222;cursor:pointer;padding:0;font-family:inherit;}',
+      '.roq-winbtn:hover{background:#f0f0f0;}',
+      '.roq-stat-grid{display:grid;grid-template-columns:130px 124px 1fr;background:#fff;}',
+      '.roq-stat-rows{border-right:1px solid #d4d4d4;padding:3px 4px;background:#fff;}',
+      '.roq-srow{display:flex;align-items:center;height:22px;gap:3px;}',
+      '.roq-srow-lbl{width:29px;font-weight:700;color:#1a2f5c;font-size:13px;flex:0 0 29px;}',
+      '.roq-srow-val{flex:1 1 auto;height:19px;line-height:17px;background:#efefef;border:1px solid #c2c2c2;border-top-color:#969696;padding:0 4px;text-align:center;font-size:12.5px;font-weight:600;color:#0b0b0b;white-space:nowrap;overflow:hidden;}',
+      '.roq-srow-cost{width:24px;height:19px;line-height:17px;background:#efefef;border:1px solid #c2c2c2;border-top-color:#969696;text-align:right;padding:0 3px;font-size:12px;font-weight:600;color:#111;flex:0 0 24px;}',
+      '.roq-mid-rows,.roq-end-rows{padding:3px 5px;}',
+      '.roq-kv{display:flex;align-items:center;justify-content:space-between;height:22px;border-bottom:1px solid #ededed;gap:4px;font-size:12.5px;}',
+      '.roq-kv:last-child{border-bottom:none;}',
+      '.roq-kv-k{color:#1a2f5c;font-weight:700;white-space:nowrap;}',
+      '.roq-kv-v{color:#0b0b0b;font-weight:600;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}',
+      '.roq-subfoot{grid-column:2 / 4;border-top:1px solid #d4d4d4;padding:2px 5px;background:#fafafa;}',
+      '.roq-subfoot .roq-kv{height:21px;}',
+      '.roq-guild-val{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#15284e;font-weight:700;}',
+      /* Tabs */
+      '.roq-tabs{display:flex;align-items:flex-end;gap:2px;padding:4px 4px 0;background:linear-gradient(180deg,#e9e5df,#ddd7cf);border-bottom:1px solid #9e9a95;}',
+      '.roq-tab{flex:1 1 0;height:23px;line-height:22px;text-align:center;font-size:12.5px;font-weight:500;color:#333;background:linear-gradient(180deg,#f2efea,#dcd7cf);border:1px solid #9e9a95;border-bottom:none;border-radius:4px 4px 0 0;cursor:pointer;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+      '.roq-tab.active{background:#fff;color:#000;font-weight:700;height:24px;margin-bottom:-1px;padding-bottom:1px;border-color:#7f7a74;}',
+      '.roq-eq-body{background:#fff;padding:5px 5px 3px;position:relative;}',
+      '.roq-eq-general{display:grid;grid-template-columns:1fr 94px 1fr;gap:3px;min-height:220px;align-items:stretch;}',
+      '.roq-slot-col{display:flex;flex-direction:column;justify-content:space-between;gap:2px;}',
+      '.roq-slot{position:relative;display:flex;align-items:center;gap:5px;height:40px;padding:2px 4px;border-bottom:1px solid #e6e2dc;cursor:pointer;border-radius:3px;transition:background .1s;}',
+      '.roq-slot:hover{background:#f2f6ff;}',
+      '.roq-slot.selected{background:#e4edff;outline:1px solid #6b93d6;}',
+      '.roq-slot.right{flex-direction:row-reverse;text-align:right;}',
+      '.roq-slot-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:rgba(196,155,155,.55);pointer-events:none;letter-spacing:.4px;}',
+      '.roq-slot:not(.empty) .roq-slot-wm{display:none;}',
+      '.roq-eq-special .roq-slot.empty .roq-slot-iconbox{background:#e2e6f7;border-radius:3px;}',
+      '.roq-slot-iconbox{position:relative;width:30px;height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;z-index:1;}',
+      '.roq-slot-iconbox img{max-width:28px;max-height:28px;image-rendering:pixelated;display:block;}',
+      '.roq-stone-strip{display:inline-flex;align-items:center;gap:2px;margin-right:3px;vertical-align:middle;}',
+      '.roq-stone-strip img{width:17px;height:17px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;}',
+      '.roq-center-mini-chips{display:flex;flex-direction:column;gap:2px;width:88px;margin-top:4px;}',
+      '.roq-mini-chip{font-size:10px;font-weight:600;background:#eef2fb;border:1px solid #b8c6e4;color:#1a2f5c;border-radius:3px;padding:1px 4px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;}',
+      '.roq-mini-chip:hover{background:#dce6fb;}',
+      '.roq-grade-tag{position:absolute;right:-2px;bottom:-1px;width:13px;height:13px;line-height:13px;border-radius:50%;font-size:10px;font-weight:700;text-align:center;color:#fff;border:1px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.4);}',
+      '.roq-grade-A{background:#665ac7;} .roq-grade-B{background:#4f81bd;} .roq-grade-C{background:#5e9e6d;} .roq-grade-D{background:#9e7d47;}',
+      '.roq-slot-name{position:relative;z-index:1;flex:1 1 auto;min-width:0;font-size:11.8px;font-weight:500;line-height:1.2;color:#111;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}',
+      '.roq-slot.empty .roq-slot-name{color:transparent;}',
+      '.roq-ammo-chip{position:absolute;left:2px;bottom:0;font-size:10px;font-weight:600;background:rgba(40,61,102,.92);color:#fff;padding:0 4px;border-radius:2px;z-index:2;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+      '.roq-center-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 62%,rgba(232,223,210,.55),transparent 72%);padding:3px;text-align:center;position:relative;}',
+      '.roq-char-img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));}',
+      '.roq-char-lv{font-size:11.5px;font-weight:700;color:#1a2f5c;margin-top:2px;line-height:1.2;}',
+      '.roq-char-job{font-size:11.5px;font-weight:600;color:#222;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+      '.roq-hpsp{width:86px;margin-top:5px;font-size:10.5px;text-align:left;}',
+      '.roq-bar-wrap{height:8px;background:#dedede;border:1px solid #8c8c8c;border-radius:1px;overflow:hidden;margin:1px 0 2px;position:relative;}',
+      '.roq-bar-hp{height:100%;width:100%;background:linear-gradient(180deg,#52d152,#279627);}',
+      '.roq-bar-sp{height:100%;width:100%;background:linear-gradient(180deg,#5aa7ff,#2b6cd4);}',
+      '.roq-hpsp-num{font-size:10.5px;color:#16243d;font-weight:700;text-align:center;white-space:nowrap;}',
+      '.roq-eq-footer{display:flex;align-items:center;justify-content:space-between;padding:4px 7px;background:#f7f5f2;border-top:1px solid #d9d4cd;font-size:12.5px;}',
+      '.roq-chk{display:flex;align-items:center;gap:6px;cursor:pointer;color:#111;font-weight:500;}',
+      '.roq-chk input{margin:0;cursor:pointer;transform:scale(1.1);}',
+      '.roq-mini-btns{display:flex;align-items:center;gap:5px;}',
+      '.roq-mini-btn{height:23px;padding:0 8px;border:1px solid #969089;background:linear-gradient(180deg,#fff,#e3ded8);border-radius:3px;font-size:11.5px;font-family:inherit;font-weight:600;color:#111;cursor:pointer;display:flex;align-items:center;gap:4px;}',
+      '.roq-mini-btn:hover{background:#f5f9ff;border-color:#5a7eb8;}',
+      '.roq-mini-btn.active{background:#dce8fb;border-color:#446db0;font-weight:700;}',
+      /* Special / Title / Damage tabs */
+      '.roq-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 7px;padding:3px;}',
+      '.roq-spec-sec{grid-column:1 / 3;font-size:11px;font-weight:700;color:#5a453e;background:#f4efe9;padding:2px 6px;border-radius:2px;margin-top:2px;}',
+      '.roq-info-table{padding:5px 7px;}',
+      '.roq-info-row{display:flex;justify-content:space-between;align-items:center;padding:4px 5px;border-bottom:1px solid #f0ece6;font-size:12.5px;}',
+      '.roq-info-row:nth-child(even){background:#faf8f5;}',
+      '.roq-info-k{color:#1a2f5c;font-weight:700;}',
+      '.roq-info-v{color:#111;font-weight:600;text-align:right;}',
+      '.roq-info-v.hi{color:#a81c1c;font-weight:700;}',
+      '.roq-info-v.blue{color:#0c3996;font-weight:700;}',
+      /* Equipment Status Window */
+      '.roq-eqstat-win{display:flex;flex-direction:column;width:420px;flex:0 0 420px;max-width:100%;}',
+      '.roq-eqstat-body{display:flex;flex:1 1 auto;min-height:0;align-items:stretch;background:#fff;}',
+      '.roq-vrail{width:26px;flex:0 0 26px;display:flex;flex-direction:column;align-items:stretch;background:#e6e2dc;border-right:1px solid #b5afa6;}',
+      '.roq-vtab{flex:0 0 auto;writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;font-size:12px;color:#000;font-weight:700;background:#fff;border-bottom:1px solid #b5afa6;padding:12px 0;}',
+      '.roq-eqstat-list{flex:1 1 auto;overflow-y:auto;padding:3px 0;}',
+      '.roq-eqstat-list::-webkit-scrollbar{width:10px;}',
+      '.roq-eqstat-list::-webkit-scrollbar-track{background:#f0ece6;border-left:1px solid #d6d0c7;}',
+      '.roq-eqstat-list::-webkit-scrollbar-thumb{background:#d4b6b1;border:1px solid #a88782;border-radius:2px;}',
+      '.roq-es-row{display:flex;align-items:flex-start;gap:9px;padding:3px 8px;min-height:23px;font-size:13px;background:#fff;}',
+      '.roq-es-row:nth-child(odd){background:#f8f6f2;}',
+      '.roq-es-val{min-width:74px;width:auto;flex:0 0 auto;text-align:right;font-weight:700;color:#0c3996;font-variant-numeric:tabular-nums;white-space:nowrap;}',
+      '.roq-es-lbl{flex:1 1 auto;color:#111;font-weight:500;white-space:normal;word-break:break-word;line-height:1.34;}',
+      /* Item Detail Card */
+      '.roq-item-win{width:348px;flex:0 0 348px;max-width:100%;}',
+      '.roq-subitem-win{border-color:#536b96;}',
+      '.roq-item-body{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:10px;background:#fff;min-height:306px;}',
+      '.roq-item-art{display:flex;flex-direction:column;align-items:center;gap:5px;}',
+      '.roq-item-artbox{width:76px;height:94px;border:1px solid #c9c3ba;border-radius:4px;background:radial-gradient(circle,#fff 25%,#ece7df 100%);display:flex;align-items:center;justify-content:center;position:relative;}',
+      '.roq-item-artbox img{max-width:58px;max-height:72px;image-rendering:pixelated;}',
+      '.roq-item-desc{max-height:310px;overflow-y:auto;font-size:13px;font-weight:500;line-height:1.48;color:#111;white-space:pre-wrap;word-break:break-word;padding-right:5px;border-left:1px solid #ece7df;padding-left:9px;}',
+      '.roq-item-desc::-webkit-scrollbar{width:9px;}',
+      '.roq-item-desc::-webkit-scrollbar-thumb{background:#d4b6b1;border:1px solid #a88782;}',
+      '.roq-item-meta{font-size:11.5px;color:#1a2f5c;margin-bottom:6px;padding-bottom:5px;border-bottom:1px dashed #d8d3cb;}',
+      '.roq-item-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;}',
+      '.roq-chip{font-size:11.5px;font-weight:600;background:#eef3fc;border:1px solid #bfd0ee;color:#153266;padding:1px 6px;border-radius:3px;}',
+      '.roq-chip.enc{background:#f2f8ef;border-color:#b8dcb0;color:#16521e;}',
+      '.roq-chip.opt{background:#fdf3ea;border-color:#ebd0b3;color:#733b0c;}',
+      '.roq-chip.clickable{cursor:pointer;transition:filter .1s,box-shadow .1s;}',
+      '.roq-chip.clickable:hover{filter:brightness(.94);box-shadow:0 0 0 1px rgba(43,92,184,.25);}',
+      '.roq-chip.clickable.active{outline:1px solid #2b5cb8;box-shadow:0 0 0 1px rgba(43,92,184,.3);font-weight:700;}',
+      '.roq-cardbar{display:flex;align-items:center;gap:5px;padding:5px 10px;background:#f7f4ef;border-top:1px solid #d5cfc7;font-size:11.5px;}',
+      '.roq-diamond{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:2px;background:#e5ddd7;border:1px solid #b8aca3;font-size:11px;color:#8e4b4b;}',
+      '.roq-diamond.filled{background:#c85a5a;border-color:#7c2b2b;color:#fff;cursor:pointer;}',
+      '.roq-diamond.filled:hover{filter:brightness(1.1);}',
+      '.roq-diamond.filled.active{outline:2px solid #2b5cb8;}',
+      '@media (max-width:900px){.roq-stage,.roq-right-col{flex-wrap:wrap;overflow-x:visible;}.roq-left-col,.roq-eqstat-win,.roq-item-win{width:100%;flex:1 1 100%;}.roq-eqstat-win{max-height:440px;}}'
+    ].join('\n');
+
+    var st = document.createElement('style');
+    st.id = STYLE_ID;
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function ensureRoot() {
+    var root = document.getElementById(ROOT_ID);
+    if (root) return root;
+    var host =
+      document.querySelector('app-ro-calculator') ||
+      document.querySelector('.layout-main') ||
+      document.body;
+    root = document.createElement('section');
+    root.id = ROOT_ID;
+    host.appendChild(root);
+    return root;
+  }
+
+  function buildOptionLabelMap(comp) {
+    if (comp.__roAltqOptMap) return comp.__roAltqOptMap;
+    var map = {};
+    var groups = comp.optionList || [];
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      var children = (g && g.items) || [];
+      for (var j = 0; j < children.length; j++) {
+        var it = children[j];
+        if (it && it.value !== undefined) {
+          map[String(it.value)] = it.label || it.value;
+        }
+      }
+    }
+    comp.__roAltqOptMap = map;
+    return map;
+  }
+
+  function getItemObj(comp, id) {
+    if (!id && id !== 0) return null;
+    if (comp.items && comp.items[id]) return comp.items[id];
+    return null;
+  }
+
+  function getItemName(comp, id) {
+    if (!id && id !== 0) return '';
+    if (typeof comp.getItemLabel === 'function') {
+      try {
+        var lbl = comp.getItemLabel(id);
+        if (lbl) return lbl;
+      } catch (e) {}
+    }
+    var obj = getItemObj(comp, id);
+    return (obj && (obj.name || obj.label)) || String(id);
+  }
+
+  var COSTUME_ENCHANT_MAP = {
+    costumeUpper: ['costumeEnchantUpper', 'costumeEnchantUpper2', 'costumeEnchantUpper3'],
+    costumeMiddle: ['costumeEnchantMiddle'],
+    costumeLower: ['costumeEnchantLower'],
+    costumeGarment: ['costumeEnchantGarment', 'costumeEnchantGarment2', 'costumeEnchantGarment4']
+  };
+
+  function getSlotDetails(comp, slotKey) {
+    var model = comp.model || {};
+    var effectiveKey = slotKey;
+    if (slotKey === 'shieldOrLeft') {
+      effectiveKey = model.shield ? 'shield' : (model.leftWeapon ? 'leftWeapon' : 'shield');
+    }
+    var itemId = model[effectiveKey];
+    var refine = num(model[effectiveKey + 'Refine'], 0);
+    var grade = model[effectiveKey + 'Grade'] || '';
+    var name = itemId ? getItemName(comp, itemId) : '';
+    var prefix = (refine > 0 ? '+' + refine + ' ' : '') + (grade ? '[' + grade + '] ' : '');
+    var displayName = itemId ? prefix + name : '';
+
+    var cards = [];
+    var cardFields = ['Card', 'Card1', 'Card2', 'Card3', 'Card4'];
+    for (var i = 0; i < cardFields.length; i++) {
+      var cid = model[effectiveKey + cardFields[i]];
+      if (cid) cards.push({ id: cid, name: getItemName(comp, cid) });
+    }
+
+    var enchants = [];
+    for (var e = 0; e <= 4; e++) {
+      var eid = model[effectiveKey + 'Enchant' + e];
+      if (eid) enchants.push({ id: eid, name: getItemName(comp, eid) });
+    }
+
+    var stoneFields = COSTUME_ENCHANT_MAP[effectiveKey] || [];
+    var costumeStones = [];
+    for (var sIdx = 0; sIdx < stoneFields.length; sIdx++) {
+      var sid = model[stoneFields[sIdx]];
+      if (sid) {
+        var sName = getItemName(comp, sid);
+        var sObj = getItemObj(comp, sid);
+        costumeStones.push({
+          id: sid,
+          name: sName,
+          description: (sObj && sObj.description) || ''
+        });
+        enchants.push({ id: sid, name: sName });
+      }
+    }
+
+    var extraStoneIds = [];
+    var isStoneFallback = false;
+    var itemObj = getItemObj(comp, itemId);
+    var description = (itemObj && itemObj.description) || '';
+
+    if (!itemId && costumeStones.length > 0) {
+      isStoneFallback = true;
+      itemId = costumeStones[0].id;
+      name = costumeStones.map(function (st) { return st.name; }).join(' / ');
+      displayName = name;
+      extraStoneIds = costumeStones.slice(1).map(function (st) { return st.id; });
+      description = costumeStones.map(function (st) {
+        return '^1B4F9C' + st.name + '^000000\n' + (st.description || '-');
+      }).join('\n------------------------------\n');
+    }
+
+    var options = [];
+    var optMap = buildOptionLabelMap(comp);
+    var numMap = comp.itemOptionNumber || {};
+    var rawOpts = model.rawOptionTxts || [];
+    var optKeyPrefixes = {
+      weapon: ['W_Left_1', 'W_Left_2', 'Weapon_1', 'Weapon_2', 'W_Right_1', 'W_Right_2'],
+      leftWeapon: ['W_Left_1', 'W_Left_2', 'A_Left_1', 'A_Left_2'],
+      headUpper: ['H_Upper_1', 'H_Upper_2', 'H_Upper_3'],
+      headMiddle: ['H_Mid_1', 'H_Mid_2', 'H_Mid_3'],
+      headLower: ['H_Low_1', 'H_Low_2', 'H_Low_3'],
+      armor: ['Armor_1', 'Armor_2', 'Armor_3'],
+      shield: ['Shield_1', 'Shield_2'],
+      garment: ['Garment_1', 'Garment_2'],
+      boot: ['Boot_1', 'Boot_2', 'Shoes_1', 'Shoes_2'],
+      accRight: ['A_Right_1', 'A_Right_2'],
+      accLeft: ['A_Left_1', 'A_Left_2'],
+      shadowWeapon: ['SD_Wp_1', 'SD_Wp_2'],
+      shadowArmor: ['SD_Ar_1', 'SD_Ar_2'],
+      shadowShield: ['SD_Sh_1', 'SD_Sh_2'],
+      shadowBoot: ['SD_B_1', 'SD_B_2'],
+      shadowEarring: ['SD_Ear_1', 'SD_Ear_2'],
+      shadowPendant: ['SD_Pan_1', 'SD_Pan_2']
+    };
+    var candidateKeys = optKeyPrefixes[effectiveKey] || [];
+    for (var k = 0; k < candidateKeys.length; k++) {
+      var idx = numMap[candidateKeys[k]];
+      if (idx !== undefined && rawOpts[idx]) {
+        var rawVal = rawOpts[idx];
+        options.push(optMap[String(rawVal)] || String(rawVal));
+      }
+    }
+
+    return {
+      slotKey: effectiveKey,
+      itemId: itemId,
+      extraStoneIds: extraStoneIds,
+      isStoneFallback: isStoneFallback,
+      refine: refine,
+      grade: grade,
+      name: name,
+      displayName: displayName,
+      cards: cards,
+      enchants: enchants,
+      options: options,
+      description: description
+    };
+  }
+
+  function renderRoDescription(raw) {
+    if (!raw) return '<span style="color:#777">ไม่มีรายละเอียดไอเท็ม</span>';
+    var normalized = String(raw)
+      .replace(/\\r\\n|\\n|\r\n|\r/g, '\n')
+      .replace(/\^([0-9A-Fa-f]{6})/g, function (_, hex) {
+        return '\u0001' + hex + '\u0002';
+      });
+    var parts = normalized.split('\u0001');
+    var out = '';
+    var currentColor = '';
+    for (var i = 0; i < parts.length; i++) {
+      var chunk = parts[i];
+      if (!chunk) continue;
+      var endHex = chunk.indexOf('\u0002');
+      var text = chunk;
+      if (endHex === 6) {
+        var hex = chunk.slice(0, 6);
+        text = chunk.slice(7);
+        currentColor = hex.toLowerCase() === '000000' ? '' : '#' + hex;
+      }
+      if (!text) continue;
+      if (currentColor) {
+        out += '<span style="color:' + esc(currentColor) + '">' + esc(text) + '</span>';
+      } else {
+        out += esc(text);
+      }
+    }
+    return out;
+  }
+
+  function getJobInfo(comp) {
+    var model = comp.model || {};
+    var charList = comp.characterList || [];
+    var found = null;
+    for (var i = 0; i < charList.length; i++) {
+      if (charList[i] && charList[i].value === model.class) {
+        found = charList[i];
+        break;
+      }
+    }
+    var icon = (found && found.icon) || (comp.selectedCharacter && comp.selectedCharacter.icon) || model.class || 4060;
+    var label = (found && found.label) || (comp.selectedCharacter && comp.selectedCharacter.className) || 'Novice';
+    return { icon: icon, label: label };
+  }
+
+  function getPresetLabel(comp) {
+    var sel = comp.selectedPreset;
+    if (!sel) return '';
+    if (typeof sel === 'object') return sel.label || sel.value || '';
+    var list = comp.preSets || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].value === sel) return list[i].label || sel;
+    }
+    return String(sel);
+  }
+
+  function renderSlotHtml(comp, slotDef, isRight) {
+    var d = getSlotDetails(comp, slotDef.key);
+    var isSelected = state.selectedSlotKey === slotDef.key;
+    var cls = 'roq-slot' + (isRight ? ' right' : '') + (d.itemId ? '' : ' empty') + (isSelected ? ' selected' : '');
+    var ammoBadge = '';
+    if (slotDef.key === 'weapon' && comp.model && comp.model.ammo) {
+      var ammoName = getItemName(comp, comp.model.ammo);
+      if (ammoName) {
+        ammoBadge = '<span class="roq-ammo-chip" title="' + esc(ammoName) + '">' + esc(ammoName) + '</span>';
+      }
+    }
+    var gradeHtml = d.grade
+      ? '<span class="roq-grade-tag roq-grade-' + esc(d.grade) + '">' + esc(d.grade) + '</span>'
+      : '';
+    var imgHtml = d.itemId
+      ? '<img src="assets/demo/images/items/' + esc(d.itemId) + '.png" alt="" onerror="this.style.display=\'none\'">'
+      : '';
+    var extraStonesHtml = '';
+    if (d.extraStoneIds && d.extraStoneIds.length > 0) {
+      extraStonesHtml =
+        '<span class="roq-stone-strip">' +
+        d.extraStoneIds.map(function (sid) {
+          return '<img src="assets/demo/images/items/' + esc(sid) + '.png" alt="" onerror="this.style.display=\'none\'">';
+        }).join('') +
+        '</span>';
+    }
+
+    return (
+      '<div class="' + cls + '" data-slot="' + esc(slotDef.key) + '" title="' + esc(d.displayName || slotDef.wm) + '">' +
+        '<div class="roq-slot-wm">' + esc(slotDef.wm) + '</div>' +
+        '<div class="roq-slot-iconbox">' + imgHtml + gradeHtml + '</div>' +
+        '<div class="roq-slot-name">' + extraStonesHtml + esc(d.displayName) + '</div>' +
+        ammoBadge +
+      '</div>'
+    );
+  }
+
+  function buildEquipStatusRows(comp) {
+    var ts = comp.totalSummary || {};
+    var dmg = ts.dmg || {};
+    var calc = ts.calc || {};
+    var out = [];
+
+    function pushRow(valNum, textVal, label) {
+      var n = num(valNum, 0);
+      if (n === 0) return;
+      out.push([textVal, label]);
+    }
+
+    var ELEMS = [
+      ['neutral', 'Neutral'],
+      ['water', 'Water'],
+      ['earth', 'Earth'],
+      ['fire', 'Fire'],
+      ['wind', 'Wind'],
+      ['poison', 'Poison'],
+      ['holy', 'Holy'],
+      ['dark', 'Shadow'],
+      ['ghost', 'Ghost'],
+      ['undead', 'Undead']
+    ];
+    var RACES = [
+      ['formless', 'Formless'],
+      ['undead', 'Undead'],
+      ['brute', 'Brute'],
+      ['plant', 'Plant'],
+      ['insect', 'Insect'],
+      ['fish', 'Fish'],
+      ['demon', 'Demon'],
+      ['demihuman', 'Demi-Human'],
+      ['angel', 'Angel'],
+      ['dragon', 'Dragon']
+    ];
+
+    /* 1. Core & Trait Stats */
+    pushRow(ts.str, fmtSigned(ts.str), 'STR');
+    pushRow(ts.agi, fmtSigned(ts.agi), 'AGI');
+    pushRow(ts.vit, fmtSigned(ts.vit), 'VIT');
+    pushRow(ts.int, fmtSigned(ts.int), 'INT');
+    pushRow(ts.dex, fmtSigned(ts.dex), 'DEX');
+    pushRow(ts.luk, fmtSigned(ts.luk), 'LUK');
+    pushRow(dmg.pAtk || ts.pAtk, fmtSigned(dmg.pAtk || ts.pAtk), 'P.ATK');
+    pushRow(dmg.sMatk || ts.sMatk, fmtSigned(dmg.sMatk || ts.sMatk), 'S.MATK');
+    pushRow(ts.res, fmtSigned(ts.res), 'RES');
+    pushRow(ts.mres, fmtSigned(ts.mres), 'MRES');
+    pushRow(ts.hplus, fmtSigned(ts.hplus), 'H.Plus');
+    pushRow(ts.cRate, fmtSigned(ts.cRate), 'C.Rate');
+    pushRow(ts.pow, fmtSigned(ts.pow), 'POW');
+    pushRow(ts.sta, fmtSigned(ts.sta), 'STA');
+    pushRow(ts.wis, fmtSigned(ts.wis), 'WIS');
+    pushRow(ts.spl, fmtSigned(ts.spl), 'SPL');
+    pushRow(ts.con, fmtSigned(ts.con), 'CON');
+    pushRow(ts.crt, fmtSigned(ts.crt), 'CRT');
+
+    /* 2. HP / SP / Combat / Cast */
+    pushRow(ts.hp, fmtSigned(ts.hp), 'MAXHP');
+    pushRow(ts.sp, fmtSigned(ts.sp), 'MAXSP');
+    pushRow(ts.hpPercent, fmtSigned(ts.hpPercent, '%'), 'MAXHP');
+    pushRow(ts.spPercent, fmtSigned(ts.spPercent, '%'), 'MAXSP');
+    pushRow(ts.hit, fmtSigned(ts.hit), 'HIT');
+    pushRow(ts.cri, fmtSigned(ts.cri), 'CRI');
+    pushRow(ts.flee, fmtSigned(ts.flee), 'FLEE');
+    pushRow(ts.aspd, fmtSigned(ts.aspd), 'ASPD');
+    pushRow(ts.aspdPercent, fmtSigned(ts.aspdPercent, '%'), 'ASPD');
+    pushRow(ts.perfectDodge, fmtSigned(ts.perfectDodge), 'Perfect Dodge');
+    pushRow(calc.totalPerfectHit, fmtSigned(calc.totalPerfectHit, '%'), 'Perfect Hit');
+    pushRow(ts.atkPercent, fmtSigned(ts.atkPercent, '%'), 'ATK');
+    pushRow(calc.totalEquipAtk || ts.atk, fmtSigned(calc.totalEquipAtk || ts.atk), 'ATK');
+    pushRow(ts.matkPercent, fmtSigned(ts.matkPercent, '%'), 'MATK');
+    pushRow(ts.matk, fmtSigned(ts.matk), 'MATK');
+    pushRow(ts.def, fmtSigned(ts.def), 'DEF');
+    pushRow(ts.mdef, fmtSigned(ts.mdef), 'MDEF');
+    pushRow(ts.vct, num(ts.vct, 0) + '%', 'ลดระยะเวลาร่ายแบบแปรผัน');
+    pushRow(ts.acd, num(ts.acd, 0) + '%', 'ลด Global Cooldown');
+    pushRow(ts.fct, num(ts.fct, 0) + ' วิ', 'ลดระยะเวลาร่ายแบบคงที่สกิล');
+    pushRow(ts.fctPercent, num(ts.fctPercent, 0) + '%', 'ลดระยะเวลาร่ายแบบคงที่');
+
+    /* 3. Physical Damage */
+    pushRow(ts.range, fmtSigned(ts.range, '%'), 'Damage ทางกายภาพระยะไกล');
+    pushRow(ts.melee, fmtSigned(ts.melee, '%'), 'Damage ทางกายภาพระยะใกล้');
+    pushRow(ts.criDmg, fmtSigned(ts.criDmg, '%'), 'Critical Damage');
+    pushRow(ts.hitDmg, fmtSigned(ts.hitDmg, '%'), 'Hit Physical');
+    pushRow(num(ts.p_size_all) + num(ts.p_size_s), fmtSigned(num(ts.p_size_all) + num(ts.p_size_s), '%'), 'Damage ทางกายภาพต่อศัตรูขนาดเล็ก');
+    pushRow(num(ts.p_size_all) + num(ts.p_size_m), fmtSigned(num(ts.p_size_all) + num(ts.p_size_m), '%'), 'Damage ทางกายภาพต่อศัตรูขนาดกลาง');
+    pushRow(num(ts.p_size_all) + num(ts.p_size_l), fmtSigned(num(ts.p_size_all) + num(ts.p_size_l), '%'), 'Damage ทางกายภาพต่อศัตรูขนาดใหญ่');
+    pushRow(num(ts.p_class_all) + num(ts.p_class_normal), fmtSigned(num(ts.p_class_all) + num(ts.p_class_normal), '%'), 'Damage ทางกายภาพต่อศัตรูประเภททั่วไป');
+    pushRow(num(ts.p_class_all) + num(ts.p_class_boss), fmtSigned(num(ts.p_class_all) + num(ts.p_class_boss), '%'), 'Damage ทางกายภาพต่อศัตรูประเภท Boss');
+    for (var pe = 0; pe < ELEMS.length; pe++) {
+      var pElemVal = num(ts.p_element_all) + num(ts['p_element_' + ELEMS[pe][0]]);
+      pushRow(pElemVal, fmtSigned(pElemVal, '%'), 'Damage ทางกายภาพต่อศัตรูธาตุ ' + ELEMS[pe][1]);
+    }
+    for (var pr = 0; pr < RACES.length; pr++) {
+      var pRaceVal = num(ts.p_race_all) + num(ts['p_race_' + RACES[pr][0]]);
+      pushRow(pRaceVal, fmtSigned(pRaceVal, '%'), 'Damage ทางกายภาพต่อมอนสเตอร์เผ่า ' + RACES[pr][1]);
+    }
+
+    /* 4. Magical Damage */
+    pushRow(num(ts.m_size_all) + num(ts.m_size_s), fmtSigned(num(ts.m_size_all) + num(ts.m_size_s), '%'), 'Damage ทางเวทมนตร์ต่อศัตรูขนาดเล็ก');
+    pushRow(num(ts.m_size_all) + num(ts.m_size_m), fmtSigned(num(ts.m_size_all) + num(ts.m_size_m), '%'), 'Damage ทางเวทมนตร์ต่อศัตรูขนาดกลาง');
+    pushRow(num(ts.m_size_all) + num(ts.m_size_l), fmtSigned(num(ts.m_size_all) + num(ts.m_size_l), '%'), 'Damage ทางเวทมนตร์ต่อศัตรูขนาดใหญ่');
+    pushRow(num(ts.m_class_all) + num(ts.m_class_normal), fmtSigned(num(ts.m_class_all) + num(ts.m_class_normal), '%'), 'Damage ทางเวทมนตร์ต่อศัตรูประเภททั่วไป');
+    pushRow(num(ts.m_class_all) + num(ts.m_class_boss), fmtSigned(num(ts.m_class_all) + num(ts.m_class_boss), '%'), 'Damage ทางเวทมนตร์ต่อศัตรูประเภท Boss');
+    for (var mme = 0; mme < ELEMS.length; mme++) {
+      var mMyElemVal = num(ts.m_my_element_all) + num(ts['m_my_element_' + ELEMS[mme][0]]);
+      pushRow(mMyElemVal, fmtSigned(mMyElemVal, '%'), 'Damage เวทมนตร์ธาตุ ' + ELEMS[mme][1]);
+    }
+    for (var me = 0; me < ELEMS.length; me++) {
+      var mElemVal = num(ts.m_element_all) + num(ts['m_element_' + ELEMS[me][0]]);
+      pushRow(mElemVal, fmtSigned(mElemVal, '%'), 'Damage ทางเวทมนตร์ต่อศัตรูธาตุ ' + ELEMS[me][1]);
+    }
+    for (var mr = 0; mr < RACES.length; mr++) {
+      var mRaceVal = num(ts.m_race_all) + num(ts['m_race_' + RACES[mr][0]]);
+      pushRow(mRaceVal, fmtSigned(mRaceVal, '%'), 'Damage ทางเวทมนตร์ต่อมอนสเตอร์เผ่า ' + RACES[mr][1]);
+    }
+
+    /* 5. DEF / MDEF / RES / MRES Penetration */
+    pushRow(num(ts.p_pene_class_all) + num(ts.p_pene_class_normal), (num(ts.p_pene_class_all) + num(ts.p_pene_class_normal)) + '%', 'เพิกเฉยพลังป้องกันทางกายภาพประเภททั่วไป');
+    pushRow(num(ts.p_pene_class_all) + num(ts.p_pene_class_boss), (num(ts.p_pene_class_all) + num(ts.p_pene_class_boss)) + '%', 'เพิกเฉยพลังป้องกันทางกายภาพประเภท Boss');
+    for (var ppr = 0; ppr < RACES.length; ppr++) {
+      var pPenRace = num(ts.p_pene_race_all) + num(ts['p_pene_race_' + RACES[ppr][0]]);
+      pushRow(pPenRace, pPenRace + '%', 'เพิกเฉยพลังป้องกันทางกายภาพของมอนสเตอร์เผ่า ' + RACES[ppr][1]);
+    }
+
+    pushRow(num(ts.m_pene_class_all) + num(ts.m_pene_class_normal), (num(ts.m_pene_class_all) + num(ts.m_pene_class_normal)) + '%', 'เพิกเฉยพลังป้องกันทางเวทมนตร์ประเภททั่วไป');
+    pushRow(num(ts.m_pene_class_all) + num(ts.m_pene_class_boss), (num(ts.m_pene_class_all) + num(ts.m_pene_class_boss)) + '%', 'เพิกเฉยพลังป้องกันทางเวทมนตร์ประเภท Boss');
+    for (var mpr = 0; mpr < RACES.length; mpr++) {
+      var mPenRace = num(ts.m_pene_race_all) + num(ts['m_pene_race_' + RACES[mpr][0]]);
+      pushRow(mPenRace, mPenRace + '%', 'เพิกเฉยพลังป้องกันทางเวทมนตร์ของมอนสเตอร์เผ่า ' + RACES[mpr][1]);
+    }
+
+    for (var rpr = 0; rpr < RACES.length; rpr++) {
+      var resPenRace = num(ts.pene_res) + num(ts['pene_res_race_' + RACES[rpr][0]]);
+      pushRow(resPenRace, resPenRace + '%', 'เพิกเฉยความต้านทานทางกายภาพของมอนสเตอร์เผ่า ' + RACES[rpr][1]);
+    }
+    for (var rmr = 0; rmr < RACES.length; rmr++) {
+      var mresPenRace = num(ts.pene_mres) + num(ts['pene_mres_race_' + RACES[rmr][0]]);
+      pushRow(mresPenRace, mresPenRace + '%', 'เพิกเฉยความต้านทานทางเวทมนตร์ของมอนสเตอร์เผ่า ' + RACES[rmr][1]);
+    }
+
+    /* 6. Skill Damage Bonuses */
+    var skillMap = (comp.calculator && comp.calculator.equipAtkSkillBonus) || {};
+    var skillKeys = Object.keys(skillMap);
+    var hasSkillRow = false;
+    for (var sk = 0; sk < skillKeys.length; sk++) {
+      var sName = skillKeys[sk];
+      var sVal = num(skillMap[sName], 0);
+      if (sVal !== 0) {
+        hasSkillRow = true;
+        out.push([fmtSigned(sVal, '%'), 'เพิ่ม Damage สกิล ' + sName]);
+      }
+    }
+    if (!hasSkillRow && num(dmg.skillBonusFromEquipment, 0) !== 0) {
+      pushRow(dmg.skillBonusFromEquipment, fmtSigned(dmg.skillBonusFromEquipment, '%'), 'Skill Damage Bonus');
+    }
+
+    /* 7. Special / Misc */
+    pushRow(ts.ignore_size_penalty, fmtSigned(ts.ignore_size_penalty), 'Ignore Size Penalty');
+    pushRow(ts.p_final, fmtSigned(ts.p_final, '%'), 'Final Physical Damage');
+    pushRow(ts.m_final, fmtSigned(ts.m_final, '%'), 'Final Magic Damage');
+    pushRow(calc.drop, fmtSigned(calc.drop, '%'), 'Drop Rate');
+    pushRow(ts.exp, fmtSigned(ts.exp, '%'), 'EXP');
+    for (var xr = 0; xr < RACES.length; xr++) {
+      var expVal = num(ts['exp_race_' + RACES[xr][0]]);
+      pushRow(expVal, fmtSigned(expVal, '%'), 'EXP มอนสเตอร์เผ่า ' + RACES[xr][1]);
+    }
+
+    return out;
+  }
+
+  function render() {
+    var comp = state.comp;
+    if (!comp) return;
+    injectStyles();
+    var root = ensureRoot();
+
+    if (state.panelHidden) {
+      root.innerHTML =
+        '<div class="roq-shell" style="padding:7px 12px;">' +
+          '<div class="roq-banner" style="margin:0;padding:0;border:none;">' +
+            '<div class="roq-banner-title">RO In-Game Preview (Alt+Q) <span class="roq-banner-pill">ซ่อนหน้าต่างอยู่</span></div>' +
+            '<button type="button" class="roq-topbtn active" data-act="toggle-panel">แสดงหน้าต่าง Alt+Q</button>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var model = comp.model || {};
+    var ts = comp.totalSummary || {};
+    var calc = ts.calc || {};
+    var dmg = ts.dmg || {};
+    var weapon = ts.weapon || {};
+    var job = getJobInfo(comp);
+    var presetName = getPresetLabel(comp);
+
+    var equipAtk = num(weapon.baseWeaponAtk) + num(weapon.refineBonus) + num(calc.totalMasteryAtk) + num(calc.totalEquipAtk);
+    var equipMatk = num(weapon.baseWeaponMatk) + num(weapon.refineBonus) + num(calc.leftWeaponRefineBonus) + num(ts.matk);
+    var hPlus = num(ts.hplus, Math.floor((num(model.spl) + num(model.jobSpl) + num(ts.spl)) / 3));
+
+    var baseStats = ['str', 'agi', 'vit', 'int', 'dex', 'luk'];
+    var baseStatRowsHtml = baseStats.map(function (k) {
+      var b = num(model[k], 1);
+      var bon = num(model['job' + cap(k)], 0) + num(ts[k], 0);
+      return (
+        '<div class="roq-srow">' +
+          '<span class="roq-srow-lbl">' + cap(k) + '</span>' +
+          '<span class="roq-srow-val">' + b + '+' + bon + '</span>' +
+          '<span class="roq-srow-cost">' + nextStatCost(b) + '</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    var traitStats = ['pow', 'sta', 'wis', 'spl', 'con', 'crt'];
+    var traitRowsHtml = traitStats.map(function (k) {
+      var b = num(model[k], 0);
+      var bon = num(model['job' + cap(k)], 0) + num(ts[k], 0);
+      return (
+        '<div class="roq-srow">' +
+          '<span class="roq-srow-lbl">' + cap(k) + '</span>' +
+          '<span class="roq-srow-val">' + b + '+' + bon + '</span>' +
+          '<span class="roq-srow-cost">' + nextTraitCost(b) + '</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    var statusWinHtml =
+      '<div class="roq-win">' +
+        '<div class="roq-titlebar">' +
+          '<div class="roq-tb-left"><span class="roq-dot"></span>Status</div>' +
+          '<button type="button" class="roq-winbtn" data-act="toggle-status">' + (state.statusCollapsed ? '+' : '−') + '</button>' +
+        '</div>' +
+        (state.statusCollapsed ? '' :
+          '<div class="roq-stat-grid">' +
+            '<div class="roq-stat-rows">' + baseStatRowsHtml + '</div>' +
+            '<div class="roq-mid-rows">' +
+              '<div class="roq-kv"><span class="roq-kv-k">Atk</span><span class="roq-kv-v">' + num(calc.totalStatusAtk) + ' + ' + equipAtk + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">Matk</span><span class="roq-kv-v">' + num(calc.totalStatusMatk) + ' + ' + equipMatk + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">Hit</span><span class="roq-kv-v">' + num(calc.totalHit) + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">Critical</span><span class="roq-kv-v">' + num(calc.totalCri) + '</span></div>' +
+            '</div>' +
+            '<div class="roq-end-rows">' +
+              '<div class="roq-kv"><span class="roq-kv-k">Def</span><span class="roq-kv-v">' + num(calc.softDef) + ' + ' + num(calc.def) + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">Mdef</span><span class="roq-kv-v">' + num(calc.softMdef) + ' + ' + num(calc.mdef) + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">Flee</span><span class="roq-kv-v">' + num(calc.totalFlee) + ' + ' + num(calc.totalPerfectDodge) + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">Aspd</span><span class="roq-kv-v">' + num(calc.totalAspd) + '</span></div>' +
+            '</div>' +
+            '<div class="roq-subfoot">' +
+              '<div class="roq-kv"><span class="roq-kv-k">Status Point</span><span class="roq-kv-v">' + num(comp.availablePoints) + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">Preset</span><span class="roq-kv-v roq-guild-val" title="' + esc(presetName || job.label) + '">' + esc(presetName || job.label) + '</span></div>' +
+            '</div>' +
+          '</div>') +
+      '</div>';
+
+    var advWinHtml =
+      '<div class="roq-win">' +
+        '<div class="roq-titlebar">' +
+          '<div class="roq-tb-left">' + (state.advCollapsed ? '»' : '«') + ' Advanced Status</div>' +
+          '<button type="button" class="roq-winbtn" data-act="toggle-adv">' + (state.advCollapsed ? '+' : '−') + '</button>' +
+        '</div>' +
+        (state.advCollapsed ? '' :
+          '<div class="roq-stat-grid">' +
+            '<div class="roq-stat-rows">' + traitRowsHtml + '</div>' +
+            '<div class="roq-mid-rows">' +
+              '<div class="roq-kv"><span class="roq-kv-k">P.Atk</span><span class="roq-kv-v">' + num(dmg.pAtk) + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">S.Matk</span><span class="roq-kv-v">' + num(dmg.sMatk) + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">H.Plus</span><span class="roq-kv-v">' + hPlus + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">C.Rate</span><span class="roq-kv-v">' + num(dmg.cRate) + '</span></div>' +
+            '</div>' +
+            '<div class="roq-end-rows">' +
+              '<div class="roq-kv"><span class="roq-kv-k">Res</span><span class="roq-kv-v">' + num(calc.res) + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">Mres</span><span class="roq-kv-v">' + num(calc.mres) + '</span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">&nbsp;</span><span class="roq-kv-v"></span></div>' +
+              '<div class="roq-kv"><span class="roq-kv-k">&nbsp;</span><span class="roq-kv-v"></span></div>' +
+            '</div>' +
+            '<div class="roq-subfoot">' +
+              '<div class="roq-kv"><span class="roq-kv-k">T.Status Point</span><span class="roq-kv-v">' + num(comp.availableTraitPoints) + '</span></div>' +
+            '</div>' +
+          '</div>') +
+      '</div>';
+
+    var leftSlots = [
+      { key: 'headUpper', wm: 'HEAD:TOP' },
+      { key: 'headLower', wm: 'HEAD:BOTTOM' },
+      { key: 'weapon', wm: 'HAND:RIGHT' },
+      { key: 'garment', wm: 'SHOULDER' },
+      { key: 'accRight', wm: 'ACCESSORY' }
+    ];
+    var rightSlots = [
+      { key: 'headMiddle', wm: 'HEAD:MIDDLE' },
+      { key: 'armor', wm: 'BODY' },
+      { key: 'shieldOrLeft', wm: 'HAND:LEFT' },
+      { key: 'boot', wm: 'LEGS' },
+      { key: 'accLeft', wm: 'ACCESSORY' }
+    ];
+
+    var equipTabContent = '';
+    if (state.equipShown) {
+      if (state.activeTab === 'general') {
+        equipTabContent =
+          '<div class="roq-eq-general">' +
+            '<div class="roq-slot-col">' + leftSlots.map(function (s) { return renderSlotHtml(comp, s, false); }).join('') + '</div>' +
+            '<div class="roq-center-stage">' +
+              '<img class="roq-char-img" src="assets/demo/images/jobs/icon_jobs_' + esc(job.icon) + '.png" alt="" onerror="this.style.opacity=0">' +
+              '<div class="roq-char-lv">Lv.' + num(model.level, 1) + ' / ' + num(model.jobLevel, 1) + '</div>' +
+              '<div class="roq-char-job" title="' + esc(job.label) + '">' + esc(job.label) + '</div>' +
+              '<div class="roq-hpsp">' +
+                '<div class="roq-bar-wrap" title="Max HP"><div class="roq-bar-hp"></div></div>' +
+                '<div class="roq-hpsp-num">HP ' + fmt(calc.maxHp) + '</div>' +
+                '<div class="roq-bar-wrap" title="Max SP"><div class="roq-bar-sp"></div></div>' +
+                '<div class="roq-hpsp-num">SP ' + fmt(calc.maxSp) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="roq-slot-col">' + rightSlots.map(function (s) { return renderSlotHtml(comp, s, true); }).join('') + '</div>' +
+          '</div>';
+      } else if (state.activeTab === 'special') {
+        var specialLeft = [
+          { key: 'costumeUpper', wm: 'C.TOP' },
+          { key: 'costumeLower', wm: 'C.LOWER' },
+          { key: 'shadowWeapon', wm: 'S.WEAPON' },
+          { key: 'costumeGarment', wm: 'C.GARMENT' },
+          { key: 'shadowEarring', wm: 'S.EARRING' }
+        ];
+        var specialRight = [
+          { key: 'costumeMiddle', wm: 'C.MIDDLE' },
+          { key: 'shadowArmor', wm: 'S.ARMOR' },
+          { key: 'shadowShield', wm: 'S.SHIELD' },
+          { key: 'shadowBoot', wm: 'S.SHOES' },
+          { key: 'shadowPendant', wm: 'S.PENDANT' }
+        ];
+        var petName = model.pet ? getItemName(comp, model.pet) : '';
+        var ammoName = model.ammo ? getItemName(comp, model.ammo) : '';
+        var centerExtras =
+          (petName ? '<div class="roq-mini-chip" data-slot="pet" title="' + esc(petName) + '">🐾 ' + esc(petName) + '</div>' : '') +
+          (ammoName ? '<div class="roq-mini-chip" data-slot="ammo" title="' + esc(ammoName) + '">● ' + esc(ammoName) + '</div>' : '');
+
+        equipTabContent =
+          '<div class="roq-eq-general roq-eq-special">' +
+            '<div class="roq-slot-col">' + specialLeft.map(function (s) { return renderSlotHtml(comp, s, false); }).join('') + '</div>' +
+            '<div class="roq-center-stage">' +
+              '<img class="roq-char-img" src="assets/demo/images/jobs/icon_jobs_' + esc(job.icon) + '.png" alt="" onerror="this.style.opacity=0">' +
+              '<div class="roq-char-lv">Lv.' + num(model.level, 1) + ' / ' + num(model.jobLevel, 1) + '</div>' +
+              '<div class="roq-char-job" title="' + esc(job.label) + '">' + esc(job.label) + '</div>' +
+              (centerExtras ? '<div class="roq-center-mini-chips">' + centerExtras + '</div>' : '') +
+            '</div>' +
+            '<div class="roq-slot-col">' + specialRight.map(function (s) { return renderSlotHtml(comp, s, true); }).join('') + '</div>' +
+          '</div>';
+      } else if (state.activeTab === 'title') {
+        equipTabContent =
+          '<div class="roq-info-table">' +
+            '<div class="roq-info-row"><span class="roq-info-k">อาชีพ / Level</span><span class="roq-info-v">' + esc(job.label) + ' (Lv.' + num(model.level) + ' / J.' + num(model.jobLevel) + ')</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">Max HP / Max SP</span><span class="roq-info-v blue">' + fmt(calc.maxHp) + ' / ' + fmt(calc.maxSp) + '</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">Dex×2 + Int</span><span class="roq-info-v">' + num(calc.dex2int1) + (num(calc.to530) > 0 ? ' (ขาด ' + num(calc.to530) + ')' : ' (ถึง 530 แล้ว)') + '</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">VCT / FCT / ACD</span><span class="roq-info-v">' + num(ts.vct) + '% / ' + num(ts.fct) + 's / ' + num(ts.acd) + '%</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">Hit / Perfect Hit</span><span class="roq-info-v">' + num(calc.totalHit) + ' / ' + num(calc.totalPerfectHit) + '%</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">ASPD / Hits per sec</span><span class="roq-info-v">' + num(calc.totalAspd) + ' (' + num(calc.hitPerSecs) + ' hits/s)</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">Drop% / EXP%</span><span class="roq-info-v">' + num(calc.drop) + '% / ' + num(calc.exp) + '%</span></div>' +
+          '</div>';
+      } else {
+        var mon = ts.monster || {};
+        var calcSkill = ts.calcSkill || {};
+        var minD = num(dmg.skillMinDamage);
+        var maxD = num(dmg.skillMaxDamage);
+        var dmgLine = minD === maxD ? fmt(minD) : fmt(minD) + ' ~ ' + fmt(maxD);
+        var hits = num(calcSkill.totalHits, 1);
+        equipTabContent =
+          '<div class="roq-info-table">' +
+            '<div class="roq-info-row"><span class="roq-info-k">มอนสเตอร์เป้าหมาย</span><span class="roq-info-v">' + esc(mon.displayName || mon.name || comp.selectedMonsterName || '-') + '</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">สกิลคำนวณหลัก</span><span class="roq-info-v blue">' + esc(model.selectedAtkSkill || '-') + '</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">BaseSkill% / BonusSkill%</span><span class="roq-info-v">' + fmt(dmg.baseSkillDamage) + '% / ' + num(dmg.skillBonusFromEquipment) + '%</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">' + (dmg.skillCanCri ? 'SkillDmgCri (ต่อ Hit)' : 'SkillDmg (ต่อ Hit)') + '</span><span class="roq-info-v hi">' + (hits > 1 ? hits + ' × ' : '') + dmgLine + '</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">DPS รวม</span><span class="roq-info-v hi">' + fmt(dmg.skillDps) + '</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">เจาะ DEF / เจาะ RES</span><span class="roq-info-v">' + num(dmg.skillTotalPene) + '% / ' + num(dmg.skillTotalPeneRes) + '%</span></div>' +
+            '<div class="roq-info-row"><span class="roq-info-k">CriRate / CriDmg%</span><span class="roq-info-v">' + num(dmg.skillCriRateToMonster || calc.totalCri) + '% / ' + num(ts.criDmg) + '%</span></div>' +
+          '</div>';
+      }
+    }
+
+    var equipWinHtml =
+      '<div class="roq-win">' +
+        '<div class="roq-titlebar">' +
+          '<div class="roq-tb-left"><span class="roq-dot"></span>ไอเท็มสวมใส่</div>' +
+          '<button type="button" class="roq-winbtn" data-act="toggle-equip-body">' + (state.equipShown ? '−' : '+') + '</button>' +
+        '</div>' +
+        '<div class="roq-tabs">' +
+          '<div class="roq-tab' + (state.activeTab === 'general' ? ' active' : '') + '" data-tab="general">General...</div>' +
+          '<div class="roq-tab' + (state.activeTab === 'special' ? ' active' : '') + '" data-tab="special">Special ...</div>' +
+          '<div class="roq-tab' + (state.activeTab === 'title' ? ' active' : '') + '" data-tab="title">Title</div>' +
+          '<div class="roq-tab' + (state.activeTab === 'damage' ? ' active' : '') + '" data-tab="damage">Damag...</div>' +
+        '</div>' +
+        (state.equipShown ? '<div class="roq-eq-body">' + equipTabContent + '</div>' : '') +
+        '<div class="roq-eq-footer">' +
+          '<label class="roq-chk"><input type="checkbox"' + (state.equipShown ? ' checked' : '') + ' data-act="chk-equip"> แสดงหน้าต่างสวมใส่ไอเท็ม</label>' +
+          '<div class="roq-mini-btns">' +
+            '<button type="button" class="roq-mini-btn' + (state.showEquipStatus ? ' active' : '') + '" data-act="toggle-eqstat" title="เปิด/ปิดหน้าต่าง Equipment Status">📊 Eq.Status</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    /* Right column: Equipment Status window + Optional Item Detail Card */
+    var rightColHtml = '';
+
+    if (state.showEquipStatus) {
+      var eqRows = buildEquipStatusRows(comp);
+      var rowsHtml = '';
+      for (var r = 0; r < eqRows.length; r++) {
+        rowsHtml +=
+          '<div class="roq-es-row">' +
+            '<span class="roq-es-val">' + esc(eqRows[r][0]) + '</span>' +
+            '<span class="roq-es-lbl">' + esc(eqRows[r][1]) + '</span>' +
+          '</div>';
+      }
+      if (!rowsHtml) {
+        rowsHtml = '<div style="padding:18px;text-align:center;color:#777;">ยังไม่มีโบนัสจากอุปกรณ์สวมใส่</div>';
+      }
+      rightColHtml +=
+        '<div class="roq-win roq-eqstat-win">' +
+          '<div class="roq-titlebar">' +
+            '<div class="roq-tb-left"><span class="roq-dot"></span>Equipment Status</div>' +
+            '<button type="button" class="roq-winbtn" data-act="toggle-eqstat">×</button>' +
+          '</div>' +
+          '<div class="roq-eqstat-body">' +
+            '<div class="roq-vrail">' +
+              '<div class="roq-vtab">View All</div>' +
+            '</div>' +
+            '<div class="roq-eqstat-list">' + rowsHtml + '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    if (state.selectedSlotKey) {
+      var sd = getSlotDetails(comp, state.selectedSlotKey);
+      if (sd.itemId) {
+        var metaChips = '';
+        for (var c = 0; c < sd.cards.length; c++) {
+          var isActC = String(state.selectedSubItemId) === String(sd.cards[c].id);
+          metaChips += '<span class="roq-chip clickable' + (isActC ? ' active' : '') + '" data-subitem="' + esc(sd.cards[c].id) + '" title="คลิกเพื่อดูรายละเอียดการ์ด">🃏 ' + esc(sd.cards[c].name) + '</span>';
+        }
+        for (var e = 0; e < sd.enchants.length; e++) {
+          var isActE = String(state.selectedSubItemId) === String(sd.enchants[e].id);
+          metaChips += '<span class="roq-chip enc clickable' + (isActE ? ' active' : '') + '" data-subitem="' + esc(sd.enchants[e].id) + '" title="คลิกเพื่อดูรายละเอียดออฟชั่น">✦ ' + esc(sd.enchants[e].name) + '</span>';
+        }
+        for (var o = 0; o < sd.options.length; o++) {
+          metaChips += '<span class="roq-chip opt">⚙ ' + esc(sd.options[o]) + '</span>';
+        }
+        var cardSlotsHtml = '';
+        for (var dIdx = 0; dIdx < 4; dIdx++) {
+          var cObj = sd.cards[dIdx];
+          var isActD = cObj && String(state.selectedSubItemId) === String(cObj.id);
+          cardSlotsHtml += '<span class="roq-diamond' + (cObj ? ' filled' : '') + (isActD ? ' active' : '') + '"' + (cObj ? ' data-subitem="' + esc(cObj.id) + '"' : '') + ' title="' + esc(cObj ? cObj.name + ' (คลิกดูรายละเอียด)' : 'Empty Card Slot') + '">♦</span>';
+        }
+        rightColHtml +=
+          '<div class="roq-win roq-item-win">' +
+            '<div class="roq-titlebar">' +
+              '<div class="roq-tb-left"><span class="roq-dot"></span>' + esc(sd.displayName) + '</div>' +
+              '<button type="button" class="roq-winbtn" data-act="close-item">×</button>' +
+            '</div>' +
+            '<div class="roq-item-body">' +
+              '<div class="roq-item-art">' +
+                '<div class="roq-item-artbox">' +
+                  '<img src="assets/demo/images/items/' + esc(sd.itemId) + '.png" alt="" onerror="this.style.display=\'none\'">' +
+                '</div>' +
+                (sd.grade ? '<div style="font-size:10px;font-weight:700;color:#4a3ea1;">Grade ' + esc(sd.grade) + '</div>' : '') +
+              '</div>' +
+              '<div class="roq-item-desc">' +
+                (metaChips ? '<div class="roq-item-meta"><b>สวมใส่ / ออฟชั่น (คลิกการ์ด/ออฟเพื่อดูเพิ่ม):</b><div class="roq-item-chips">' + metaChips + '</div></div>' : '') +
+                renderRoDescription(sd.description) +
+              '</div>' +
+            '</div>' +
+            '<div class="roq-cardbar">' + cardSlotsHtml + '<span style="font-size:10px;color:#555;margin-left:4px;">ID: ' + esc(sd.itemId) + '</span></div>' +
+          '</div>';
+
+        if (state.selectedSubItemId) {
+          var subId = state.selectedSubItemId;
+          var subObj = getItemObj(comp, subId);
+          var subName = getItemName(comp, subId);
+          var subDesc = (subObj && subObj.description) || '';
+          rightColHtml +=
+            '<div class="roq-win roq-item-win roq-subitem-win">' +
+              '<div class="roq-titlebar">' +
+                '<div class="roq-tb-left"><span class="roq-dot"></span>' + esc(subName) + '</div>' +
+                '<button type="button" class="roq-winbtn" data-act="close-subitem">×</button>' +
+              '</div>' +
+              '<div class="roq-item-body">' +
+                '<div class="roq-item-art">' +
+                  '<div class="roq-item-artbox">' +
+                    '<img src="assets/demo/images/items/' + esc(subId) + '.png" alt="" onerror="this.style.display=\'none\'">' +
+                  '</div>' +
+                '</div>' +
+                '<div class="roq-item-desc">' + renderRoDescription(subDesc) + '</div>' +
+              '</div>' +
+              '<div class="roq-cardbar"><span style="font-size:10px;color:#555;">ID: ' + esc(subId) + '</span></div>' +
+            '</div>';
+        }
+      }
+    }
+
+    var prevEqEl = root.querySelector('.roq-eqstat-list');
+    var prevEqScroll = prevEqEl ? prevEqEl.scrollTop : 0;
+
+    root.innerHTML =
+      '<div class="roq-shell">' +
+        '<div class="roq-banner">' +
+          '<div class="roq-banner-title">' +
+            '<span>RO In-Game UI Preview (Alt+Q)</span>' +
+            '<span class="roq-banner-pill">Live Sync</span>' +
+          '</div>' +
+          '<div class="roq-banner-actions">' +
+            '<button type="button" class="roq-topbtn' + (state.showEquipStatus ? ' active' : '') + '" data-act="toggle-eqstat">Equipment Status</button>' +
+            '<button type="button" class="roq-topbtn" data-act="toggle-panel">ซ่อน</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="roq-stage">' +
+          '<div class="roq-left-col">' + statusWinHtml + advWinHtml + equipWinHtml + '</div>' +
+          (rightColHtml ? '<div class="roq-right-col">' + rightColHtml + '</div>' : '') +
+        '</div>' +
+      '</div>';
+
+    var leftEl = root.querySelector('.roq-left-col');
+    var eqWin = root.querySelector('.roq-eqstat-win');
+    if (leftEl && eqWin && window.innerWidth > 900) {
+      eqWin.style.height = Math.max(312, leftEl.offsetHeight) + 'px';
+    }
+    var newEqEl = root.querySelector('.roq-eqstat-list');
+    if (newEqEl && prevEqScroll > 0) {
+      newEqEl.scrollTop = prevEqScroll;
+    }
+  }
+
+  function scheduleRender() {
+    if (state.rafId) return;
+    state.rafId = window.requestAnimationFrame(function () {
+      state.rafId = 0;
+      try {
+        render();
+      } catch (err) {
+        console.error('[ro-altq-ui]', err);
+      }
+    });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var root = document.getElementById(ROOT_ID);
+    if (!root || !root.contains(ev.target)) return;
+
+    var tabEl = ev.target.closest('[data-tab]');
+    if (tabEl) {
+      state.activeTab = tabEl.getAttribute('data-tab');
+      state.equipShown = true;
+      scheduleRender();
+      return;
+    }
+
+    var subEl = ev.target.closest('[data-subitem]');
+    if (subEl) {
+      var sid = subEl.getAttribute('data-subitem');
+      state.selectedSubItemId = String(state.selectedSubItemId) === String(sid) ? null : sid;
+      scheduleRender();
+      return;
+    }
+
+    var slotEl = ev.target.closest('[data-slot]');
+    if (slotEl) {
+      var sk = slotEl.getAttribute('data-slot');
+      var d = state.comp ? getSlotDetails(state.comp, sk) : null;
+      if (d && d.itemId) {
+        state.selectedSlotKey = state.selectedSlotKey === sk ? null : sk;
+        state.selectedSubItemId = null;
+        scheduleRender();
+      }
+      return;
+    }
+
+    var actEl = ev.target.closest('[data-act]');
+    if (!actEl) return;
+    var act = actEl.getAttribute('data-act');
+    if (act === 'toggle-status') {
+      state.statusCollapsed = !state.statusCollapsed;
+    } else if (act === 'toggle-adv') {
+      state.advCollapsed = !state.advCollapsed;
+    } else if (act === 'toggle-equip-body') {
+      state.equipShown = !state.equipShown;
+    } else if (act === 'chk-equip') {
+      state.equipShown = !!actEl.checked;
+    } else if (act === 'toggle-eqstat') {
+      state.showEquipStatus = !state.showEquipStatus;
+    } else if (act === 'close-item') {
+      state.selectedSlotKey = null;
+      state.selectedSubItemId = null;
+    } else if (act === 'close-subitem') {
+      state.selectedSubItemId = null;
+    } else if (act === 'toggle-panel') {
+      state.panelHidden = !state.panelHidden;
+    }
+    scheduleRender();
+  });
+
+  window.__roAltQSync = function (comp) {
+    if (!comp) return;
+    state.comp = comp;
+    window.__roAltQComp = comp;
+    scheduleRender();
+  };
+})();
+</script></body>
 </html>
