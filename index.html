@@ -31,7 +31,7 @@
       }
     </script>
   <style>@-webkit-keyframes p-fadein{0%{opacity:0}to{opacity:1}}@-webkit-keyframes p-icon-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0deg);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}*{box-sizing:border-box}html{height:100%;font-size:14px}body{font-family:var(--font-family);color:var(--text-color);background-color:var(--surface-ground);margin:0;padding:0;min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=dcdcf68a67" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=dcdcf68a67"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=dcdcf68a67"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=dcdcf68a67"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=dcdcf68a67"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=dcdcf68a67"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=dcdcf68a67"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
+</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=852525175d" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=852525175d"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=852525175d"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=852525175d"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=852525175d"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=852525175d"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=852525175d"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
  * Soft Morroc Twilight Desert Theme (แสงมนๆ สบายตา ไม่แย่งความเด่นตัวอักษร)
  * Applies globally to both Local and GitHub Pages (dist/) builds.
  * ============================================================================ */
@@ -94,39 +94,266 @@ app-root,
   background: transparent !important;
 }
 
-/* Main Cards, Panels & Accordions */
+/* Top Interactive RO Status Row */
+.ro-top-stat-col > .grid {
+  display: none !important;
+}
+
+.ro-top-stat-row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ro-top-stat-col {
+  width: 368px !important;
+  flex: 0 0 368px !important;
+  max-width: 100%;
+}
+
+.ro-top-stat-row > .col-7 {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 220px;
+}
+
+.ro-top-stat-row > .col-7.ro-combat-col {
+  display: flex !important;
+  flex-direction: column;
+  gap: 6px;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.ro-combat-card {
+  background: #ffffff !important;
+  border: 1px solid #6b6b6b !important;
+  border-radius: 5px 5px 2px 2px !important;
+  padding: 0 0 6px 0 !important;
+  margin: 0 !important;
+  box-shadow: inset 1px 1px 0 #ffffff, 2px 3px 8px rgba(0, 0, 0, 0.38) !important;
+  overflow: hidden;
+  color: #1a2f5c !important;
+  font-family: "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif;
+  font-weight: 600;
+}
+
+.ro-combat-card > #ro-combat-titlebar {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 22px;
+  padding: 0 6px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #fdf5f4 0%, #ecd9d6 48%, #dfc3bf 52%, #f4e6e4 100%);
+  border-bottom: 1px solid #9d8b89;
+  font-family: "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.ro-combat-card > .col-6 {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+.ro-combat-card .summary_stat_atk,
+.ro-combat-card .summary_stat_atk2 {
+  background: #f3efe8 !important;
+  color: #9c3b00 !important;
+  border: 1px solid #dfd7cc;
+  border-radius: 3px;
+  font-weight: 700 !important;
+}
+
+.ro-combat-card .summary_stat_matk,
+.ro-combat-card .summary_stat_matk2 {
+  background: #eef3fb !important;
+  color: #0e469c !important;
+  border: 1px solid #cfdcf0;
+  border-radius: 3px;
+  font-weight: 700 !important;
+}
+
+.ro-combat-card .summary_stat_def,
+.ro-combat-card .summary_stat_def2 {
+  background: #f3effa !important;
+  color: #51258f !important;
+  border: 1px solid #ddd4ee;
+  border-radius: 3px;
+  font-weight: 700 !important;
+}
+
+.ro-combat-card .summary_stat_yellow,
+.ro-combat-card .summary_highlight {
+  background: #faf3e4 !important;
+  color: #824900 !important;
+  border: 1px solid #e6d7ba;
+  border-radius: 3px;
+  font-weight: 700 !important;
+}
+
+.ro-combat-card .summary_stat_drop_label {
+  color: #0b6e66 !important;
+  font-weight: 700;
+}
+
+.ro-combat-card .summary_stat_exp_label {
+  color: #9c1f5d !important;
+  font-weight: 700;
+}
+
+.ro-combat-card .border_default {
+  background: #f8f5ef !important;
+  border: 1px solid #c9c1b6 !important;
+  border-radius: 3px;
+  padding: 3px 6px !important;
+  color: #1a2f5c !important;
+}
+
+.ro-combat-card .hp-sp-section {
+  display: none !important;
+}
+
+.ro-combat-col > .item_label_compare {
+  padding: 0 !important;
+  width: 100%;
+}
+
+.ro-combat-col > .item_label_compare .p-multiselect {
+  width: 100% !important;
+  background: rgba(28, 21, 17, 0.92) !important;
+  border: 1px solid rgba(196, 158, 128, 0.45) !important;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.ro-combat-col > .item_label_compare .p-multiselect .p-multiselect-label {
+  color: #f2cf74 !important;
+  font-weight: 600;
+}
+
+.ro-combat-col > .item_label_compare .p-multiselect .p-multiselect-trigger {
+  color: #e2cfb6 !important;
+}
+
+/* Classic RO Window Chrome on Main Cards, Panels & Accordions */
+.card,
+.p-panel,
+.p-accordion .p-accordion-tab {
+  border: 1px solid rgba(196, 158, 128, 0.42) !important;
+  border-radius: 6px 6px 3px 3px !important;
+  overflow: hidden;
+  box-shadow: inset 1px 1px 0 rgba(255, 244, 230, 0.07), 2px 3px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+.p-accordion .p-accordion-tab {
+  margin-bottom: 6px !important;
+}
+
 .card,
 .p-panel .p-panel-content,
-.p-panel .p-panel-header,
 .p-accordion .p-accordion-content {
-  background: rgba(34, 26, 21, 0.80) !important;
-  border-color: rgba(176, 138, 96, 0.24) !important;
+  background: rgba(34, 26, 21, 0.82) !important;
+  border-color: rgba(196, 158, 128, 0.30) !important;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
 
+.p-panel .p-panel-header,
 .p-accordion .p-accordion-header .p-accordion-header-link {
-  background: rgba(54, 41, 32, 0.88) !important;
-  border-color: rgba(176, 138, 96, 0.28) !important;
-  color: #efe4d4 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(112, 82, 68, 0.94) 0%,
+    rgba(86, 61, 50, 0.94) 48%,
+    rgba(70, 49, 40, 0.95) 52%,
+    rgba(94, 68, 56, 0.94) 100%
+  ) !important;
+  border-color: rgba(196, 158, 128, 0.42) !important;
+  color: #f8ede0 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.p-accordion .p-accordion-header .p-accordion-header-link::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffd0d8, #a94f60);
+  border: 1px solid #6e2d3a;
+  margin-right: 7px;
+  flex: 0 0 auto;
 }
 
 .p-accordion .p-accordion-header:not(.p-disabled).p-highlight .p-accordion-header-link,
 .p-accordion .p-accordion-header .p-accordion-header-link:hover {
-  background: rgba(74, 55, 41, 0.92) !important;
-  border-color: rgba(204, 158, 104, 0.42) !important;
-  color: #f8efe2 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(128, 94, 78, 0.96) 0%,
+    rgba(98, 70, 57, 0.96) 48%,
+    rgba(80, 56, 46, 0.96) 52%,
+    rgba(108, 78, 64, 0.96) 100%
+  ) !important;
+  border-color: rgba(218, 174, 134, 0.56) !important;
+  color: #fff6ea !important;
 }
 
-/* Form Inputs & Dropdown Controls */
+/* Form Inputs, Addons & Dropdown Controls (RO Beveled Style) */
 .p-dropdown,
 .p-cascadeselect,
 .p-inputtext,
 .p-multiselect,
 .p-inputnumber-input {
-  background: rgba(26, 20, 16, 0.86) !important;
-  border-color: rgba(166, 130, 90, 0.32) !important;
+  background: rgba(26, 20, 16, 0.88) !important;
+  border-color: rgba(182, 144, 106, 0.36) !important;
   color: #f3eadc !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.p-inputgroup-addon {
+  background: rgba(68, 51, 40, 0.92) !important;
+  border-color: rgba(182, 144, 106, 0.36) !important;
+  color: #f2e4d0 !important;
+  font-weight: 600;
+}
+
+/* RO Dusty-Rose Sandstone Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(28, 21, 17, 0.85);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9c796b, #78594d);
+  border: 1px solid #4c372f;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #b38d7e, #8c695b);
+}
+
+@media (max-width: 960px) {
+  .ro-top-stat-row {
+    flex-wrap: wrap !important;
+  }
+  .ro-top-stat-col {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
 }
 
 .p-dropdown:not(.p-disabled):hover,
@@ -213,13 +440,13 @@ app-root,
   border-color: rgba(226, 180, 120, 0.75) !important;
   color: #fff6e8 !important;
 }
-</style><script id="zj-auto-refresh">(function(){try{var v='dcdcf68a67';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+</style><script id="zj-auto-refresh">(function(){try{var v='852525175d';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <script id="data-cache-buster">(function(){var v='4730d871',re=/assets\/demo\/data\/[^?#]+\.json$/i;var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==='string'&&re.test(u))u+='?v='+v;return xo.apply(this,[m,u].concat([].slice.call(arguments,2)));};if(window.fetch){var wf=window.fetch;window.fetch=function(i,n){if(typeof i==='string'&&re.test(i))i+='?v='+v;return wf.call(this,i,n);};}})();</script>
 </head>
 
   <body>
     <app-root></app-root>
-  <script src="polyfills.AFW2LLU2.js?v=dcdcf68a67" type="module"></script><script src="scripts.4FWRIP5I.js?v=dcdcf68a67" defer></script><script src="main.VGX2PA2L.js?v=dcdcf68a67" type="module"></script><script id="ro-altq-ui-script">(function () {
+  <script src="polyfills.AFW2LLU2.js?v=852525175d" type="module"></script><script src="scripts.4FWRIP5I.js?v=852525175d" defer></script><script src="main.VGX2PA2L.js?v=852525175d" type="module"></script><script id="ro-altq-ui-script">(function () {
   'use strict';
 
   var ROOT_ID = 'ro-altq-root';
@@ -230,6 +457,13 @@ app-root,
     rafId: 0,
     statusCollapsed: false,
     advCollapsed: false,
+    topStatusCollapsed: false,
+    topAdvCollapsed: false,
+    charCardCollapsed: false,
+    topEventsBound: false,
+    openStatKey: null,
+    openStatRect: null,
+    openStatFilter: '',
     equipShown: true,
     activeTab: 'general',
     showEquipStatus: true,
@@ -401,6 +635,48 @@ app-root,
       '.roq-diamond.filled{background:#c85a5a;border-color:#7c2b2b;color:#fff;cursor:pointer;}',
       '.roq-diamond.filled:hover{filter:brightness(1.1);}',
       '.roq-diamond.filled.active{outline:2px solid #2b5cb8;}',
+      /* Top Interactive RO Status Window */
+      '#ro-top-status-host{display:flex;flex-direction:column;gap:3px;font-family:"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;font-size:12.5px;color:#0d0d0d;user-select:none;-webkit-font-smoothing:subpixel-antialiased;}',
+      '#ro-top-status-host .roq-titlebar{height:22px;font-size:12.5px;padding:0 6px;}',
+      '#ro-top-status-host .roq-dot{width:9px;height:9px;}',
+      '#ro-top-status-host .roq-winbtn{width:15px;height:15px;line-height:13px;font-size:11px;}',
+      '#ro-top-status-host .roq-stat-grid{grid-template-columns:160px 104px 1fr;}',
+      '#ro-top-status-host .roq-srow{height:23px;gap:3px;}',
+      '#ro-top-status-host .roq-srow-lbl{width:28px;flex:0 0 28px;font-size:12px;}',
+      '#ro-top-status-host .roq-srow-val{display:flex;align-items:center;justify-content:center;gap:2px;padding:0 3px;height:20px;line-height:19px;font-size:12.5px;}',
+      '#ro-top-status-host .roq-srow-cost{width:24px;flex:0 0 24px;height:20px;line-height:18px;font-size:11.5px;}',
+      '#ro-top-status-host .roq-kv{height:21px;font-size:12px;}',
+      '#ro-top-status-host .roq-subfoot .roq-kv{height:20px;}',
+      '#ro-top-status-host .roq-guild-val{max-width:120px;}',
+      '.roq-stat-pick{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:46px;height:17px;padding:0 5px;background:linear-gradient(180deg,#ffffff,#e9e9e9);border:1px solid #b8b8b8;border-radius:2px;color:#0b0b0b;font:700 12.5px/1 "Segoe UI",Tahoma,sans-serif;cursor:pointer;text-align:center;}',
+      '.roq-stat-pick:hover:not(:disabled){background:#eef5ff;border-color:#5a84d6;color:#0e3d9c;}',
+      '.roq-stat-pick.open{background:#dce9ff;border-color:#2b5cb8;color:#0e3d9c;}',
+      '.roq-stat-pick:disabled{color:#777;background:#efefef;border-color:#d0d0d0;cursor:not-allowed;}',
+      '.roq-pick-caret{font-size:9px;color:#3d5480;line-height:1;}',
+      '.roq-top-bonus{color:#153e8c;font-weight:700;font-size:12px;white-space:nowrap;}',
+      /* Large Centered Classic RO Stat Picker Popover */
+      '#ro-stat-popover{position:fixed;z-index:99999;width:146px;background:#fff;border:1px solid #5c5c5c;border-radius:5px 5px 3px 3px;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 1px 1px 0 #fff;overflow:hidden;font-family:"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;}',
+      '#ro-stat-popover .roq-titlebar{height:22px;padding:0 6px;font-size:12px;}',
+      '.roq-pop-search{padding:4px 6px;background:#f5f2ed;border-bottom:1px solid #d8d1c7;}',
+      '.roq-pop-input{width:100%;height:26px;border:1px solid #b8afa4;border-radius:3px;background:#fff;color:#111;font:700 13px/1 "Segoe UI",Tahoma,sans-serif;text-align:center;outline:none;}',
+      '.roq-pop-input:focus{border-color:#3a6fd1;box-shadow:0 0 0 2px rgba(58,111,209,.18);}',
+      '.roq-pop-list{max-height:280px;overflow-y:auto;padding:2px 0;background:#fff;}',
+      '.roq-pop-list::-webkit-scrollbar{width:10px;}',
+      '.roq-pop-list::-webkit-scrollbar-track{background:#f2eee8;border-left:1px solid #d6d0c7;}',
+      '.roq-pop-list::-webkit-scrollbar-thumb{background:#d4b6b1;border:1px solid #a88782;border-radius:2px;}',
+      '.roq-pop-item{display:flex;align-items:center;justify-content:center;width:100%;height:29px;border:none;border-bottom:1px solid #f2efe9;background:#fff;color:#141414;font:700 14.5px/1 "Segoe UI",Tahoma,sans-serif;text-align:center;cursor:pointer;font-variant-numeric:tabular-nums;}',
+      '.roq-pop-item:nth-child(odd){background:#faf8f4;}',
+      '.roq-pop-item:hover{background:#e7f0ff;color:#0e3d9c;}',
+      '.roq-pop-item.active{background:#2d6cdf;color:#fff;}',
+      /* Classic RO Character HP/SP Text Window (under top-left Name/Class panel) */
+      '#ro-char-hpsp-card{margin-top:6px;background:#ffffff;border:1px solid #8a7874;border-radius:5px 5px 3px 3px;box-shadow:inset 1px 1px 0 #fff,2px 3px 8px rgba(0,0,0,.38);overflow:hidden;font-family:"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;color:#111;user-select:none;-webkit-font-smoothing:subpixel-antialiased;}',
+      '.roq-ch-head{height:26px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px dashed #c89b94;background:linear-gradient(180deg,#ffffff,#faf5f4);font-size:14px;font-weight:700;color:#141414;}',
+      '.roq-ch-body{padding:7px 10px 8px;display:flex;flex-direction:column;gap:4px;background:#fff;}',
+      '.roq-ch-lv{font-size:14.5px;font-weight:700;color:#111;letter-spacing:.1px;}',
+      '.roq-ch-bars{display:flex;flex-direction:column;gap:3px;}',
+      '.roq-ch-lbl{font-size:15px;font-weight:700;color:#111;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;}',
+      '.roq-ch-foot{height:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f6f9ff 0%,#dce6f7 100%);border-top:1px solid #b8c7e0;color:#27447a;font-size:11px;line-height:1;cursor:pointer;}',
+      '.roq-ch-foot:hover{background:linear-gradient(180deg,#ffffff 0%,#e5eeff 100%);}',
       '@media (max-width:900px){.roq-stage,.roq-right-col{flex-wrap:wrap;overflow-x:visible;}.roq-left-col,.roq-eqstat-win,.roq-item-win{width:100%;flex:1 1 100%;}.roq-eqstat-win{max-height:440px;}}'
     ].join('\n');
 
@@ -837,23 +1113,8 @@ app-root,
     return out;
   }
 
-  function render() {
-    var comp = state.comp;
-    if (!comp) return;
-    injectStyles();
-    var root = ensureRoot();
-
-    if (state.panelHidden) {
-      root.innerHTML =
-        '<div class="roq-shell" style="padding:7px 12px;">' +
-          '<div class="roq-banner" style="margin:0;padding:0;border:none;">' +
-            '<div class="roq-banner-title">RO In-Game Preview (Alt+Q) <span class="roq-banner-pill">ซ่อนหน้าต่างอยู่</span></div>' +
-            '<button type="button" class="roq-topbtn active" data-act="toggle-panel">แสดงหน้าต่าง Alt+Q</button>' +
-          '</div>' +
-        '</div>';
-      return;
-    }
-
+  function buildStatusAndAdvHtml(comp, opts) {
+    var interactive = !!(opts && opts.interactive);
     var model = comp.model || {};
     var ts = comp.totalSummary || {};
     var calc = ts.calc || {};
@@ -866,39 +1127,55 @@ app-root,
     var equipMatk = num(weapon.baseWeaponMatk) + num(weapon.refineBonus) + num(calc.leftWeaponRefineBonus) + num(ts.matk);
     var hPlus = num(ts.hplus, Math.floor((num(model.spl) + num(model.jobSpl) + num(ts.spl)) / 3));
 
-    var baseStats = ['str', 'agi', 'vit', 'int', 'dex', 'luk'];
-    var baseStatRowsHtml = baseStats.map(function (k) {
-      var b = num(model[k], 1);
-      var bon = num(model['job' + cap(k)], 0) + num(ts[k], 0);
-      return (
-        '<div class="roq-srow">' +
-          '<span class="roq-srow-lbl">' + cap(k) + '</span>' +
-          '<span class="roq-srow-val">' + b + '+' + bon + '</span>' +
-          '<span class="roq-srow-cost">' + nextStatCost(b) + '</span>' +
-        '</div>'
-      );
-    }).join('');
+    var isStatusCol = interactive ? state.topStatusCollapsed : state.statusCollapsed;
+    var isAdvCol = interactive ? state.topAdvCollapsed : state.advCollapsed;
+    var actStatus = interactive ? 'toggle-top-status' : 'toggle-status';
+    var actAdv = interactive ? 'toggle-top-adv' : 'toggle-adv';
+    var allowTrait = comp.isAllowTraitStat !== false;
 
-    var traitStats = ['pow', 'sta', 'wis', 'spl', 'con', 'crt'];
-    var traitRowsHtml = traitStats.map(function (k) {
-      var b = num(model[k], 0);
+    function renderStatRow(k, isTrait) {
+      var defVal = isTrait ? 0 : 1;
+      var b = num(model[k], defVal);
       var bon = num(model['job' + cap(k)], 0) + num(ts[k], 0);
+      var cost = isTrait ? nextTraitCost(b) : nextStatCost(b);
+      var dis = isTrait && !allowTrait;
+      var maxVal = isTrait ? 120 : 130;
+
+      if (interactive) {
+        var isOpen = state.openStatKey === k;
+        return (
+          '<div class="roq-srow">' +
+            '<span class="roq-srow-lbl">' + cap(k) + '</span>' +
+            '<span class="roq-srow-val">' +
+              '<button type="button" class="roq-stat-pick' + (isOpen ? ' open' : '') + '" data-pick-stat="' + k + '"' + (dis ? ' disabled' : '') + '>' + b + '<span class="roq-pick-caret">▾</span></button>' +
+              '<span class="roq-top-bonus">+' + bon + '</span>' +
+            '</span>' +
+            '<span class="roq-srow-cost" title="แต้มที่ใช้สำหรับอัป 1 Stat">' + cost + '</span>' +
+          '</div>'
+        );
+      }
+
       return (
         '<div class="roq-srow">' +
           '<span class="roq-srow-lbl">' + cap(k) + '</span>' +
           '<span class="roq-srow-val">' + b + '+' + bon + '</span>' +
-          '<span class="roq-srow-cost">' + nextTraitCost(b) + '</span>' +
+          '<span class="roq-srow-cost">' + cost + '</span>' +
         '</div>'
       );
-    }).join('');
+    }
+
+    var baseStats = ['str', 'agi', 'vit', 'int', 'dex', 'luk'];
+    var baseStatRowsHtml = baseStats.map(function (k) { return renderStatRow(k, false); }).join('');
+    var traitStats = ['pow', 'sta', 'wis', 'spl', 'con', 'crt'];
+    var traitRowsHtml = traitStats.map(function (k) { return renderStatRow(k, true); }).join('');
 
     var statusWinHtml =
       '<div class="roq-win">' +
         '<div class="roq-titlebar">' +
           '<div class="roq-tb-left"><span class="roq-dot"></span>Status</div>' +
-          '<button type="button" class="roq-winbtn" data-act="toggle-status">' + (state.statusCollapsed ? '+' : '−') + '</button>' +
+          '<button type="button" class="roq-winbtn" data-act="' + actStatus + '">' + (isStatusCol ? '+' : '−') + '</button>' +
         '</div>' +
-        (state.statusCollapsed ? '' :
+        (isStatusCol ? '' :
           '<div class="roq-stat-grid">' +
             '<div class="roq-stat-rows">' + baseStatRowsHtml + '</div>' +
             '<div class="roq-mid-rows">' +
@@ -923,10 +1200,10 @@ app-root,
     var advWinHtml =
       '<div class="roq-win">' +
         '<div class="roq-titlebar">' +
-          '<div class="roq-tb-left">' + (state.advCollapsed ? '»' : '«') + ' Advanced Status</div>' +
-          '<button type="button" class="roq-winbtn" data-act="toggle-adv">' + (state.advCollapsed ? '+' : '−') + '</button>' +
+          '<div class="roq-tb-left">' + (isAdvCol ? '»' : '«') + ' Advanced Status</div>' +
+          '<button type="button" class="roq-winbtn" data-act="' + actAdv + '">' + (isAdvCol ? '+' : '−') + '</button>' +
         '</div>' +
-        (state.advCollapsed ? '' :
+        (isAdvCol ? '' :
           '<div class="roq-stat-grid">' +
             '<div class="roq-stat-rows">' + traitRowsHtml + '</div>' +
             '<div class="roq-mid-rows">' +
@@ -946,6 +1223,339 @@ app-root,
             '</div>' +
           '</div>') +
       '</div>';
+
+    return { statusWinHtml: statusWinHtml, advWinHtml: advWinHtml };
+  }
+
+  function isTraitKey(key) {
+    return key === 'pow' || key === 'sta' || key === 'wis' || key === 'spl' || key === 'con' || key === 'crt';
+  }
+
+  function closeStatPopover() {
+    state.openStatKey = null;
+    state.openStatRect = null;
+    state.openStatFilter = '';
+    var pop = document.getElementById('ro-stat-popover');
+    if (pop) pop.remove();
+  }
+
+  function renderStatPopover(focusInput) {
+    var comp = state.comp;
+    var key = state.openStatKey;
+    var rect = state.openStatRect;
+    var existing = document.getElementById('ro-stat-popover');
+    if (!comp || !key || !rect) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    var isTrait = isTraitKey(key);
+    var minV = isTrait ? 0 : 1;
+    var maxV = isTrait ? 120 : 130;
+    var curVal = num((comp.model || {})[key], minV);
+    var fTxt = (state.openStatFilter || '').trim();
+
+    var itemsHtml = '';
+    for (var v = minV; v <= maxV; v++) {
+      var s = String(v);
+      if (fTxt && s.indexOf(fTxt) === -1) continue;
+      itemsHtml += '<button type="button" class="roq-pop-item' + (v === curVal ? ' active' : '') + '" data-pop-val="' + v + '">' + v + '</button>';
+    }
+    if (!itemsHtml) {
+      itemsHtml = '<div style="padding:12px;text-align:center;color:#777;font-size:12px;">ไม่พบเลขที่ค้นหา</div>';
+    }
+
+    if (!existing) {
+      existing = document.createElement('div');
+      existing.id = 'ro-stat-popover';
+      document.body.appendChild(existing);
+    }
+
+    existing.innerHTML =
+      '<div class="roq-titlebar">' +
+        '<div class="roq-tb-left"><span class="roq-dot"></span>' + cap(key) + ' (' + minV + '–' + maxV + ')</div>' +
+        '<button type="button" class="roq-winbtn" data-pop-close="1">×</button>' +
+      '</div>' +
+      '<div class="roq-pop-search"><input type="text" inputmode="numeric" class="roq-pop-input" value="' + esc(state.openStatFilter) + '" placeholder="พิมพ์เลขแล้ว Enter"></div>' +
+      '<div class="roq-pop-list">' + itemsHtml + '</div>';
+
+    var popW = 146;
+    var popH = existing.offsetHeight || 336;
+    var left = Math.round(rect.left + rect.width / 2 - popW / 2);
+    left = Math.max(8, Math.min(window.innerWidth - popW - 8, left));
+    var top = Math.round(rect.bottom + 4);
+    if (top + popH > window.innerHeight - 8 && rect.top > popH + 8) {
+      top = Math.round(rect.top - popH - 4);
+    } else if (top + popH > window.innerHeight - 8) {
+      top = Math.max(8, window.innerHeight - popH - 8);
+    }
+    existing.style.left = left + 'px';
+    existing.style.top = top + 'px';
+
+    var listEl = existing.querySelector('.roq-pop-list');
+    var activeItem = existing.querySelector('.roq-pop-item.active');
+    if (listEl && activeItem) {
+      listEl.scrollTop = Math.max(0, activeItem.offsetTop - listEl.clientHeight / 2 + activeItem.offsetHeight / 2);
+    }
+    if (focusInput) {
+      var inp = existing.querySelector('.roq-pop-input');
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    }
+  }
+
+  function renderTopStatus(comp) {
+    var firstInput = document.querySelector('app-ro-calculator app-status-input');
+    var col5 = firstInput ? firstInput.closest('.col-5') : null;
+    if (!col5) return;
+
+    col5.classList.add('ro-top-stat-col');
+    var rowEl = col5.parentElement;
+    if (rowEl) {
+      rowEl.classList.add('ro-top-stat-row');
+      var col7 = null;
+      for (var ci = 0; ci < rowEl.children.length; ci++) {
+        if (rowEl.children[ci].classList.contains('col-7')) {
+          col7 = rowEl.children[ci];
+          break;
+        }
+      }
+      if (col7) {
+        col7.classList.remove('ro-combat-win');
+        col7.classList.add('ro-combat-col');
+        var combatGrid = null;
+        for (var gi = 0; gi < col7.children.length; gi++) {
+          if (col7.children[gi].classList.contains('grid')) {
+            combatGrid = col7.children[gi];
+            break;
+          }
+        }
+        if (combatGrid) {
+          combatGrid.classList.add('ro-combat-card');
+          var existingTb = document.getElementById('ro-combat-titlebar');
+          if (!existingTb) {
+            existingTb = document.createElement('div');
+            existingTb.id = 'ro-combat-titlebar';
+            existingTb.className = 'roq-titlebar';
+            existingTb.innerHTML = '<div class="roq-tb-left"><span class="roq-dot"></span>Combat Status</div>';
+          }
+          if (existingTb.parentElement !== combatGrid) {
+            combatGrid.insertBefore(existingTb, combatGrid.firstChild);
+          }
+        }
+        var compareEl = col7.querySelector('.item_label_compare');
+        if (compareEl && compareEl.parentElement !== col7) {
+          col7.appendChild(compareEl);
+        }
+      }
+    }
+
+    var host = document.getElementById('ro-top-status-host');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'ro-top-status-host';
+      col5.appendChild(host);
+    }
+
+    var built = buildStatusAndAdvHtml(comp, { interactive: true });
+    host.innerHTML = built.statusWinHtml + built.advWinHtml;
+
+    var col8 = col5.closest('.col-8');
+    var col4 = null;
+    if (col8 && col8.parentElement) {
+      for (var c4i = 0; c4i < col8.parentElement.children.length; c4i++) {
+        if (col8.parentElement.children[c4i].classList.contains('col-4')) {
+          col4 = col8.parentElement.children[c4i];
+          break;
+        }
+      }
+    }
+    if (col4) {
+      var charCard = document.getElementById('ro-char-hpsp-card');
+      if (!charCard) {
+        charCard = document.createElement('div');
+        charCard.id = 'ro-char-hpsp-card';
+        col4.appendChild(charCard);
+      } else if (charCard.parentElement !== col4) {
+        col4.appendChild(charCard);
+      }
+      var m = comp.model || {};
+      var calcData = (comp.totalSummary && comp.totalSummary.calc) || {};
+      var jobInfo = getJobInfo(comp);
+      var nameInp = col4.querySelector('input[placeholder="Name"]');
+      var typedName = nameInp && nameInp.value ? nameInp.value.trim() : '';
+      var profileTitle = getPresetLabel(comp) || typedName || jobInfo.label;
+      var maxHpVal = num(calcData.maxHp, 0);
+      var maxSpVal = num(calcData.maxSp, 0);
+      charCard.innerHTML =
+        '<div class="roq-ch-head">' +
+          '<div class="roq-tb-left"><span class="roq-dot"></span><span>' + esc(profileTitle) + '</span></div>' +
+          '<button type="button" class="roq-winbtn" data-act="toggle-char-card">' + (state.charCardCollapsed ? '+' : '−') + '</button>' +
+        '</div>' +
+        (state.charCardCollapsed ? '' :
+          '<div class="roq-ch-body">' +
+            '<div class="roq-ch-lv">Lv ' + num(m.level, 1) + ' / ' + esc(jobInfo.label) + ' / J.Lv ' + num(m.jobLevel, 1) + '</div>' +
+            '<div class="roq-ch-bars">' +
+              '<span class="roq-ch-lbl">HP ' + fmt(maxHpVal) + ' / ' + fmt(maxHpVal) + '</span>' +
+              '<span class="roq-ch-lbl">SP ' + fmt(maxSpVal) + ' / ' + fmt(maxSpVal) + '</span>' +
+            '</div>' +
+          '</div>') +
+        '<div class="roq-ch-foot" data-act="toggle-char-card">' + (state.charCardCollapsed ? '▴' : '▾') + '</div>';
+    }
+
+    if (state.openStatKey) {
+      var pickBtn = host.querySelector('[data-pick-stat="' + state.openStatKey + '"]');
+      if (pickBtn) state.openStatRect = pickBtn.getBoundingClientRect();
+      var popInp = document.querySelector('#ro-stat-popover .roq-pop-input');
+      var typingHere = popInp && document.activeElement === popInp;
+      if (!typingHere) renderStatPopover(false);
+    }
+  }
+
+  function applyStatChange(key, nextVal) {
+    var comp = state.comp;
+    if (!comp || !comp.model) return;
+    var isTrait = isTraitKey(key);
+    if (isTrait && comp.isAllowTraitStat === false) return;
+    var minV = isTrait ? 0 : 1;
+    var maxV = isTrait ? 120 : 130;
+    var val = Math.max(minV, Math.min(maxV, Math.floor(num(nextVal, minV))));
+    comp.model[key] = val;
+    if (typeof comp.onBaseStatusChange === 'function') {
+      comp.onBaseStatusChange();
+    }
+    scheduleRender();
+  }
+
+  function ensureTopEventsBound() {
+    if (state.topEventsBound) return;
+    state.topEventsBound = true;
+
+    document.addEventListener('input', function (ev) {
+      var pop = document.getElementById('ro-stat-popover');
+      if (!pop || !pop.contains(ev.target)) return;
+      var inp = ev.target.closest('.roq-pop-input');
+      if (!inp) return;
+      state.openStatFilter = inp.value;
+      renderStatPopover(false);
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (!state.openStatKey) return;
+      if (ev.key === 'Escape') {
+        closeStatPopover();
+        renderTopStatus(state.comp);
+        return;
+      }
+      if (ev.key === 'Enter') {
+        var pop = document.getElementById('ro-stat-popover');
+        var inp = pop ? pop.querySelector('.roq-pop-input') : null;
+        if (inp && document.activeElement === inp) {
+          var vStr = inp.value.trim();
+          var targetKey = state.openStatKey;
+          if (/^\d+$/.test(vStr)) {
+            closeStatPopover();
+            applyStatChange(targetKey, Number(vStr));
+          } else {
+            var firstItem = pop.querySelector('.roq-pop-item[data-pop-val]');
+            if (firstItem) {
+              closeStatPopover();
+              applyStatChange(targetKey, Number(firstItem.getAttribute('data-pop-val')));
+            }
+          }
+        }
+      }
+    });
+
+    document.addEventListener('click', function (ev) {
+      var pop = document.getElementById('ro-stat-popover');
+      if (pop && pop.contains(ev.target)) {
+        if (ev.target.closest('[data-pop-close]')) {
+          closeStatPopover();
+          renderTopStatus(state.comp);
+          return;
+        }
+        var valBtn = ev.target.closest('[data-pop-val]');
+        if (valBtn) {
+          var targetKey = state.openStatKey;
+          var chosenVal = valBtn.getAttribute('data-pop-val');
+          closeStatPopover();
+          if (targetKey) applyStatChange(targetKey, chosenVal);
+        }
+        return;
+      }
+
+      var pickEl = ev.target.closest('#ro-top-status-host [data-pick-stat]');
+      if (pickEl && !pickEl.disabled) {
+        var k = pickEl.getAttribute('data-pick-stat');
+        if (state.openStatKey === k) {
+          closeStatPopover();
+          renderTopStatus(state.comp);
+        } else {
+          state.openStatKey = k;
+          state.openStatRect = pickEl.getBoundingClientRect();
+          state.openStatFilter = '';
+          renderTopStatus(state.comp);
+          renderStatPopover(true);
+        }
+        return;
+      }
+
+      if (state.openStatKey) {
+        closeStatPopover();
+        renderTopStatus(state.comp);
+      }
+
+      var topHost = document.getElementById('ro-top-status-host');
+      var charCard = document.getElementById('ro-char-hpsp-card');
+      var inTop = topHost && topHost.contains(ev.target);
+      var inChar = charCard && charCard.contains(ev.target);
+      if (!inTop && !inChar) return;
+
+      var actEl = ev.target.closest('[data-act]');
+      if (!actEl) return;
+      var act = actEl.getAttribute('data-act');
+      if (act === 'toggle-top-status') {
+        state.topStatusCollapsed = !state.topStatusCollapsed;
+        scheduleRender();
+      } else if (act === 'toggle-top-adv') {
+        state.topAdvCollapsed = !state.topAdvCollapsed;
+        scheduleRender();
+      } else if (act === 'toggle-char-card') {
+        state.charCardCollapsed = !state.charCardCollapsed;
+        scheduleRender();
+      }
+    });
+  }
+
+  function render() {
+    var comp = state.comp;
+    if (!comp) return;
+    injectStyles();
+    renderTopStatus(comp);
+    var root = ensureRoot();
+
+    if (state.panelHidden) {
+      root.innerHTML =
+        '<div class="roq-shell" style="padding:7px 12px;">' +
+          '<div class="roq-banner" style="margin:0;padding:0;border:none;">' +
+            '<div class="roq-banner-title">RO In-Game Preview (Alt+Q) <span class="roq-banner-pill">ซ่อนหน้าต่างอยู่</span></div>' +
+            '<button type="button" class="roq-topbtn active" data-act="toggle-panel">แสดงหน้าต่าง Alt+Q</button>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var model = comp.model || {};
+    var ts = comp.totalSummary || {};
+    var calc = ts.calc || {};
+    var dmg = ts.dmg || {};
+    var job = getJobInfo(comp);
+    var bottomBuilt = buildStatusAndAdvHtml(comp, { interactive: false });
+    var statusWinHtml = bottomBuilt.statusWinHtml;
+    var advWinHtml = bottomBuilt.advWinHtml;
 
     var leftSlots = [
       { key: 'headUpper', wm: 'HEAD:TOP' },
@@ -1265,6 +1875,7 @@ app-root,
 
   window.__roAltQSync = function (comp) {
     if (!comp) return;
+    ensureTopEventsBound();
     state.comp = comp;
     window.__roAltQComp = comp;
     scheduleRender();
