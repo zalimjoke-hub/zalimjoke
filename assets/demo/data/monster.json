@@ -32438,5 +32438,60 @@
       "scaleName": "Large",
       "raceName": "Formless"
     }
+  },
+  "990002": {
+    "id": 990002,
+    "dbname": "S_DUMMY_100_MRES5000",
+    "name": "เสา 1/100 Mres 5000",
+    "name_k": "เสา 1/100 Mres 5000",
+    "spawn": "hero_tra,tra_fild",
+    "stats": {
+      "attackRange": 1,
+      "level": 100,
+      "health": 2000000000,
+      "sp": 1,
+      "str": 1,
+      "int": 1,
+      "vit": 1,
+      "dex": 1,
+      "agi": 1,
+      "luk": 1,
+      "rechargeTime": 1672,
+      "atk1": 10,
+      "atk2": 10,
+      "attack": {
+        "minimum": 109,
+        "maximum": 113
+      },
+      "magicAttack": {
+        "minimum": 108,
+        "maximum": 114
+      },
+      "defense": 0,
+      "baseExperience": 0,
+      "jobExperience": 0,
+      "aggroRange": 10,
+      "escapeRange": 12,
+      "movementSpeed": 1000,
+      "attackSpeed": 672,
+      "attackedSpeed": 480,
+      "element": 20,
+      "scale": 2,
+      "race": 0,
+      "magicDefense": 0,
+      "hit": 301,
+      "flee": 271,
+      "ai": "MONSTER_TYPE_06",
+      "mvp": 0,
+      "class": 1,
+      "attr": 96,
+      "res": 0,
+      "mres": 5000,
+      "dmgtaken": 1,
+      "elementName": "Neutral 1",
+      "elementShortName": "Neutral",
+      "scaleName": "Large",
+      "raceName": "Formless"
+    }
   }
 }
