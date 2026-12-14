@@ -31,7 +31,7 @@
       }
     </script>
   <style>@-webkit-keyframes p-fadein{0%{opacity:0}to{opacity:1}}@-webkit-keyframes p-icon-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0deg);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}*{box-sizing:border-box}html{height:100%;font-size:14px}body{font-family:var(--font-family);color:var(--text-color);background-color:var(--surface-ground);margin:0;padding:0;min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=852525175d" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=852525175d"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=852525175d"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=852525175d"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=852525175d"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=852525175d"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=852525175d"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
+</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=9f23cea4fa" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=9f23cea4fa"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=9f23cea4fa"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=9f23cea4fa"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=9f23cea4fa"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=9f23cea4fa"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=9f23cea4fa"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
  * Soft Morroc Twilight Desert Theme (แสงมนๆ สบายตา ไม่แย่งความเด่นตัวอักษร)
  * Applies globally to both Local and GitHub Pages (dist/) builds.
  * ============================================================================ */
@@ -440,13 +440,115 @@ app-root,
   border-color: rgba(226, 180, 120, 0.75) !important;
   color: #fff6e8 !important;
 }
-</style><script id="zj-auto-refresh">(function(){try{var v='852525175d';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+
+/* Hide floating green theme/config gear button */
+app-config,
+.layout-config-button {
+  display: none !important;
+}
+
+/* Quick Name/ID search bar inside 🔍 Items dialog */
+#ro-item-name-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background: linear-gradient(180deg, rgba(46, 35, 27, 0.96), rgba(31, 23, 18, 0.98));
+  border: 1px solid rgba(196, 152, 98, 0.42);
+  border-radius: 6px;
+}
+
+#ro-item-search-input {
+  flex: 1 1 260px;
+  min-width: 200px;
+  height: 32px;
+  padding: 4px 10px;
+  background: #1a1410 !important;
+  color: #f6ebd8 !important;
+  border: 1px solid rgba(196, 152, 98, 0.5) !important;
+  border-radius: 4px;
+  font-size: 13px;
+  outline: none;
+}
+
+#ro-item-search-input:focus {
+  border-color: #e6b86a !important;
+  box-shadow: 0 0 0 2px rgba(230, 184, 106, 0.2);
+}
+
+#ro-item-search-input::placeholder {
+  color: rgba(222, 200, 168, 0.58);
+}
+
+#ro-item-search-clear {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 10px;
+  background: #3a2b20;
+  color: #f2dcc0;
+  border: 1px solid rgba(196, 152, 98, 0.45);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#ro-item-search-clear:hover {
+  background: #523b2a;
+  color: #fff;
+}
+
+#ro-item-name-search-bar .ro-item-search-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #f2cf74;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 8px;
+  background: rgba(94, 65, 42, 0.35);
+  border: 1px solid rgba(196, 152, 98, 0.28);
+  border-radius: 4px;
+}
+
+#ro-item-name-search-bar .ro-item-search-all input[type="checkbox"] {
+  accent-color: #e0ac54;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+/* Dock 🔍 Items button statically right below #ro-char-hpsp-card */
+#ro-item-search-dock {
+  margin-top: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+#ro-item-search-dock > button.ro-docked-items-btn {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  z-index: auto !important;
+  width: 100%;
+  justify-content: center;
+  padding: 7px 14px !important;
+  border-radius: 5px !important;
+  font-weight: 700;
+  font-size: 13.5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+}
+</style><script id="zj-auto-refresh">(function(){try{var v='9f23cea4fa';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <script id="data-cache-buster">(function(){var v='4730d871',re=/assets\/demo\/data\/[^?#]+\.json$/i;var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==='string'&&re.test(u))u+='?v='+v;return xo.apply(this,[m,u].concat([].slice.call(arguments,2)));};if(window.fetch){var wf=window.fetch;window.fetch=function(i,n){if(typeof i==='string'&&re.test(i))i+='?v='+v;return wf.call(this,i,n);};}})();</script>
 </head>
 
   <body>
     <app-root></app-root>
-  <script src="polyfills.AFW2LLU2.js?v=852525175d" type="module"></script><script src="scripts.4FWRIP5I.js?v=852525175d" defer></script><script src="main.VGX2PA2L.js?v=852525175d" type="module"></script><script id="ro-altq-ui-script">(function () {
+  <script src="polyfills.AFW2LLU2.js?v=9f23cea4fa" type="module"></script><script src="scripts.4FWRIP5I.js?v=9f23cea4fa" defer></script><script src="main.VGX2PA2L.js?v=9f23cea4fa" type="module"></script><script id="ro-altq-ui-script">(function () {
   'use strict';
 
   var ROOT_ID = 'ro-altq-root';
@@ -1403,6 +1505,24 @@ app-root,
             '</div>' +
           '</div>') +
         '<div class="roq-ch-foot" data-act="toggle-char-card">' + (state.charCardCollapsed ? '▴' : '▾') + '</div>';
+
+      var dock = document.getElementById('ro-item-search-dock');
+      if (!dock) {
+        dock = document.createElement('div');
+        dock.id = 'ro-item-search-dock';
+      }
+      if (dock.parentElement !== col4 || charCard.nextElementSibling !== dock) {
+        col4.insertBefore(dock, charCard.nextSibling);
+      }
+      var itemsBtn = dock.querySelector('button.ro-docked-items-btn') || document.querySelector('app-item-search > button.p-button-info');
+      if (itemsBtn && itemsBtn.parentElement !== dock) {
+        itemsBtn.classList.add('ro-docked-items-btn');
+        itemsBtn.style.position = '';
+        itemsBtn.style.top = '';
+        itemsBtn.style.right = '';
+        itemsBtn.style.zIndex = '';
+        dock.appendChild(itemsBtn);
+      }
     }
 
     if (state.openStatKey) {
@@ -1879,6 +1999,259 @@ app-root,
     state.comp = comp;
     window.__roAltQComp = comp;
     scheduleRender();
+  };
+
+  function resolveSearchItemPosition(it) {
+    if (!it) return 'otherList';
+    var t = it.itemTypeId;
+    var st = it.itemSubTypeId;
+    var loc = it.location;
+    var cp = it.compositionPos;
+    if (t === 1) return 'weaponList';
+    if (t === 4) return 'ammoList';
+    if (t === 3 || t === 3333) return 'consumableList';
+    if (t === 11) return 'enchants';
+    switch (st) {
+      case 512:
+        if (loc === 'Middle') return 'headMiddleList';
+        if (loc === 'Lower') return 'headLowerList';
+        return 'headUpperList';
+      case 514: return 'shieldList';
+      case 513: return 'armorList';
+      case 515: return 'garmentList';
+      case 516: return 'bootList';
+      case 517:
+      case 510:
+      case 511: return 'accList';
+      case 518: return 'petList';
+      case 526: return 'shadowArmorList';
+      case 527: return 'shadowShieldList';
+      case 528: return 'shadowBootList';
+      case 529: return 'shadowEarringList';
+      case 530: return 'shadowPendantList';
+      case 280: return 'shadowWeaponList';
+      case 519:
+      case 520:
+      case 521:
+      case 522:
+      case 71:
+      case 77:
+      case 78:
+      case 72:
+      case 73:
+      case 74:
+      case 76:
+      case 75: return 'costumeList';
+    }
+    if (t === 6) {
+      switch (cp) {
+        case 0:
+        case 2: return 'weaponCardList';
+        case 769: return 'headCardList';
+        case 32: return 'shieldCardList';
+        case 16: return 'armorCardList';
+        case 4: return 'garmentCardList';
+        case 64: return 'bootCardList';
+        case 128:
+        case 8:
+        case 136: return 'accCardList';
+        case 1021: return 'weaponCardList';
+        default: return 'weaponCardList';
+      }
+    }
+    return 'otherList';
+  }
+
+  function triggerAngularItemSearch() {
+    var btn = document.querySelector('app-item-search .search-btn button');
+    if (btn) {
+      btn.click();
+    } else if (window.__roItemSearchComp) {
+      window.__roItemSearchComp.onItemSearchFilterChange();
+    }
+  }
+
+  function ensureItemSearchBar(attempt) {
+    if (document.getElementById('ro-item-name-search-bar')) return;
+    var host = document.querySelector('app-item-search .p-dialog-content');
+    if (!host) {
+      if ((attempt || 0) < 12) {
+        setTimeout(function () { ensureItemSearchBar((attempt || 0) + 1); }, 45);
+      }
+      return;
+    }
+
+    var bar = document.createElement('div');
+    bar.id = 'ro-item-name-search-bar';
+    bar.innerHTML =
+      '<input id="ro-item-search-input" type="text" placeholder="\uD83D\uDD0D \u0E04\u0E49\u0E19\u0E2B\u0E32\u0E0A\u0E37\u0E48\u0E2D\u0E44\u0E2D\u0E40\u0E17\u0E47\u0E21 \u0E2B\u0E23\u0E37\u0E2D ID (\u0E40\u0E0A\u0E48\u0E19 Orrivane, Muqaddas, Ring of Evil, 24683)..." autocomplete="off" />' +
+      '<button type="button" id="ro-item-search-clear" title="\u0E25\u0E49\u0E32\u0E07\u0E04\u0E33\u0E04\u0E49\u0E19\u0E2B\u0E32">\u2715</button>' +
+      '<label class="ro-item-search-all"><input type="checkbox" id="ro-item-search-all-chk" checked /> \u0E17\u0E38\u0E01\u0E2D\u0E32\u0E0A\u0E35\u0E1E + \u0E22\u0E32/\u0E25\u0E39\u0E01\u0E18\u0E19\u0E39 (All Items)</label>';
+
+    host.insertBefore(bar, host.firstChild);
+
+    var inp = bar.querySelector('#ro-item-search-input');
+    var clr = bar.querySelector('#ro-item-search-clear');
+    var chk = bar.querySelector('#ro-item-search-all-chk');
+    var timer = null;
+
+    inp.addEventListener('input', function () {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        triggerAngularItemSearch();
+      }, 150);
+    });
+
+    inp.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') {
+        if (timer) clearTimeout(timer);
+        ev.preventDefault();
+        triggerAngularItemSearch();
+      }
+    });
+
+    clr.addEventListener('click', function () {
+      if (timer) clearTimeout(timer);
+      inp.value = '';
+      triggerAngularItemSearch();
+      inp.focus();
+    });
+
+    chk.addEventListener('change', function () {
+      var c = window.__roItemSearchComp;
+      var hasBonus = c && Array.isArray(c.selectedBonus) && c.selectedBonus.some(Boolean);
+      var hasPos = c && Array.isArray(c.selectedItemPositions) && c.selectedItemPositions.length > 0;
+      var hasSkill = c && Array.isArray(c.selectedOffensiveSkills) && c.selectedOffensiveSkills.length > 0;
+      if (inp.value.trim() || hasBonus || hasPos || hasSkill) {
+        triggerAngularItemSearch();
+      }
+    });
+  }
+
+  window.__roItemSearchHook = function (searchComp) {
+    if (!searchComp) return;
+    window.__roItemSearchComp = searchComp;
+    if (!searchComp.__roSearchPatched) {
+      searchComp.__roSearchPatched = true;
+      var origFilter = searchComp.onItemSearchFilterChange.bind(searchComp);
+      searchComp.onItemSearchFilterChange = function () {
+        var inpEl = document.getElementById('ro-item-search-input');
+        var chkEl = document.getElementById('ro-item-search-all-chk');
+        var query = inpEl ? String(inpEl.value || '').trim().toLowerCase() : '';
+        var searchAll = chkEl ? !!chkEl.checked : false;
+
+        var rawBonuses = Array.isArray(this.selectedBonus) ? this.selectedBonus.filter(Boolean) : [];
+        var hasCd = false;
+        var bonuses = [];
+        for (var bi = 0; bi < rawBonuses.length; bi++) {
+          if (rawBonuses[bi] === 'cd__') hasCd = true;
+          else bonuses.push(rawBonuses[bi]);
+        }
+        var posList = Array.isArray(this.selectedItemPositions) ? this.selectedItemPositions.filter(Boolean) : [];
+        var posSet = new Set(posList);
+        var skills = Array.isArray(this.selectedOffensiveSkills) ? this.selectedOffensiveSkills.filter(Boolean) : [];
+
+        if (!query && !searchAll) {
+          return origFilter();
+        }
+        if (!query && searchAll && bonuses.length === 0 && !hasCd && skills.length === 0 && posSet.size === 0) {
+          return origFilter();
+        }
+
+        var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+        var itemsMap = this.items || {};
+        var candidates;
+        if (searchAll) {
+          candidates = [];
+          var allVals = Object.values(itemsMap);
+          for (var ai = 0; ai < allVals.length; ai++) {
+            var it = allVals[ai];
+            if (!it || it.id == null) continue;
+            candidates.push({
+              label: it.name || String(it.id),
+              id: it.id,
+              value: it.id,
+              position: resolveSearchItemPosition(it)
+            });
+          }
+        } else {
+          candidates = Array.isArray(this.equipableItems) ? this.equipableItems : [];
+        }
+
+        var hasBonusOrSkill = bonuses.length > 0 || hasCd || skills.length > 0;
+        var seen = new Set();
+        var out = [];
+        for (var ci = 0; ci < candidates.length; ci++) {
+          var cand = candidates[ci];
+          if (!cand || seen.has(cand.value)) continue;
+          var s = itemsMap[cand.value];
+          if (!s) continue;
+
+          if (posSet.size > 0 && !posSet.has(cand.position)) continue;
+
+          if (tokens.length > 0) {
+            var hay = (String(s.id) + ' ' + (s.name || '') + ' ' + (cand.label || '') + ' ' + (s.aegisName || '')).toLowerCase();
+            var textOk = true;
+            for (var ti = 0; ti < tokens.length; ti++) {
+              if (hay.indexOf(tokens[ti]) === -1) {
+                textOk = false;
+                break;
+              }
+            }
+            if (!textOk) continue;
+          }
+
+          if (hasBonusOrSkill) {
+            var scr = s.script;
+            if (!scr) continue;
+            var skillHit = false;
+            if (skills.length > 0) {
+              if (hasCd) {
+                skillHit = skills.some(function (sk) { return !!scr['cd__' + sk]; });
+              } else {
+                var anySkill = skills.some(function (sk) {
+                  return !!(scr[sk] || scr['chance__' + sk] || scr['cd__' + sk] || scr['vct__' + sk] || scr['fct__' + sk] || scr['fix_vct__' + sk]);
+                });
+                if (!anySkill) continue;
+              }
+            }
+            var self = this;
+            var bonusOk = true;
+            if (bonuses.length > 0 || hasCd) {
+              if (hasCd) {
+                if (this.isSerchMatchAllBonus || bonuses.length === 0) {
+                  bonusOk = skillHit && bonuses.every(function (bk) { return self.matchesItemBonus(scr, bk); });
+                } else {
+                  bonusOk = skillHit || bonuses.some(function (bk) { return self.matchesItemBonus(scr, bk); });
+                }
+              } else if (this.isSerchMatchAllBonus || bonuses.length === 1) {
+                bonusOk = bonuses.every(function (bk) { return self.matchesItemBonus(scr, bk); });
+              } else {
+                bonusOk = bonuses.some(function (bk) { return self.matchesItemBonus(scr, bk); });
+              }
+            }
+            if (!bonusOk) continue;
+          }
+
+          seen.add(cand.value);
+          out.push(cand);
+        }
+
+        out.sort(function (a, b) {
+          return String(a.label || '').localeCompare(String(b.label || ''));
+        });
+
+        this.totalFilteredItems = out.length;
+        this.filteredItems = out;
+        this.activeFilteredItem = void 0;
+        this.activeFilteredItemDesc = void 0;
+        this.selectItemSource.next(null);
+        var selfComp = this;
+        setTimeout(function () { selfComp.itemSearchFirst = 0; }, 10);
+      };
+    }
+
+    setTimeout(function () { ensureItemSearchBar(0); }, 40);
   };
 })();
 </script></body>
