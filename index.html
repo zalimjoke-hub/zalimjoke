@@ -31,7 +31,7 @@
       }
     </script>
   <style>@-webkit-keyframes p-fadein{0%{opacity:0}to{opacity:1}}@-webkit-keyframes p-icon-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0deg);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}*{box-sizing:border-box}html{height:100%;font-size:14px}body{font-family:var(--font-family);color:var(--text-color);background-color:var(--surface-ground);margin:0;padding:0;min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=9f23cea4fa" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=9f23cea4fa"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=9f23cea4fa"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=9f23cea4fa"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=9f23cea4fa"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=9f23cea4fa"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=9f23cea4fa"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
+</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=20cf248246" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=20cf248246"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=20cf248246"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=20cf248246"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=20cf248246"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=20cf248246"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=20cf248246"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
  * Soft Morroc Twilight Desert Theme (แสงมนๆ สบายตา ไม่แย่งความเด่นตัวอักษร)
  * Applies globally to both Local and GitHub Pages (dist/) builds.
  * ============================================================================ */
@@ -542,13 +542,13 @@ app-config,
   font-size: 13.5px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
 }
-</style><script id="zj-auto-refresh">(function(){try{var v='9f23cea4fa';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+</style><script id="zj-auto-refresh">(function(){try{var v='20cf248246';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <script id="data-cache-buster">(function(){var v='4730d871',re=/assets\/demo\/data\/[^?#]+\.json$/i;var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==='string'&&re.test(u))u+='?v='+v;return xo.apply(this,[m,u].concat([].slice.call(arguments,2)));};if(window.fetch){var wf=window.fetch;window.fetch=function(i,n){if(typeof i==='string'&&re.test(i))i+='?v='+v;return wf.call(this,i,n);};}})();</script>
 </head>
 
   <body>
     <app-root></app-root>
-  <script src="polyfills.AFW2LLU2.js?v=9f23cea4fa" type="module"></script><script src="scripts.4FWRIP5I.js?v=9f23cea4fa" defer></script><script src="main.VGX2PA2L.js?v=9f23cea4fa" type="module"></script><script id="ro-altq-ui-script">(function () {
+  <script src="polyfills.AFW2LLU2.js?v=20cf248246" type="module"></script><script src="scripts.4FWRIP5I.js?v=20cf248246" defer></script><script src="main.VGX2PA2L.js?v=20cf248246" type="module"></script><script id="ro-altq-ui-script">(function () {
   'use strict';
 
   var ROOT_ID = 'ro-altq-root';
@@ -1650,11 +1650,151 @@ app-config,
     });
   }
 
+  function findTriggeredRowComp() {
+    var exact = document.querySelector('app-calc-value[label="Triggered:"]');
+    if (exact) return exact;
+    var all = document.querySelectorAll('app-calc-value');
+    for (var i = 0; i < all.length; i++) {
+      var txt = (all[i].textContent || '').trim();
+      if (txt.indexOf('Triggered:') === 0) return all[i];
+    }
+    return null;
+  }
+
+  function buildTrigStackRowHtml(label, cls, totalHit, minVal, maxVal, isCmp, cmpTotalHit, min2Val, max2Val) {
+    var lo1 = Math.min(Number(minVal || 0), Number(maxVal || 0));
+    var hi1 = Math.max(Number(minVal || 0), Number(maxVal || 0));
+    var isRange1 = lo1 !== hi1;
+    var hit1 = Number(totalHit || 0);
+    var valHtml1 = isRange1 ? (fmt(lo1) + ' - ' + fmt(hi1)) : fmt(hi1);
+    var totalHtml1 = '';
+    if (hit1 > 1) {
+      var totLo1 = hit1 * (isRange1 ? lo1 : hi1);
+      var totHi1 = hit1 * hi1;
+      totalHtml1 = ' <span class="total_dmg">(รวม ' + (isRange1 ? (fmt(totLo1) + ' - ' + fmt(totHi1)) : fmt(totHi1)) + ')</span>';
+    }
+    var hitPrefix1 = hit1 > 1 ? '<span>(' + hit1 + ' hits) </span>' : '';
+
+    var cmpHtml = '';
+    if (isCmp && max2Val != null) {
+      var lo2 = Math.min(Number(min2Val || 0), Number(max2Val || 0));
+      var hi2 = Math.max(Number(min2Val || 0), Number(max2Val || 0));
+      if (hi1 !== hi2 || lo1 !== lo2) {
+        var isRange2 = lo2 !== hi2;
+        var hit2 = Number(cmpTotalHit || 0);
+        var valHtml2 = isRange2 ? (fmt(lo2) + ' - ' + fmt(hi2)) : fmt(hi2);
+        var cmpCls = hi2 > hi1 ? 'compare_greater' : 'compare_lower';
+        var hitPrefix2 = hit2 > 1 ? '<span>(' + hit2 + ' hits) </span>' : '';
+        var totalHtml2 = '';
+        if (hit2 > 1) {
+          var totLo2 = hit2 * (isRange2 ? lo2 : hi2);
+          var totHi2 = hit2 * hi2;
+          totalHtml2 = ' <span class="total_dmg">(รวม ' + (isRange2 ? (fmt(totLo2) + ' - ' + fmt(totHi2)) : fmt(totHi2)) + ')</span>';
+        }
+        var avg1 = (hit1 || 1) * (lo1 + hi1) / 2;
+        var avg2 = (hit2 || 1) * (lo2 + hi2) / 2;
+        var pctHtml = '';
+        if (avg1 > 0) {
+          var pct = Math.floor(((avg2 - avg1) * 100 / avg1) * 10) / 10;
+          pctHtml = '<span class="text-lg font-medium px-1 ' + cmpCls + '">(' + (pct > 0 ? '+' : '') + pct + ' %)</span>';
+        }
+        cmpHtml =
+          '<span><i class="pi pi-arrow-right vs_sign px-1"></i>' +
+            hitPrefix2 +
+            '<span class="summary_compare font-semibold px-1">' + valHtml2 + '</span>' +
+            totalHtml2 +
+          '</span>' + pctHtml;
+      }
+    }
+
+    return (
+      '<div class="grid grid-nogutter"><div class="col-12"> ' +
+        esc(label) + ' ' +
+        hitPrefix1 +
+        '<span class="' + esc(cls) + '">' + valHtml1 + '</span>' +
+        totalHtml1 +
+        cmpHtml +
+      '</div></div>'
+    );
+  }
+
+  function renderTriggeredStackRows(comp) {
+    var trigCompEl = findTriggeredRowComp();
+    if (!trigCompEl) return;
+    var trigRow = trigCompEl.closest('.col-12') || trigCompEl.parentElement;
+    if (!trigRow || !trigRow.parentElement) return;
+
+    var row0 = document.getElementById('ro-trig-stack-0');
+    var rowMax = document.getElementById('ro-trig-stack-max');
+    if (!row0) {
+      row0 = document.createElement('div');
+      row0.id = 'ro-trig-stack-0';
+      row0.className = 'col-12';
+    }
+    if (!rowMax) {
+      rowMax = document.createElement('div');
+      rowMax.id = 'ro-trig-stack-max';
+      rowMax.className = 'col-12';
+    }
+    if (trigRow.nextElementSibling !== row0) {
+      trigRow.parentElement.insertBefore(row0, trigRow.nextSibling);
+    }
+    if (row0.nextElementSibling !== rowMax) {
+      trigRow.parentElement.insertBefore(rowMax, row0.nextSibling);
+    }
+
+    var ts = comp.totalSummary || {};
+    var ts2 = comp.totalSummary2 || {};
+    var dmg = ts.dmg;
+    var dmg2 = ts2.dmg;
+    var hasC1 = !!(comp.selectedChances && comp.selectedChances.length);
+    var hasC2 = !!(comp.selectedChances2 && comp.selectedChances2.length);
+    var isCmp = !!(comp.isEnableCompare && dmg2);
+
+    var show = !!(
+      dmg &&
+      dmg.maxStack > 0 &&
+      (dmg.comboSkillCount || 0) <= 1 &&
+      (hasC1 || hasC2) &&
+      ((dmg.effectedSkillDamageMin || 0) > 0 || (isCmp && (dmg2.effectedSkillDamageMin || 0) > 0))
+    );
+
+    if (!show) {
+      row0.style.display = 'none';
+      rowMax.style.display = 'none';
+      return;
+    }
+
+    var valSpan = trigCompEl.querySelector('.summary_chance');
+    var cls = valSpan ? valSpan.className : 'summary_chance px-1';
+    var hit1 = ts.calcSkill ? ts.calcSkill.totalHits : 1;
+    var hit2 = ts2.calcSkill ? ts2.calcSkill.totalHits : 1;
+
+    var min0_1 = hasC1 ? dmg.effectedNoStackMinCriDamage : dmg.noStackMinCriDamage;
+    var max0_1 = hasC1 ? dmg.effectedNoStackMaxCriDamage : dmg.noStackMaxCriDamage;
+    var min0_2 = dmg2 ? (hasC2 ? dmg2.effectedNoStackMinCriDamage : dmg2.noStackMinCriDamage) : null;
+    var max0_2 = dmg2 ? (hasC2 ? dmg2.effectedNoStackMaxCriDamage : dmg2.noStackMaxCriDamage) : null;
+
+    var minM_1 = hasC1 ? dmg.effectedSkillDamageMin : dmg.skillMinDamage;
+    var maxM_1 = hasC1 ? dmg.effectedSkillDamageMax : dmg.skillMaxDamage;
+    var minM_2 = dmg2 ? (hasC2 ? dmg2.effectedSkillDamageMin : dmg2.skillMinDamage) : null;
+    var maxM_2 = dmg2 ? (hasC2 ? dmg2.effectedSkillDamageMax : dmg2.skillMaxDamage) : null;
+
+    var lbl0 = 'Triggered ' + (dmg.skillNoStackDamageLabel || 'SkillCri 0 stack');
+    var lblMax = 'Triggered ' + (dmg.skillDamageLabel || ('SkillCri ' + dmg.maxStack + ' stacks'));
+
+    row0.style.display = '';
+    rowMax.style.display = '';
+    row0.innerHTML = buildTrigStackRowHtml(lbl0, cls, hit1, min0_1, max0_1, isCmp, hit2, min0_2, max0_2);
+    rowMax.innerHTML = buildTrigStackRowHtml(lblMax, cls, hit1, minM_1, maxM_1, isCmp, hit2, minM_2, maxM_2);
+  }
+
   function render() {
     var comp = state.comp;
     if (!comp) return;
     injectStyles();
     renderTopStatus(comp);
+    renderTriggeredStackRows(comp);
     var root = ensureRoot();
 
     if (state.panelHidden) {
