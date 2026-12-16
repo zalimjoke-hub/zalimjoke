@@ -31,7 +31,7 @@
       }
     </script>
   <style>@-webkit-keyframes p-fadein{0%{opacity:0}to{opacity:1}}@-webkit-keyframes p-icon-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0deg);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}*{box-sizing:border-box}html{height:100%;font-size:14px}body{font-family:var(--font-family);color:var(--text-color);background-color:var(--surface-ground);margin:0;padding:0;min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=9f39997032" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=9f39997032"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=9f39997032"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=9f39997032"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=9f39997032"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=9f39997032"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=9f39997032"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
+</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=dd7f89e464" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=dd7f89e464"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=dd7f89e464"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=dd7f89e464"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=dd7f89e464"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=dd7f89e464"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=dd7f89e464"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
  * Soft Morroc Twilight Desert Theme (แสงมนๆ สบายตา ไม่แย่งความเด่นตัวอักษร)
  * Applies globally to both Local and GitHub Pages (dist/) builds.
  * ============================================================================ */
@@ -542,13 +542,13 @@ app-config,
   font-size: 13.5px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
 }
-</style><script id="zj-auto-refresh">(function(){try{var v='9f39997032';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+</style><script id="zj-auto-refresh">(function(){try{var v='dd7f89e464';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <script id="data-cache-buster">(function(){var v='dea79729',re=/assets\/demo\/data\/[^?#]+\.json$/i;var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==='string'&&re.test(u))u+='?v='+v;return xo.apply(this,[m,u].concat([].slice.call(arguments,2)));};if(window.fetch){var wf=window.fetch;window.fetch=function(i,n){if(typeof i==='string'&&re.test(i))i+='?v='+v;return wf.call(this,i,n);};}})();</script>
 </head>
 
   <body>
     <app-root></app-root>
-  <script src="polyfills.AFW2LLU2.js?v=9f39997032" type="module"></script><script src="scripts.4FWRIP5I.js?v=9f39997032" defer></script><script src="main.VGX2PA2L.js?v=9f39997032" type="module"></script><script id="ro-altq-ui-script">(function () {
+  <script src="polyfills.AFW2LLU2.js?v=dd7f89e464" type="module"></script><script src="scripts.4FWRIP5I.js?v=dd7f89e464" defer></script><script src="main.VGX2PA2L.js?v=dd7f89e464" type="module"></script><script id="ro-altq-ui-script">(function () {
   'use strict';
 
   var ROOT_ID = 'ro-altq-root';
@@ -1367,37 +1367,48 @@ app-config,
       itemsHtml = '<div style="padding:12px;text-align:center;color:#777;font-size:12px;">ไม่พบเลขที่ค้นหา</div>';
     }
 
+    var needFullBuild = !existing || existing.getAttribute('data-stat-key') !== key || !existing.querySelector('.roq-pop-list');
     if (!existing) {
       existing = document.createElement('div');
       existing.id = 'ro-stat-popover';
       document.body.appendChild(existing);
     }
 
-    existing.innerHTML =
-      '<div class="roq-titlebar">' +
-        '<div class="roq-tb-left"><span class="roq-dot"></span>' + cap(key) + ' (' + minV + '–' + maxV + ')</div>' +
-        '<button type="button" class="roq-winbtn" data-pop-close="1">×</button>' +
-      '</div>' +
-      '<div class="roq-pop-search"><input type="text" inputmode="numeric" class="roq-pop-input" value="' + esc(state.openStatFilter) + '" placeholder="พิมพ์เลขแล้ว Enter"></div>' +
-      '<div class="roq-pop-list">' + itemsHtml + '</div>';
+    if (needFullBuild) {
+      existing.setAttribute('data-stat-key', key);
+      existing.innerHTML =
+        '<div class="roq-titlebar">' +
+          '<div class="roq-tb-left"><span class="roq-dot"></span>' + cap(key) + ' (' + minV + '–' + maxV + ')</div>' +
+          '<button type="button" class="roq-winbtn" data-pop-close="1">×</button>' +
+        '</div>' +
+        '<div class="roq-pop-search"><input type="text" inputmode="numeric" class="roq-pop-input" value="' + esc(state.openStatFilter) + '" placeholder="พิมพ์เลขแล้ว Enter"></div>' +
+        '<div class="roq-pop-list">' + itemsHtml + '</div>';
 
-    var popW = 146;
-    var popH = existing.offsetHeight || 336;
-    var left = Math.round(rect.left + rect.width / 2 - popW / 2);
-    left = Math.max(8, Math.min(window.innerWidth - popW - 8, left));
-    var top = Math.round(rect.bottom + 4);
-    if (top + popH > window.innerHeight - 8 && rect.top > popH + 8) {
-      top = Math.round(rect.top - popH - 4);
-    } else if (top + popH > window.innerHeight - 8) {
-      top = Math.max(8, window.innerHeight - popH - 8);
+      var popW = 146;
+      var popH = existing.offsetHeight || 336;
+      var left = Math.round(rect.left + rect.width / 2 - popW / 2);
+      left = Math.max(8, Math.min(window.innerWidth - popW - 8, left));
+      var top = Math.round(rect.bottom + 4);
+      if (top + popH > window.innerHeight - 8 && rect.top > popH + 8) {
+        top = Math.round(rect.top - popH - 4);
+      } else if (top + popH > window.innerHeight - 8) {
+        top = Math.max(8, window.innerHeight - popH - 8);
+      }
+      existing.style.left = left + 'px';
+      existing.style.top = top + 'px';
+    } else {
+      var existingList = existing.querySelector('.roq-pop-list');
+      if (existingList) existingList.innerHTML = itemsHtml;
     }
-    existing.style.left = left + 'px';
-    existing.style.top = top + 'px';
 
     var listEl = existing.querySelector('.roq-pop-list');
     var activeItem = existing.querySelector('.roq-pop-item.active');
-    if (listEl && activeItem) {
-      listEl.scrollTop = Math.max(0, activeItem.offsetTop - listEl.clientHeight / 2 + activeItem.offsetHeight / 2);
+    if (listEl) {
+      if (fTxt) {
+        listEl.scrollTop = 0;
+      } else if (activeItem) {
+        listEl.scrollTop = Math.max(0, activeItem.offsetTop - listEl.clientHeight / 2 + activeItem.offsetHeight / 2);
+      }
     }
     if (focusInput) {
       var inp = existing.querySelector('.roq-pop-input');
@@ -1573,6 +1584,7 @@ app-config,
         var pop = document.getElementById('ro-stat-popover');
         var inp = pop ? pop.querySelector('.roq-pop-input') : null;
         if (inp && document.activeElement === inp) {
+          ev.preventDefault();
           var vStr = inp.value.trim();
           var targetKey = state.openStatKey;
           if (/^\d+$/.test(vStr)) {
