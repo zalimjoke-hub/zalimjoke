@@ -327841,5 +327841,57 @@
                                                 "2---2"
                                             ]
                                }
-                }
+                },
+    "410395":  {
+                   "id":  410395,
+                   "aegisName":  "C_God_Of_Sun_Poring",
+                   "name":  "Costume Sun God Poring",
+                   "unidName":  "Ribbon",
+                   "resName":  "C_God_Of_Sun_Poring",
+                   "description":  "เครื่องประดับศักดิ์สิทธิ์แห่งสุริยัน ซึ่งได้รับพลังชีวิตจากเทพแห่งดวงอาทิตย์\nสัมผัสได้ถึงพลังแห่งดวงอาทิตย์ที่ไม่เคยลับขอบฟ้า ซึ่งแผ่ปกคลุมและคงอยู่ตลอดทั้งวัน\n\nลดระยะเวลาร่ายแบบคงที่ 100%\nลด Damage สะท้อนกลับที่ตนเองจะได้รับ 100%\n(ความสามารถของไอเท็มชิ้นนี้จะถูกลบหลังปิดปรับปรุงเซิร์ฟเวอร์วันที่ 10 มีนาคม 2570)\n\n^ffffff\u003cNAVI\u003e^4D4DFF[Designer Heidam]^000000\u003cINFO\u003emal_in01,20,124,0,100,0,0\u003c/INFO\u003e\u003c/NAVI\u003e^000000\n^b4b4b4สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 34 ได้^000000\n\nประเภท : ^777777Costume^000000 พลังป้องกัน : ^7777770^000000\nตำแหน่ง : ^777777Middle^000000 น้ำหนัก : ^7777770^000000\nเลเวลที่ต้องการ : ^7777771^000000\nอาชีพที่ใส่ได้ : ^777777ทุกอาชีพ^000000",
+                   "slots":  0,
+                   "itemTypeId":  2,
+                   "itemSubTypeId":  512,
+                   "itemLevel":  null,
+                   "attack":  0,
+                   "defense":  0,
+                   "weight":  0,
+                   "requiredLevel":  null,
+                   "location":  "Middle (Costume)",
+                   "compositionPos":  null,
+                   "canGrade":  false,
+                   "usableClass":  [
+                                       "all"
+                                   ],
+                   "script":  {
+                                  "fct":  [
+                                              "100"
+                                          ]
+                              }
+               },
+    "480801":  {
+                   "id":  480801,
+                   "aegisName":  "C_Garmbebe_Bag",
+                   "name":  "Costume Hatii Baby Backpack",
+                   "unidName":  "Hood",
+                   "resName":  "C_Garmbebe_Bag",
+                   "description":  "กระเป๋าเป้ที่ออกแบบโดยได้แรงบันดาลใจจาก Hatii Baby สุดน่ารัก\nไอเทมชิ้นนี้เป็นของสะสมสุดพิเศษที่นักผจญภัยผู้หลงรัก Hatii Baby ไม่ควรพลาด!\n\n^ffffff\u003cNAVI\u003e^4D4DFF[Designer Heidam]^000000\u003cINFO\u003emal_in01,20,124,0,100,0,0\u003c/INFO\u003e\u003c/NAVI\u003e^000000\n^b4b4b4สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 30 ได้^000000\n\nประเภท : ^777777Costume^000000 พลังป้องกัน : ^7777770^000000\nตำแหน่ง : ^777777Garment^000000 น้ำหนัก : ^7777770^000000\nเลเวลที่ต้องการ : ^7777771^000000\nอาชีพที่ใส่ได้ : ^777777ทุกอาชีพ^000000",
+                   "slots":  0,
+                   "itemTypeId":  2,
+                   "itemSubTypeId":  515,
+                   "itemLevel":  null,
+                   "attack":  0,
+                   "defense":  0,
+                   "weight":  0,
+                   "requiredLevel":  null,
+                   "location":  "Garment (Costume)",
+                   "compositionPos":  null,
+                   "canGrade":  false,
+                   "usableClass":  [
+                                       "all"
+                                   ],
+                   "script":  {
+
+                              }
+               }
 }
