@@ -31,7 +31,7 @@
       }
     </script>
   <style>@-webkit-keyframes p-fadein{0%{opacity:0}to{opacity:1}}@-webkit-keyframes p-icon-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0deg);transform:rotate(0)}to{-webkit-transform:rotate(359deg);transform:rotate(359deg)}}*{box-sizing:border-box}html{height:100%;font-size:14px}body{font-family:var(--font-family);color:var(--text-color);background-color:var(--surface-ground);margin:0;padding:0;min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=7d17ee4f98" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=7d17ee4f98"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=7d17ee4f98"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=7d17ee4f98"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=7d17ee4f98"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=7d17ee4f98"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=7d17ee4f98"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
+</style><link rel="stylesheet" href="styles.PYQJLL7P.css?v=9088f3fc6d" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.PYQJLL7P.css?v=9088f3fc6d"></noscript><link rel="modulepreload" href="chunk-VVTEBHPU.js?v=9088f3fc6d"><link rel="modulepreload" href="chunk-3PTS44TU.js?v=9088f3fc6d"><link rel="modulepreload" href="chunk-IQZEYFR4.js?v=9088f3fc6d"><link rel="modulepreload" href="chunk-36WVAQTV.js?v=9088f3fc6d"><link rel="modulepreload" href="chunk-QDKH3UGX.js?v=9088f3fc6d"><style id="zalimjoke-ui">app-topbar .layout-topbar{display:none!important}.layout-main-container{padding-top:.75rem!important}</style><style id="zalimjoke-morroc-theme">/* ============================================================================
  * Soft Morroc Twilight Desert Theme (แสงมนๆ สบายตา ไม่แย่งความเด่นตัวอักษร)
  * Applies globally to both Local and GitHub Pages (dist/) builds.
  * ============================================================================ */
@@ -261,10 +261,8 @@ app-root,
 .card,
 .p-panel .p-panel-content,
 .p-accordion .p-accordion-content {
-  background: rgba(34, 26, 21, 0.82) !important;
+  background: rgba(34, 26, 21, 0.90) !important;
   border-color: rgba(196, 158, 128, 0.30) !important;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
 }
 
 .p-panel .p-panel-header,
@@ -521,34 +519,65 @@ app-config,
   cursor: pointer;
 }
 
-/* Dock 🔍 Items button statically right below #ro-char-hpsp-card */
+/* Dock 🔍 Items & Import .rrf side-by-side right below Enable item slot to compare */
 #ro-item-search-dock {
   margin-top: 8px;
   width: 100%;
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: stretch;
 }
 
-#ro-item-search-dock > button.ro-docked-items-btn {
+#ro-item-search-dock > button.ro-docked-items-btn,
+#ro-item-search-dock > #ro-rrf-dock-btn {
   position: static !important;
   top: auto !important;
   right: auto !important;
   z-index: auto !important;
-  width: 100%;
-  justify-content: center;
-  padding: 7px 14px !important;
-  border-radius: 5px !important;
-  font-weight: 700;
-  font-size: 13.5px;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 36px;
+  margin: 0 !important;
+  padding: 7px 6px !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  background: #7dd3fc !important;
+  border: 1px solid #38bdf8 !important;
+  color: #0b1220 !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
 }
-</style><script id="zj-auto-refresh">(function(){try{var v='7d17ee4f98';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+
+#ro-item-search-dock > button.ro-docked-items-btn:hover,
+#ro-item-search-dock > #ro-rrf-dock-btn:hover {
+  background: #bae6fd !important;
+  border-color: #7dd3fc !important;
+  color: #020617 !important;
+}
+
+#ro-item-search-dock > button.ro-docked-items-btn .p-button-icon,
+#ro-item-search-dock > button.ro-docked-items-btn .p-button-label,
+#ro-item-search-dock > #ro-rrf-dock-btn svg,
+#ro-item-search-dock > #ro-rrf-dock-btn span {
+  color: #0b1220 !important;
+  font-weight: 700 !important;
+}
+</style><script id="zj-auto-refresh">(function(){try{var v='9088f3fc6d';var q=new URLSearchParams(location.search);if(q.get('v')===v&&window.history&&history.replaceState){history.replaceState(null,'',location.pathname+location.hash);}fetch('./version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==v&&sessionStorage.getItem('__zj_reloaded_v')!==d.v){sessionStorage.setItem('__zj_reloaded_v',d.v);location.replace(location.pathname+'?v='+encodeURIComponent(d.v)+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <script id="data-cache-buster">(function(){var v='994cd1bd',re=/assets\/demo\/data\/[^?#]+\.json$/i;var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==='string'&&re.test(u))u+='?v='+v;return xo.apply(this,[m,u].concat([].slice.call(arguments,2)));};if(window.fetch){var wf=window.fetch;window.fetch=function(i,n){if(typeof i==='string'&&re.test(i))i+='?v='+v;return wf.call(this,i,n);};}})();</script>
 </head>
 
   <body>
     <app-root></app-root>
-  <script src="polyfills.AFW2LLU2.js?v=7d17ee4f98" type="module"></script><script src="scripts.4FWRIP5I.js?v=7d17ee4f98" defer></script><script src="main.VGX2PA2L.js?v=7d17ee4f98" type="module"></script><script id="ro-altq-ui-script">(function () {
+  <script src="polyfills.AFW2LLU2.js?v=9088f3fc6d" type="module"></script><script src="scripts.4FWRIP5I.js?v=9088f3fc6d" defer></script><script src="main.VGX2PA2L.js?v=9088f3fc6d" type="module"></script><script id="ro-altq-ui-script">(function () {
   'use strict';
 
   var ROOT_ID = 'ro-altq-root';
@@ -571,6 +600,11 @@ app-config,
     showEquipStatus: true,
     selectedSlotKey: null,
     selectedSubItemId: null,
+    lastTopHtml: '',
+    lastCharCardHtml: '',
+    lastRootHtml: '',
+    lastTrig0Html: '',
+    lastTrigMaxHtml: '',
     panelHidden: false
   };
 
@@ -1463,6 +1497,30 @@ app-config,
         if (compareEl && compareEl.parentElement !== col7) {
           col7.appendChild(compareEl);
         }
+        var dock = document.getElementById('ro-item-search-dock');
+        if (!dock) {
+          dock = document.createElement('div');
+          dock.id = 'ro-item-search-dock';
+        }
+        if (compareEl) {
+          if (dock.parentElement !== col7 || compareEl.nextElementSibling !== dock) {
+            col7.insertBefore(dock, compareEl.nextSibling);
+          }
+        } else if (dock.parentElement !== col7) {
+          col7.appendChild(dock);
+        }
+        var itemsBtn = dock.querySelector('button.ro-docked-items-btn') || document.querySelector('app-item-search > button.p-button-info');
+        if (itemsBtn && itemsBtn.parentElement !== dock) {
+          itemsBtn.classList.add('ro-docked-items-btn');
+          itemsBtn.style.position = '';
+          itemsBtn.style.top = '';
+          itemsBtn.style.right = '';
+          itemsBtn.style.zIndex = '';
+          dock.insertBefore(itemsBtn, dock.firstChild);
+        }
+        if (!document.getElementById('ro-rrf-dock-btn') && typeof window.__roRrfEnsureDock === 'function') {
+          window.__roRrfEnsureDock();
+        }
       }
     }
 
@@ -1474,7 +1532,11 @@ app-config,
     }
 
     var built = buildStatusAndAdvHtml(comp, { interactive: true });
-    host.innerHTML = built.statusWinHtml + built.advWinHtml;
+    var nextTopHtml = built.statusWinHtml + built.advWinHtml;
+    if (nextTopHtml !== state.lastTopHtml || host.childElementCount === 0) {
+      host.innerHTML = nextTopHtml;
+      state.lastTopHtml = nextTopHtml;
+    }
 
     var col8 = col5.closest('.col-8');
     var col4 = null;
@@ -1503,7 +1565,7 @@ app-config,
       var profileTitle = getPresetLabel(comp) || typedName || jobInfo.label;
       var maxHpVal = num(calcData.maxHp, 0);
       var maxSpVal = num(calcData.maxSp, 0);
-      charCard.innerHTML =
+      var nextCharHtml =
         '<div class="roq-ch-head">' +
           '<div class="roq-tb-left"><span class="roq-dot"></span><span>' + esc(profileTitle) + '</span></div>' +
           '<button type="button" class="roq-winbtn" data-act="toggle-char-card">' + (state.charCardCollapsed ? '+' : '−') + '</button>' +
@@ -1517,23 +1579,9 @@ app-config,
             '</div>' +
           '</div>') +
         '<div class="roq-ch-foot" data-act="toggle-char-card">' + (state.charCardCollapsed ? '▴' : '▾') + '</div>';
-
-      var dock = document.getElementById('ro-item-search-dock');
-      if (!dock) {
-        dock = document.createElement('div');
-        dock.id = 'ro-item-search-dock';
-      }
-      if (dock.parentElement !== col4 || charCard.nextElementSibling !== dock) {
-        col4.insertBefore(dock, charCard.nextSibling);
-      }
-      var itemsBtn = dock.querySelector('button.ro-docked-items-btn') || document.querySelector('app-item-search > button.p-button-info');
-      if (itemsBtn && itemsBtn.parentElement !== dock) {
-        itemsBtn.classList.add('ro-docked-items-btn');
-        itemsBtn.style.position = '';
-        itemsBtn.style.top = '';
-        itemsBtn.style.right = '';
-        itemsBtn.style.zIndex = '';
-        dock.appendChild(itemsBtn);
+      if (nextCharHtml !== state.lastCharCardHtml || charCard.childElementCount === 0) {
+        charCard.innerHTML = nextCharHtml;
+        state.lastCharCardHtml = nextCharHtml;
       }
     }
 
@@ -1798,8 +1846,16 @@ app-config,
 
     row0.style.display = '';
     rowMax.style.display = '';
-    row0.innerHTML = buildTrigStackRowHtml(lbl0, cls, hit1, min0_1, max0_1, isCmp, hit2, min0_2, max0_2);
-    rowMax.innerHTML = buildTrigStackRowHtml(lblMax, cls, hit1, minM_1, maxM_1, isCmp, hit2, minM_2, maxM_2);
+    var html0 = buildTrigStackRowHtml(lbl0, cls, hit1, min0_1, max0_1, isCmp, hit2, min0_2, max0_2);
+    var htmlMax = buildTrigStackRowHtml(lblMax, cls, hit1, minM_1, maxM_1, isCmp, hit2, minM_2, maxM_2);
+    if (html0 !== state.lastTrig0Html) {
+      row0.innerHTML = html0;
+      state.lastTrig0Html = html0;
+    }
+    if (htmlMax !== state.lastTrigMaxHtml) {
+      rowMax.innerHTML = htmlMax;
+      state.lastTrigMaxHtml = htmlMax;
+    }
   }
 
   function render() {
@@ -1811,13 +1867,17 @@ app-config,
     var root = ensureRoot();
 
     if (state.panelHidden) {
-      root.innerHTML =
+      var hiddenHtml =
         '<div class="roq-shell" style="padding:7px 12px;">' +
           '<div class="roq-banner" style="margin:0;padding:0;border:none;">' +
             '<div class="roq-banner-title">RO In-Game Preview (Alt+Q) <span class="roq-banner-pill">ซ่อนหน้าต่างอยู่</span></div>' +
             '<button type="button" class="roq-topbtn active" data-act="toggle-panel">แสดงหน้าต่าง Alt+Q</button>' +
           '</div>' +
         '</div>';
+      if (hiddenHtml !== state.lastRootHtml || root.childElementCount === 0) {
+        root.innerHTML = hiddenHtml;
+        state.lastRootHtml = hiddenHtml;
+      }
       return;
     }
 
@@ -2049,7 +2109,7 @@ app-config,
     var prevEqEl = root.querySelector('.roq-eqstat-list');
     var prevEqScroll = prevEqEl ? prevEqEl.scrollTop : 0;
 
-    root.innerHTML =
+    var nextRootHtml =
       '<div class="roq-shell">' +
         '<div class="roq-banner">' +
           '<div class="roq-banner-title">' +
@@ -2067,14 +2127,21 @@ app-config,
         '</div>' +
       '</div>';
 
-    var leftEl = root.querySelector('.roq-left-col');
-    var eqWin = root.querySelector('.roq-eqstat-win');
-    if (leftEl && eqWin && window.innerWidth > 900) {
-      eqWin.style.height = Math.max(312, leftEl.offsetHeight) + 'px';
-    }
-    var newEqEl = root.querySelector('.roq-eqstat-list');
-    if (newEqEl && prevEqScroll > 0) {
-      newEqEl.scrollTop = prevEqScroll;
+    if (nextRootHtml !== state.lastRootHtml || root.childElementCount === 0) {
+      root.innerHTML = nextRootHtml;
+      state.lastRootHtml = nextRootHtml;
+      var leftEl = root.querySelector('.roq-left-col');
+      var eqWin = root.querySelector('.roq-eqstat-win');
+      if (leftEl && eqWin && window.innerWidth > 900) {
+        eqWin.style.height = Math.max(312, leftEl.offsetHeight) + 'px';
+      }
+      var newEqEl = root.querySelector('.roq-eqstat-list');
+      if (newEqEl && prevEqScroll > 0) {
+        newEqEl.scrollTop = prevEqScroll;
+      }
+      if (typeof window.__roRrfEnsureDock === 'function') {
+        window.__roRrfEnsureDock();
+      }
     }
   }
 
@@ -2406,6 +2473,2593 @@ app-config,
 
     setTimeout(function () { ensureItemSearchBar(0); }, 40);
   };
+})();
+</script><script id="ro-rrf-importer-script">(function () {
+  'use strict';
+
+  var MODAL_ID = 'ro-rrf-modal';
+  var STYLE_ID = 'ro-rrf-style';
+  var DOCK_BTN_ID = 'ro-rrf-dock-btn';
+  var BANNER_BTN_ID = 'ro-rrf-banner-btn';
+
+  var FALLBACK_KEY0 = 0x3CA85000 >>> 0;
+  var FALLBACK_STEP = 0x0060C140 >>> 0;
+
+  var rrfState = {
+    parsed: null,
+    activeTab: 'import',
+    showTimeline: false,
+    defaultGrade: 'A',
+    importStats: true,
+    importGear: true,
+    importSkills: true,
+    keepBuffsAndOpts: true,
+    presetName: '',
+    manualTraits: { POW: '', STA: '', WIS: '', SPL: '', CON: '', CRT: '' },
+    statusMsg: '',
+    statusKind: 'info',
+    lastBuildSummary: null
+  };
+
+  var JOB_MAP = {
+    0: 'Novice', 4001: 'High Novice',
+    4054: 'Rune Knight', 4055: 'Warlock', 4056: 'Ranger',
+    4057: 'Arch Bishop', 4058: 'Mechanic', 4059: 'Guillotine Cross',
+    4060: 'Rune Knight T', 4061: 'Warlock T', 4062: 'Ranger T',
+    4063: 'Arch Bishop T', 4064: 'Mechanic T', 4065: 'Guillotine Cross T',
+    4066: 'Royal Guard', 4067: 'Sorcerer', 4068: 'Minstrel',
+    4069: 'Wanderer', 4070: 'Sura', 4071: 'Genetic', 4072: 'Shadow Chaser',
+    4073: 'Royal Guard T', 4074: 'Sorcerer T', 4075: 'Minstrel T',
+    4076: 'Wanderer T', 4077: 'Sura T', 4078: 'Genetic T', 4079: 'Shadow Chaser T',
+    4211: 'Kagerou', 4212: 'Oboro', 4215: 'Rebellion', 4218: 'Summoner',
+    4239: 'Star Emperor', 4240: 'Soul Reaper',
+    4252: 'Dragon Knight', 4253: 'Meister', 4254: 'Shadow Cross', 4255: 'Arch Mage',
+    4256: 'Cardinal', 4257: 'Wind Hawk', 4258: 'Imperial Guard', 4259: 'Biolo',
+    4260: 'Abyss Chaser', 4261: 'Elemental Master', 4262: 'Inquisitor',
+    4263: 'Troubadour', 4264: 'Trouvere',
+    4302: 'Sky Emperor', 4303: 'Soul Ascetic', 4304: 'Shinkiro', 4305: 'Shiranui',
+    4306: 'Night Watch', 4307: 'Hyper Novice', 4308: 'Spirit Handler'
+  };
+
+  var EFST_MAP = {
+    4: 'Hiding',
+    10: 'Blessing',
+    12: 'Increase AGI',
+    13: 'Angelus',
+    15: 'Impositio Manus',
+    16: 'Suffragium',
+    21: 'Provoke',
+    23: 'Endure',
+    29: 'Two-Hand Quicken',
+    33: 'Gloria',
+    46: 'Action Lock',
+    68: 'Assumptio',
+    115: 'Enchant Deadly Poison',
+    131: 'Magnum Break',
+    144: 'Power Thrust',
+    145: 'Weapon Perfection',
+    147: 'Adrenaline Rush',
+    148: 'Maximize Power',
+    152: 'Crazy Uproar',
+    294: 'Laudaramus',
+    315: 'Clementia',
+    316: 'Canto Candidus',
+    391: 'Expiatio',
+    413: 'Rising Dragon',
+    1141: 'Oleum Sanctum',
+    1161: 'Competentia',
+    1163: 'Presens Acies',
+    1190: 'Oleum Sanctum (Target)',
+    1356: 'Faith'
+  };
+
+  var KEY_BUFF_IDS = {
+    10: 'Blessing',
+    15: 'Impositio',
+    115: 'EDP',
+    131: 'Magnum Break',
+    144: 'Power Thrust',
+    145: 'Weapon Perf',
+    147: 'Adrenaline',
+    152: 'Crazy Uproar',
+    294: 'Laudaramus',
+    391: 'Expiatio',
+    413: 'Rising Dragon',
+    1141: 'Oleum Sanctum',
+    1161: 'Competentia',
+    1163: 'Presens Acies',
+    1190: 'Oleum(Target)',
+    1356: 'Faith'
+  };
+
+  var AEGIS_TO_CALC_SKILL = {
+    'SM_MAGNUM': 'Magnum Break',
+    'RG_RAID': 'Raid',
+    'AL_HEAL': 'Heal',
+    'AL_DEMONBANE': 'Demon Bane',
+    'AL_DP': 'Divine Protection',
+    'MO_IRONHAND': 'Iron Hand',
+    'MO_DODGE': 'Dodge',
+    'MO_EXPLOSIONSPIRITS': 'Vigor Explosion',
+    'MO_CHAINCOMBO': 'Chain Combo',
+    'MO_COMBOFINISH': 'Combo Finish',
+    'SR_RAISINGDRAGON': 'Rising Dragon',
+    'SR_GENTLETOUCH_CURE': 'Gentle Touch - Cure',
+    'SR_GENTLETOUCH_ENERGYGAIN': 'Gentle Touch - Energy Gain',
+    'SR_GENTLETOUCH_ENERGYGA': 'Gentle Touch - Energy Gain',
+    'SR_GENTLETOUCH_CHANGE': 'Gentle Touch - Opposite',
+    'SR_GENTLETOUCH_REVITALIZE': 'Gentle Touch - Alive',
+    'SR_GENTLETOUCH_REVITALI': 'Gentle Touch - Alive',
+    'SR_RAMPAGEBLASTER': 'Rampage Blast',
+    'SR_LIGHTNINGWALK': 'Lightning Ride',
+    'SR_SKYNETBLOW': 'Sky Net Blow',
+    'SR_EARTHSHAKER': 'Earth Shaker',
+    'SR_TIGERCANNON': 'Tiger Cannon',
+    'SR_CRESCENTELBOW': 'Crescent Elbow',
+    'SR_GATEOFHELL': 'Gate of Hell',
+    'SR_FALLENEMPIRE': 'Fallen Empire',
+    'SR_RIDEINLIGHTNING': 'Lightning Ride',
+    'SR_CURSEDCIRCLE': 'Cursed Circle',
+    'SR_WINDMILL': 'Windmill',
+    'SR_KNUCKLEARROW': 'Knuckle Arrow',
+    'SR_ASSIMILATEPOWER': 'Assimilate Power',
+    'SR_POWERNET': 'Power Velocity',
+    'SR_HOWLINGOFLION': 'Howling of Lion',
+    'SR_DRAGONCOMBO': 'Dragon Combo',
+    'SR_FLASHCOMBO': 'Flash Combo',
+    'ALL_FULL_THROTTLE': 'Full Throttle',
+    'CH_TIGERFIST': 'Tiger Knuckle Fist',
+    'CH_CHAINCRUSH': 'Chain Crush Combo',
+    'CH_SOULCOLLECT': 'Vigor condensation',
+    'IQ_WILL_OF_FAITH': 'Will of Faith',
+    'IQ_OLEUM_SANCTUM': 'Oleum Sanctum',
+    'IQ_EXPOSION_BLASTER': 'Explosion Blaster',
+    'IQ_EXPLOSION_BLASTER': 'Explosion Blaster',
+    'IQ_MASSIVE_F_BLASTER': 'Massive Flame Blaster',
+    'IQ_SECOND_FLAME': 'Second Flame',
+    'IQ_THIRD_EXOR_FLAME': 'Third Exorcism Flame',
+    'IQ_THIRD_FLAME_BOMB': 'Third Flame Bomb',
+    'IQ_THIRD_PUNISH': 'Third Punish',
+    'IQ_SECOND_FAITH': 'Second Faith',
+    'IQ_SECOND_JUDGEMENT': 'Second Judgement',
+    'IQ_THIRD_CONSECRATION': 'Third Consecration',
+    'IQ_FIRST_BRAND': 'First Brand',
+    'IQ_SINCERE_FAITH': 'Sincere Faith',
+    'IQ_FIRM_FAITH': 'Firm Faith',
+    'IQ_POWERFUL_FAITH': 'Powerful Faith',
+    'IQ_JUDGEMENT_CROSS': 'Judgement Cross',
+    'IQ_BROKEN_HEAVEN': 'Broken Heaven',
+    'IG_CANNON_SPEAR': 'Cannon Spear',
+    // Merchant / Blacksmith / Whitesmith / Mechanic / Meister
+    'MC_MAMMONITE': 'Mammonite',
+    'BS_HILTBINDING': 'Hilt Binding',
+    'BS_SKINTEMPER': 'Skin Tempering',
+    'BS_WEAPONRESEARCH': 'Weaponry Research',
+    'NC_TRAININGAXE': 'Axe Mastery',
+    'NC_RESEARCHFE': 'Fire Earth Research',
+    'NC_AXEBOOMERANG': 'Axe Boomerang',
+    'NC_MAGMA_ERUPTION': 'Lava Flow',
+    'NC_POWERSWING': 'Power Swing',
+    'NC_MADOLICENCE': 'Madogear License',
+    'NC_ARMSCANNON': 'Arm Cannon',
+    'NC_NEUTRALBARRIER': 'Neutral Barrier',
+    'NC_PILEBUNKER': 'Pile Bunker',
+    'MT_TWOAXEDEF': 'Two Hand Defending',
+    'MT_M_MACHINE': 'Manufacture Machine',
+    'MT_AXE_STOMP': 'Axe Stomp',
+    'MT_MIGHTY_SMASH': 'Mighty Smash',
+    'MT_TRIPLE_LASER': 'Triple Laser',
+    'MT_SPARK_BLASTER': 'Spark Blaster',
+    'MT_RUSH_QUAKE': 'Rush Quake',
+    'MT_SUMMON_ABR_INFINITY': 'ABR - Infinity',
+    'MT_SUMMON_ABR_INFINIT': 'ABR - Infinity',
+    'MT_ABR_MASTERY': 'ABR Mastery',
+    // Common non-literal passive Aegis names across other classes
+    'SM_SWORD': 'Sword Mastery',
+    'SM_TWOHAND': 'Two-Handed Sword Mastery',
+    'SM_RECOVERY': 'Increase HP Recovery',
+    'SM_BASH': 'Bash',
+    'KN_SPEARMASTERY': 'Spear Mastery',
+    'KN_TWOHANDQUICKEN': 'Two hand Quicken',
+    'KN_CAVALIERMASTERY': 'Cavalier Mastery',
+    'CR_SPEARQUICKEN': 'Spear Quicken',
+    'CR_AUTOGUARD': 'Auto Guard',
+    'CR_GRANDCROSS': 'Grand Cross',
+    'RK_DRAGONTRAINING': 'Dragon Training',
+    'RK_DRAGONHOWLING': 'Dragon Howling',
+    'RK_ENCHANTBLADE': 'Enchant Blade',
+    'RK_RUNEMASTERY': 'Rune Mastery',
+    'LG_SHIELDPRESS': 'Shield Press',
+    'LG_INSPIRATION': 'Inspiration',
+    'LG_PIETY': 'Piety',
+    'LG_OVERBRAND': 'Over Brand',
+    'AC_OWL': "Owl's Eye",
+    'AC_VULTURE': 'Vulture Eye',
+    'HT_STEELCROW': 'Steel Crow',
+    'RA_RESEARCHTRAP': 'Trap Research',
+    'RA_FEARBREEZE': 'Fear Breeze',
+    'RA_TOOTHOFWOLF': 'Wug Strike',
+    'RA_WUGRIDER': 'Wug Rider',
+    'AS_KATAR': 'Katar Mastery',
+    'AS_LEFT': 'Lefthand Mastery',
+    'ASC_KATAR': 'Advanced Katar Mastery',
+    'GC_RESEARCHNEWPOISON': 'New Poison Research',
+    'GC_WEAPONBLOCKING': 'Weapon Blocking',
+    'GC_CROSSIMPACT': 'Cross Impact',
+    'GC_DARKCLAW': 'Dark Claw',
+    'RG_INTIMIDATE': 'Intimidate',
+    'RG_PLAGIARISM': 'Plagiarism',
+    'SC_REPRODUCE': 'Reproduce',
+    'SC_FEINTBOMB': 'Feint Bomb',
+    'PR_IMPOSITIO': 'Impositio Manus',
+    'PR_KYRIE': 'Kyrie Eleison',
+    'HP_ASSUMPTIO': 'Assumptio',
+    'HP_MEDITATIO': 'Meditation',
+    'AB_CLEMENTIA': 'Clementia',
+    'AB_CANTO': 'Cantocandidus',
+    'AB_LAUDAAGNUS': 'Laudaagnus',
+    'AB_LAUDARAMUS': 'Lauda Ramus',
+    'AB_EXPIATIO': 'Expiatio',
+    'AB_ORATIO': 'Oratio',
+    'SA_ADVANCEDBOOK': 'Advanced Book',
+    'SA_AUTOSPELL': 'Auto Spell',
+    'SA_DRAGONOLOGY': 'Dragonology',
+    'SO_STRIKING': 'Striking',
+    'WL_RADIUS': 'Radius',
+    'WL_RECOGNIZEDSPELL': 'Recognized Spell',
+    'WL_COMET': 'Comet',
+    'AM_LEARNINGPOTION': 'Learning Potion',
+    'AM_BIOETHICS': 'Bioethics',
+    'GN_TRAINING_SWORD': 'Sword Mastery (GN)',
+    'GN_REMODELING_CART': 'Cart Remodeling',
+    'GN_CARTCANNON': 'Cart Cannon',
+    'GN_CART_TORNADO': 'Cart Tornado',
+    'GN_HOWLINGOFLION': 'Mandragora Howling',
+    'BA_MUSICALLESSON': 'Musical Lesson',
+    'DC_DANCINGLESSON': 'Dancing Lesson',
+    'WM_REVERBERATION': 'Reverberation',
+    'NJ_TOBIDOUGU': 'Dagger Throwing Practice',
+    'GS_SNAKEEYE': 'Snake Eyes',
+    'GS_CHAINACTION': 'Chain Action',
+    'GS_SINGLEACTION': 'Single Action',
+    'GS_DESPERADO': 'Desperado'
+  };
+
+  var SKILL_ID_FALLBACK = {
+    7: 'Magnum Break',
+    214: 'Raid',
+    5241: 'Oleum Sanctum',
+    5244: 'Explosion Blaster',
+    5245: 'Massive Flame Blaster',
+    5248: 'Third Flame Bomb'
+  };
+
+  var COUPLE_STAT_MAP = {
+    13: 'STR', 14: 'AGI', 15: 'VIT', 16: 'INT', 17: 'DEX', 18: 'LUK',
+    219: 'POW', 220: 'STA', 221: 'WIS', 222: 'SPL', 223: 'CON', 224: 'CRT'
+  };
+
+  var PAR_MAP = {
+    0x06: 'maxHp',
+    0x08: 'maxSp',
+    0x29: 'statusAtk',
+    0x2A: 'rightAtk',
+    0x2B: 'equipMatk',
+    0x2C: 'statusMatk',
+    0x2D: 'softDef',
+    0x2E: 'hardDef',
+    0x2F: 'softMdef',
+    0x30: 'hardMdef',
+    0x31: 'hit',
+    0x32: 'flee',
+    0x34: 'cri',
+    0x35: 'perfectDodge',
+    0xE1: 'pAtk',
+    0xE2: 'sMatk',
+    0xE3: 'res',
+    0xE4: 'mres',
+    0xE5: 'hPlus',
+    0xE6: 'cRate'
+  };
+
+  var OBS_GRADE_KEYS = [
+    'rightAtk', 'equipMatk', 'pAtk', 'sMatk', 'res', 'mres',
+    'cri', 'cRate', 'perfectDodge',
+    'str', 'agi', 'vit', 'int', 'dex', 'luk',
+    'pow', 'sta', 'wis', 'spl', 'con', 'crt',
+    'maxHp', 'maxSp'
+  ];
+
+  var CONTAINER_LABELS = {
+    0x11F9: 'Main',
+    0x11FA: 'Equip2',
+    0x11FB: 'Shadow/Costume',
+    0x11FC: 'Equip4',
+    0x11FD: 'Equip5',
+    0x11FE: 'Equip6'
+  };
+
+  var LOC_BITS = [
+    { b: 0x000001, n: 'HeadLower', key: 'headLower' },
+    { b: 0x000002, n: 'Weapon', key: 'weapon' },
+    { b: 0x000004, n: 'Garment', key: 'garment' },
+    { b: 0x000008, n: 'AccRight', key: 'accRight' },
+    { b: 0x000010, n: 'Armor', key: 'armor' },
+    { b: 0x000020, n: 'Shield', key: 'shield' },
+    { b: 0x000040, n: 'Shoes', key: 'boot' },
+    { b: 0x000080, n: 'AccLeft', key: 'accLeft' },
+    { b: 0x000100, n: 'HeadUpper', key: 'headUpper' },
+    { b: 0x000200, n: 'HeadMiddle', key: 'headMiddle' },
+    { b: 0x000400, n: 'CostumeUpper', key: 'costumeUpper' },
+    { b: 0x000800, n: 'CostumeMiddle', key: 'costumeMiddle' },
+    { b: 0x001000, n: 'CostumeLower', key: 'costumeLower' },
+    { b: 0x002000, n: 'CostumeGarment', key: 'costumeGarment' },
+    { b: 0x010000, n: 'ShadowArmor', key: 'shadowArmor' },
+    { b: 0x020000, n: 'ShadowWeapon', key: 'shadowWeapon' },
+    { b: 0x040000, n: 'ShadowShield', key: 'shadowShield' },
+    { b: 0x080000, n: 'ShadowShoes', key: 'shadowBoot' },
+    { b: 0x100000, n: 'ShadowEarring', key: 'shadowEarring' },
+    { b: 0x200000, n: 'ShadowPendant', key: 'shadowPendant' }
+  ];
+
+  var MAIN_GRADE_SLOTS = {
+    headUpper: 1, headMiddle: 1, headLower: 1,
+    weapon: 1, shield: 1, armor: 1, garment: 1,
+    boot: 1, accLeft: 1, accRight: 1
+  };
+
+  // Real in-game item IDs -> synthetic BETA IDs used in calculator item DB
+  var RRF_ITEM_ID_ALIAS = {
+    300991: 1000001, // Orrivane Magical Card
+    300992: 1000002, // Orrivane Fighter Card
+    300993: 1000000  // Orrivane Range Card
+  };
+
+  // 5 special Costume Garments that double (x2) Loft Stone Garment effects
+  var LOFT_X2_COSTUME_IDS = {
+    480318: 1, // Costume Divine Phoenix
+    480298: 1, // Costume Magic Wonderland
+    400171: 1, // Costume Angel Feather
+    480393: 1, // Costume Blue Moon Loli Ruri's Crescent Moon
+    480566: 1  // Costume Wings of the Immortal Lord
+  };
+
+  var LOFT_STONE_X2_MAP = {
+    27427: 27427999, // Loft Stone (STR) -> (x2)
+    27428: 27428999, // Loft Stone (LUK) -> (x2)
+    27429: 27429999, // Loft Stone (DEX) -> (x2)
+    27430: 27430999, // Loft Stone (INT) -> (x2)
+    27431: 27431999, // Loft Stone (VIT) -> (x2)
+    27432: 27432999, // Loft Stone (AGI) -> (x2)
+    27433: 27433999  // Loft Stone (Ultimate) -> (x2)
+  };
+
+  var textDecoder874 = null;
+  try { textDecoder874 = new TextDecoder('windows-874'); } catch (e) { textDecoder874 = null; }
+
+  function esc(v) {
+    if (v === null || v === undefined) return '';
+    return String(v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function num(v, d) {
+    var n = Number(v);
+    return Number.isFinite(n) ? n : (d || 0);
+  }
+
+  function fmt(v) {
+    return num(v, 0).toLocaleString('en-US');
+  }
+
+  function fmtSigned(v) {
+    var n = num(v, 0);
+    return (n > 0 ? '+' : '') + fmt(n);
+  }
+
+  function normKey(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  function hex32(v) {
+    return '0x' + ((v >>> 0).toString(16).toUpperCase().padStart(8, '0'));
+  }
+
+  function readU16(bytes, off) {
+    return (bytes[off] | (bytes[off + 1] << 8)) >>> 0;
+  }
+
+  function readU32(bytes, off) {
+    return (bytes[off] | (bytes[off + 1] << 8) | (bytes[off + 2] << 16) | (bytes[off + 3] << 24)) >>> 0;
+  }
+
+  function readI32(bytes, off) {
+    return (bytes[off] | (bytes[off + 1] << 8) | (bytes[off + 2] << 16) | (bytes[off + 3] << 24)) | 0;
+  }
+
+  function readAscii(bytes, off, maxLen) {
+    var end = Math.min(bytes.length, off + maxLen);
+    var s = '';
+    for (var i = off; i < end; i++) {
+      if (bytes[i] === 0) break;
+      s += String.fromCharCode(bytes[i]);
+    }
+    return s;
+  }
+
+  var RDMOPT_TO_CALC_KEY = {
+    1: 'hp', 2: 'sp',
+    3: 'str', 4: 'agi', 5: 'vit', 6: 'int', 7: 'dex', 8: 'luk',
+    9: 'hpPercent', 10: 'spPercent',
+    13: 'atkPercent', 14: 'matkPercent', 15: 'aspd', 16: 'aspdPercent',
+    17: 'atk', 18: 'hit', 19: 'matk', 24: 'cri',
+    37: 'p_element_neutral', 39: 'p_element_water', 41: 'p_element_earth', 43: 'p_element_fire',
+    45: 'p_element_wind', 47: 'p_element_poison', 49: 'p_element_holy', 51: 'p_element_dark',
+    53: 'p_element_ghost', 55: 'p_element_undead',
+    57: 'm_element_neutral', 59: 'm_element_water', 61: 'm_element_earth', 63: 'm_element_fire',
+    65: 'm_element_wind', 67: 'm_element_poison', 69: 'm_element_holy', 71: 'm_element_dark',
+    73: 'm_element_ghost', 75: 'm_element_undead',
+    97: 'p_race_formless', 98: 'p_race_undead', 99: 'p_race_brute', 100: 'p_race_plant', 101: 'p_race_insect',
+    102: 'p_race_fish', 103: 'p_race_demon', 104: 'p_race_demihuman', 105: 'p_race_angel', 106: 'p_race_dragon',
+    107: 'm_race_formless', 108: 'm_race_undead', 109: 'm_race_brute', 110: 'm_race_plant', 111: 'm_race_insect',
+    112: 'm_race_fish', 113: 'm_race_demon', 114: 'm_race_demihuman', 115: 'm_race_angel', 116: 'm_race_dragon',
+    127: 'p_pene_race_formless', 128: 'p_pene_race_undead', 129: 'p_pene_race_brute', 130: 'p_pene_race_plant', 131: 'p_pene_race_insect',
+    132: 'p_pene_race_fish', 133: 'p_pene_race_demon', 134: 'p_pene_race_demihuman', 135: 'p_pene_race_angel', 136: 'p_pene_race_dragon',
+    137: 'm_pene_race_formless', 138: 'm_pene_race_undead', 139: 'm_pene_race_brute', 140: 'm_pene_race_plant', 141: 'm_pene_race_insect',
+    142: 'm_pene_race_fish', 143: 'm_pene_race_demon', 144: 'm_pene_race_demihuman', 145: 'm_pene_race_angel', 146: 'm_pene_race_dragon',
+    147: 'p_class_normal', 148: 'p_class_boss', 151: 'm_class_normal', 152: 'm_class_boss',
+    153: 'p_pene_class_normal', 154: 'p_pene_class_boss', 155: 'm_pene_class_normal', 156: 'm_pene_class_boss',
+    157: 'p_size_s', 158: 'p_size_m', 159: 'p_size_l', 163: 'ignore_size_penalty',
+    164: 'criDmg', 166: 'range', 170: 'vct', 171: 'acd',
+    187: 'm_size_s', 188: 'm_size_m', 189: 'm_size_l', 219: 'melee',
+    221: 'm_my_element_neutral', 222: 'm_my_element_water', 223: 'm_my_element_earth', 224: 'm_my_element_fire',
+    225: 'm_my_element_wind', 226: 'm_my_element_poison', 227: 'm_my_element_holy', 228: 'm_my_element_dark',
+    229: 'm_my_element_ghost', 230: 'm_my_element_undead', 231: 'm_my_element_all',
+    232: 'exp_race_formless', 233: 'exp_race_undead', 234: 'exp_race_brute', 235: 'exp_race_plant', 236: 'exp_race_insect',
+    237: 'exp_race_fish', 238: 'exp_race_demon', 239: 'exp_race_demihuman', 240: 'exp_race_angel', 241: 'exp_race_dragon',
+    243: 'pow', 244: 'spl', 245: 'sta', 246: 'wis', 247: 'con', 248: 'crt',
+    249: 'pAtk', 250: 'sMatk', 254: 'cRate'
+  };
+
+  function readI16(bytes, off) {
+    var v = (bytes[off] | (bytes[off + 1] << 8));
+    return (v & 0x8000) ? (v - 0x10000) : v;
+  }
+
+  function readNullTerm874(bytes, off, maxLen) {
+    var end = Math.min(bytes.length, off + maxLen);
+    var npos = end;
+    for (var i = off; i < end; i++) {
+      if (bytes[i] === 0) { npos = i; break; }
+    }
+    if (npos <= off) return '';
+    var slice = bytes.subarray(off, npos);
+    if (textDecoder874) {
+      try { return textDecoder874.decode(slice); } catch (e) {}
+    }
+    var out = '';
+    for (var j = 0; j < slice.length; j++) out += String.fromCharCode(slice[j]);
+    return out;
+  }
+
+  function deriveXorKey(bytes, s2Off, s2Size) {
+    if (s2Off >= 0 && s2Size >= 0x64 && s2Off + s2Size <= bytes.length) {
+      var firstRaw = readU32(bytes, s2Off);
+      var idxs = [20, 18, 16, 22];
+      for (var ii = 0; ii < idxs.length; ii++) {
+        var dIdx = idxs[ii];
+        var o0 = s2Off + dIdx * 4;
+        if (o0 + 12 > bytes.length || o0 + 12 > s2Off + s2Size) continue;
+        var ka = readU32(bytes, o0);
+        var kb = readU32(bytes, o0 + 4);
+        var kc = readU32(bytes, o0 + 8);
+        var st1 = (kb - ka) >>> 0;
+        var st2 = (kc - kb) >>> 0;
+        if (st1 === st2) {
+          var candKey0 = (ka - Math.imul(dIdx, st1)) >>> 0;
+          if (((firstRaw ^ candKey0) & 0xFFFF) === 0x03B6) {
+            return { key0: candKey0 >>> 0, step: st1 >>> 0, auto: true };
+          }
+        }
+      }
+    }
+    return { key0: FALLBACK_KEY0, step: FALLBACK_STEP, auto: false };
+  }
+
+  function decryptBlock(src, off, len, key0, step) {
+    var out = new Uint8Array(len);
+    if (len <= 0) return out;
+    out.set(src.subarray(off, off + len));
+    var end4 = len - (len % 4);
+    var key = key0 >>> 0;
+    for (var i = 0; i < end4; i += 4) {
+      out[i]     = (out[i]     ^ (key & 0xFF)) & 0xFF;
+      out[i + 1] = (out[i + 1] ^ ((key >>> 8) & 0xFF)) & 0xFF;
+      out[i + 2] = (out[i + 2] ^ ((key >>> 16) & 0xFF)) & 0xFF;
+      out[i + 3] = (out[i + 3] ^ ((key >>> 24) & 0xFF)) & 0xFF;
+      key = (key + step) >>> 0;
+    }
+    return out;
+  }
+
+  function readTlvEntries(buf, start, end) {
+    var list = [];
+    var p = start;
+    while (p + 6 <= end) {
+      var tag = readU16(buf, p);
+      var len = readI32(buf, p + 2);
+      if (len < 0 || p + 6 + len > end) break;
+      list.push({ tag: tag, len: len, off: p + 6, end: p + 6 + len });
+      p += 6 + len;
+    }
+    return list;
+  }
+
+  function formatEquipLocation(mask) {
+    if (!mask) return 'Inventory';
+    var parts = [];
+    for (var i = 0; i < LOC_BITS.length; i++) {
+      if ((mask & LOC_BITS[i].b) !== 0) parts.push(LOC_BITS[i].n);
+    }
+    return parts.length ? parts.join(' + ') : ('0x' + (mask >>> 0).toString(16).toUpperCase());
+  }
+
+  function getComp() {
+    return window.__roAltQComp || null;
+  }
+
+  function getItemObj(comp, id) {
+    if (!comp || !comp.items || !id) return null;
+    return comp.items[id] || comp.items[String(id)] || null;
+  }
+
+  function normalizeCalcItemId(id, comp) {
+    if (!id) return id;
+    if (getItemObj(comp, id)) return id;
+    var alias = RRF_ITEM_ID_ALIAS[id];
+    if (alias && getItemObj(comp, alias)) return alias;
+    return id;
+  }
+
+  function getItemName(comp, id) {
+    if (!id) return '';
+    var resolved = normalizeCalcItemId(id, comp);
+    var it = getItemObj(comp, resolved);
+    return (it && it.name) ? it.name : ('ID ' + id);
+  }
+
+  // ---------------------------------------------------------------------------
+  // A. Client-Side .rrf v0.05 Parser
+  // ---------------------------------------------------------------------------
+  function parseRrfBuffer(arrayBuffer, fileName) {
+    var bytes = new Uint8Array(arrayBuffer);
+    if (bytes.length < 0x100) {
+      throw new Error('ไฟล์เล็กเกินไป ไม่ใช่ไฟล์รีเพลย์ .rrf ที่ถูกต้อง');
+    }
+    var sig = readAscii(bytes, 0, Math.min(48, bytes.length));
+    if (sig.indexOf('<< Ragnarok Replay File') !== 0) {
+      throw new Error('Signature ไม่ตรงรูปแบบ .rrf (พบ: ' + sig.slice(0, 32) + ')');
+    }
+    var vm = sig.match(/Version\s+([0-9.]+)/);
+    var rrfVersion = vm ? vm[1] : '?';
+
+    var recTime = '';
+    var yr = readU16(bytes, 0x68);
+    var mon = bytes[0x6A], day = bytes[0x6B], hr = bytes[0x6D], min = bytes[0x6E], sec = bytes[0x6F];
+    if (yr >= 2000 && yr <= 2100 && mon >= 1 && mon <= 12 && day >= 1 && day <= 31) {
+      var p2 = function (n) { return String(n).padStart(2, '0'); };
+      recTime = yr + '-' + p2(mon) + '-' + p2(day) + ' ' + p2(hr) + ':' + p2(min) + ':' + p2(sec);
+    }
+
+    var sections = {};
+    for (var si = 0; si < 30; si++) {
+      var off = 0x7A + si * 10;
+      if (off + 10 > bytes.length) break;
+      var sid = readU16(bytes, off);
+      var ssz = readU32(bytes, off + 2);
+      var spos = readU32(bytes, off + 6);
+      if (sid === 0x6F) break;
+      if (sid > 0 && spos < bytes.length) {
+        sections[sid] = { id: sid, size: ssz, off: spos };
+      }
+    }
+
+    var s2Meta = sections[2];
+    var xorInfo = deriveXorKey(bytes, s2Meta ? s2Meta.off : -1, s2Meta ? s2Meta.size : 0);
+    var key0 = xorInfo.key0;
+    var step = xorInfo.step;
+
+    var charInfo = {
+      fileName: fileName || 'replay.rrf',
+      fileSize: bytes.length,
+      rrfVersion: rrfVersion,
+      recordedAt: recTime,
+      xorKey0: hex32(key0),
+      xorStep: hex32(step),
+      xorAuto: xorInfo.auto,
+      charName: '',
+      mapName: '',
+      durationMs: 0,
+      packetCount: 0,
+      accountId: 0,
+      charId: 0,
+      jobId: 0,
+      jobName: '',
+      baseLv: 0,
+      jobLv: 0,
+      hp: 0,
+      maxHp: 0,
+      sp: 0,
+      maxSp: 0
+    };
+
+    if (sections[2] && sections[2].size > 0) {
+      var s2 = decryptBlock(bytes, sections[2].off, sections[2].size, key0, step);
+      var e2 = readTlvEntries(s2, 0, s2.length);
+      for (var i2 = 0; i2 < e2.length; i2++) {
+        var t2 = e2[i2];
+        if (t2.tag === 0x03C4) charInfo.charName = readNullTerm874(s2, t2.off, t2.len);
+        else if (t2.tag === 0x03C5) charInfo.mapName = readNullTerm874(s2, t2.off, t2.len);
+        else if (t2.tag === 0x03CA && t2.len >= 4) charInfo.durationMs = readI32(s2, t2.off);
+        else if (t2.tag === 0x03CB && t2.len >= 4) charInfo.packetCount = readI32(s2, t2.off);
+      }
+    }
+
+    var baseStats = { STR: 0, AGI: 0, VIT: 0, INT: 0, DEX: 0, LUK: 0, POW: 0, STA: 0, WIS: 0, SPL: 0, CON: 0, CRT: 0 };
+    var bonusStats = { STR: 0, AGI: 0, VIT: 0, INT: 0, DEX: 0, LUK: 0, POW: 0, STA: 0, WIS: 0, SPL: 0, CON: 0, CRT: 0 };
+    var params = {
+      statusAtk: 0, rightAtk: 0, statusMatk: 0, equipMatk: 0,
+      softDef: 0, hardDef: 0, softMdef: 0, hardMdef: 0,
+      hit: 0, flee: 0, cri: 0, perfectDodge: 0,
+      pAtk: 0, sMatk: 0, res: 0, mres: 0, hPlus: 0, cRate: 0
+    };
+
+    if (sections[3] && sections[3].size > 0) {
+      var s3 = decryptBlock(bytes, sections[3].off, sections[3].size, key0, step);
+      var e3 = readTlvEntries(s3, 0, s3.length);
+      for (var i3 = 0; i3 < e3.length; i3++) {
+        var t3 = e3[i3];
+        if (t3.len < 4) continue;
+        var v3 = readI32(s3, t3.off);
+        switch (t3.tag) {
+          case 0x03F2: charInfo.accountId = readU32(s3, t3.off); break;
+          case 0x03F3: charInfo.charId = readU32(s3, t3.off); break;
+          case 0x03F6: charInfo.jobId = v3; charInfo.jobName = JOB_MAP[v3] || ('Job #' + v3); break;
+          case 0x03F8: charInfo.baseLv = v3; break;
+          case 0x03FB: charInfo.jobLv = v3; break;
+          case 0x0400: baseStats.STR = v3; break;
+          case 0x0401: baseStats.AGI = v3; break;
+          case 0x0402: baseStats.VIT = v3; break;
+          case 0x0403: baseStats.INT = v3; break;
+          case 0x0404: baseStats.DEX = v3; break;
+          case 0x0405: baseStats.LUK = v3; break;
+          case 0x040D: params.statusAtk = v3; break;
+          case 0x040E: params.softMdef = v3; break;
+          case 0x0410: params.softDef = v3; break;
+          case 0x0411: params.hardDef = v3; break;
+          case 0x0412: params.rightAtk = v3; break;
+          case 0x0413: params.equipMatk = v3; break;
+          case 0x0414: params.statusMatk = v3; break;
+          case 0x0415: params.hardMdef = v3; break;
+          case 0x0416: params.hit = v3; break;
+          case 0x0417: params.flee = v3; break;
+          case 0x0418: params.cri = v3; break;
+          case 0x0419: params.perfectDodge = v3; break;
+        }
+      }
+    }
+
+    if (sections[4] && sections[4].size > 0) {
+      var s4 = decryptBlock(bytes, sections[4].off, sections[4].size, key0, step);
+      var e4 = readTlvEntries(s4, 0, s4.length);
+      for (var i4 = 0; i4 < e4.length; i4++) {
+        var t4 = e4[i4];
+        if (t4.len < 4) continue;
+        var v4 = readI32(s4, t4.off);
+        switch (t4.tag) {
+          case 0x07DA: bonusStats.STR = v4; break;
+          case 0x07DB: bonusStats.AGI = v4; break;
+          case 0x07DC: bonusStats.VIT = v4; break;
+          case 0x07DD: bonusStats.INT = v4; break;
+          case 0x07DE: bonusStats.DEX = v4; break;
+          case 0x07DF: bonusStats.LUK = v4; break;
+          case 0x07ED: charInfo.hp = v4; break;
+          case 0x07EE: charInfo.maxHp = v4; break;
+          case 0x07EF: charInfo.sp = v4; break;
+          case 0x07F0: charInfo.maxSp = v4; break;
+        }
+      }
+    }
+
+    // Section 8: Equipped Gear preserving raw 4 slots [c0, c1, c2, c3]
+    var equippedGear = [];
+    var seenGear = {};
+    if (sections[8] && sections[8].size > 0) {
+      var s8 = decryptBlock(bytes, sections[8].off, sections[8].size, key0, step);
+      var cList = readTlvEntries(s8, 0, s8.length);
+      for (var ci = 0; ci < cList.length; ci++) {
+        var c = cList[ci];
+        var gName = CONTAINER_LABELS[c.tag];
+        if (!gName || c.len <= 0) continue;
+        var sub = readTlvEntries(s8, c.off, c.end);
+        var cur = null;
+        for (var j = 0; j < sub.length; j++) {
+          var se = sub[j];
+          if (se.tag === 0x0119) {
+            cur = {
+              group: gName,
+              containerTag: c.tag,
+              itemId: 0,
+              itemType: 0,
+              wearIndex: 0,
+              equipLocMask: 0,
+              wornLocMask: 0,
+              slotLabel: '',
+              refine: 0,
+              rawSlots: [0, 0, 0, 0],
+              cards: []
+            };
+          } else if (se.tag === 0x011A) {
+            if (cur && cur.itemId > 0) {
+              var dk = c.tag + '|' + cur.wearIndex + '|' + cur.itemId;
+              if (!seenGear[dk]) {
+                seenGear[dk] = 1;
+                cur.slotLabel = formatEquipLocation(cur.wornLocMask);
+                cur.cards = cur.rawSlots.filter(function (x) { return x > 0; });
+                equippedGear.push(cur);
+              }
+            }
+            cur = null;
+          } else if (cur) {
+            switch (se.tag) {
+              case 0x011B: if (se.len >= 4) cur.itemType = readI32(s8, se.off); break;
+              case 0x011C: if (se.len >= 4) cur.equipLocMask = readU32(s8, se.off); break;
+              case 0x011D: if (se.len >= 4) cur.wearIndex = readI32(s8, se.off); break;
+              case 0x011E: if (se.len >= 4) cur.wornLocMask = readU32(s8, se.off); break;
+              case 0x0122:
+                if (se.len >= 16) {
+                  cur.rawSlots = [
+                    readU32(s8, se.off),
+                    readU32(s8, se.off + 4),
+                    readU32(s8, se.off + 8),
+                    readU32(s8, se.off + 12)
+                  ];
+                }
+                break;
+              case 0x0123: if (se.len >= 4) cur.itemId = readU32(s8, se.off); break;
+              case 0x0127: if (se.len >= 4) cur.refine = readI32(s8, se.off); break;
+            }
+          }
+        }
+      }
+    }
+
+    // Snapshot initial gear state (t=0) before stream parsing mutates equippedGear
+    var initialGear = equippedGear.map(function (it) {
+      return {
+        group: it.group,
+        containerTag: it.containerTag,
+        itemId: it.itemId,
+        itemType: it.itemType,
+        wearIndex: it.wearIndex,
+        equipLocMask: it.equipLocMask,
+        wornLocMask: it.wornLocMask,
+        slotLabel: it.slotLabel,
+        refine: it.refine,
+        rawSlots: (it.rawSlots || [0, 0, 0, 0]).slice(),
+        cards: (it.cards || []).slice(),
+        randomOptions: Array.isArray(it.randomOptions) ? it.randomOptions.slice() : []
+      };
+    });
+
+    // Live stat snapshot for recording exact per-equip stat deltas (0x00B0 + 0x0141 around 0x0999)
+    var liveSnap = {};
+    if (sections[3] && sections[3].size > 0) {
+      var s3Keys = ['statusAtk', 'rightAtk', 'statusMatk', 'equipMatk', 'softDef', 'hardDef', 'softMdef', 'hardMdef', 'hit', 'flee', 'cri', 'perfectDodge'];
+      for (var s3i = 0; s3i < s3Keys.length; s3i++) {
+        liveSnap[s3Keys[s3i]] = params[s3Keys[s3i]];
+      }
+    }
+    if (sections[4] && sections[4].size > 0) {
+      if (charInfo.maxHp > 0) liveSnap.maxHp = charInfo.maxHp;
+      if (charInfo.maxSp > 0) liveSnap.maxSp = charInfo.maxSp;
+      var s4Stats = ['STR', 'AGI', 'VIT', 'INT', 'DEX', 'LUK'];
+      for (var s4i = 0; s4i < s4Stats.length; s4i++) {
+        var s4k = s4Stats[s4i];
+        liveSnap[s4k.toLowerCase()] = bonusStats[s4k];
+      }
+    }
+    var prevSnap = Object.assign({}, liveSnap);
+    var lastStatMs = -1;
+    var equipSteps = [];
+    function commitBurstIfStale(curMs) {
+      if (lastStatMs >= 0 && (curMs - lastStatMs) > 250) {
+        prevSnap = Object.assign({}, liveSnap);
+      }
+    }
+
+    // Stream parsing from Section 1 offset to EOF
+    var skillMap = {};
+    var damageEvents = [];
+    var buffEvents = [];
+    var gearSwapEvents = [];
+    var activeEfst = {};
+    var activeSwapCount = 0;
+    var streamPackets = 0;
+    var lastTimeMs = 0;
+    var paramSnapshots = [];
+    var hasCoupleStatus = false;
+    var hasTraitStats = false;
+    var seenParams = {};
+
+    var pending08AEByIndex = {};
+    var last08AE = null;
+    var randomOptionCount = 0;
+
+    var streamStart = sections[1] ? sections[1].off : bytes.length;
+    var pos = streamStart;
+    while (pos + 10 <= bytes.length) {
+      var timeMs = readU32(bytes, pos + 4);
+      var plen = readU16(bytes, pos + 8);
+      if (plen < 2 || pos + 10 + plen > bytes.length) break;
+      var dec = decryptBlock(bytes, pos + 10, plen, key0, step);
+      var pktId = readU16(dec, 0);
+      streamPackets++;
+      if (timeMs > lastTimeMs) lastTimeMs = timeMs;
+
+      if (pktId === 0x010F && plen >= 41) {
+        var cnt = Math.floor((plen - 4) / 37);
+        for (var k = 0; k < cnt; k++) {
+          var so = 4 + k * 37;
+          var skId = readU16(dec, so);
+          var skLv = readU16(dec, so + 6);
+          var skName = readNullTerm874(dec, so + 12, 24);
+          if (skId > 0 && skName) {
+            skillMap[skId] = {
+              id: skId,
+              aegisName: skName,
+              displayName: AEGIS_TO_CALC_SKILL[skName] || skName,
+              level: skLv
+            };
+          }
+        }
+      } else if (pktId === 0x0141 && plen >= 14) {
+        var stId = readI32(dec, 2);
+        var stKey = COUPLE_STAT_MAP[stId];
+        if (stKey) {
+          commitBurstIfStale(timeMs);
+          baseStats[stKey] = readI32(dec, 6);
+          bonusStats[stKey] = readI32(dec, 10);
+          liveSnap[stKey.toLowerCase()] = bonusStats[stKey];
+          lastStatMs = timeMs;
+          hasCoupleStatus = true;
+          if (stId >= 219 && stId <= 224) hasTraitStats = true;
+        }
+      } else if (pktId === 0x00B0 && plen >= 8) {
+        var pt = readU16(dec, 2);
+        var pKey = PAR_MAP[pt];
+        if (pKey) {
+          commitBurstIfStale(timeMs);
+          var pv = readI32(dec, 4);
+          params[pKey] = pv;
+          liveSnap[pKey] = pv;
+          lastStatMs = timeMs;
+          if (pKey === 'maxHp' && pv > 0) charInfo.maxHp = pv;
+          else if (pKey === 'maxSp' && pv > 0) charInfo.maxSp = pv;
+          seenParams[pKey] = true;
+          paramSnapshots.push({ timeMs: timeMs, key: pKey, val: pv });
+        }
+      } else if (pktId === 0x08AE && plen >= 401) {
+        // Re-equipped / newly added item packet carrying full cards + random_options[5]
+        var aeWearIdx = readI32(dec, 0x16);
+        var aeItemType = readI32(dec, 0x2A);
+        var aeRefine = readI32(dec, 0x2E);
+        var aeIdStr = readAscii(dec, 0x97, 20);
+        var aeItemId = Number(aeIdStr);
+        var aeRawSlots = [
+          readU32(dec, 0x163),
+          readU32(dec, 0x167),
+          readU32(dec, 0x16B),
+          readU32(dec, 0x16F)
+        ];
+        var aeOptCnt = Math.min(5, Math.max(0, readI32(dec, 0x174)));
+        var aeOpts = [];
+        for (var oi = 0; oi < aeOptCnt; oi++) {
+          var oo = 0x178 + oi * 5;
+          if (oo + 5 > plen) break;
+          var oId = readU16(dec, oo);
+          var oVal = readI16(dec, oo + 2);
+          var oParam = dec[oo + 4];
+          if (oId > 0) aeOpts.push({ id: oId, val: oVal, param: oParam });
+        }
+        if (aeItemId > 0) {
+          var aeObj = {
+            wearIndex: aeWearIdx,
+            itemType: aeItemType,
+            refine: aeRefine,
+            itemId: aeItemId,
+            rawSlots: aeRawSlots,
+            randomOptions: aeOpts
+          };
+          pending08AEByIndex[aeWearIdx] = aeObj;
+          last08AE = aeObj;
+        }
+      } else if (pktId === 0x0999 && plen >= 11) {
+        // ZC_ACK_WEAR_EQUIP_V5: [u16 id][u16 wearIdx][u32 wornLocMask][u16 viewId][u8 result]
+        var wIdx = readU16(dec, 2);
+        var wPos = readU32(dec, 4);
+        var wRes = dec[10];
+        if (wRes === 0) {
+          commitBurstIfStale(timeMs);
+          var eqDelta = {};
+          var eqPrevHas = {};
+          var pSnapKeys = Object.keys(prevSnap);
+          for (var psi = 0; psi < pSnapKeys.length; psi++) {
+            var psk = pSnapKeys[psi];
+            eqPrevHas[psk] = true;
+            if (liveSnap[psk] !== undefined && liveSnap[psk] !== prevSnap[psk]) {
+              eqDelta[psk] = liveSnap[psk] - prevSnap[psk];
+            }
+          }
+
+          activeSwapCount++;
+          gearSwapEvents.push({ timeMs: timeMs, packet: '0x0999', action: 'EQUIP', pos: wPos });
+          var ae = pending08AEByIndex[wIdx] || (last08AE && last08AE.wearIndex === wIdx ? last08AE : null);
+          if (ae && wPos > 0) {
+            var existing = null;
+            for (var eg = 0; eg < equippedGear.length; eg++) {
+              if (equippedGear[eg].wornLocMask === wPos) { existing = equippedGear[eg]; break; }
+            }
+            var mergedCards = ae.rawSlots.filter(function (x) { return x > 0; });
+            if (existing) {
+              existing.itemId = ae.itemId;
+              existing.itemType = ae.itemType;
+              existing.wearIndex = ae.wearIndex;
+              existing.refine = ae.refine;
+              existing.rawSlots = ae.rawSlots.slice();
+              existing.cards = mergedCards;
+              existing.randomOptions = ae.randomOptions.slice();
+            } else {
+              equippedGear.push({
+                group: (wPos & 0x3F3C00) ? 'Shadow/Costume' : 'Main',
+                containerTag: (wPos & 0x3F3C00) ? 0x11FB : 0x11F9,
+                itemId: ae.itemId,
+                itemType: ae.itemType,
+                wearIndex: ae.wearIndex,
+                equipLocMask: wPos,
+                wornLocMask: wPos,
+                slotLabel: formatEquipLocation(wPos),
+                refine: ae.refine,
+                rawSlots: ae.rawSlots.slice(),
+                cards: mergedCards,
+                randomOptions: ae.randomOptions.slice()
+              });
+            }
+            equipSteps.push({
+              action: 'EQUIP',
+              timeMs: timeMs,
+              wornLocMask: wPos,
+              item: {
+                itemId: ae.itemId,
+                itemType: ae.itemType,
+                wearIndex: ae.wearIndex,
+                wornLocMask: wPos,
+                refine: ae.refine,
+                rawSlots: ae.rawSlots.slice(),
+                cards: mergedCards.slice(),
+                randomOptions: ae.randomOptions.slice()
+              },
+              delta: eqDelta,
+              prevHas: eqPrevHas
+            });
+            if (ae.randomOptions.length > 0) {
+              randomOptionCount += ae.randomOptions.length;
+            }
+            delete pending08AEByIndex[wIdx];
+          }
+          prevSnap = Object.assign({}, liveSnap);
+          lastStatMs = timeMs;
+        }
+      } else if (pktId === 0x099A && plen >= 8) {
+        var uPos = readU32(dec, 4);
+        activeSwapCount++;
+        gearSwapEvents.push({ timeMs: timeMs, packet: '0x099A', action: 'UNEQUIP', pos: uPos });
+        equipSteps.push({ action: 'UNEQUIP', timeMs: timeMs, wornLocMask: uPos });
+        prevSnap = Object.assign({}, liveSnap);
+        lastStatMs = timeMs;
+      } else if (pktId === 0x0983 && plen >= 29) {
+        var ef1 = readU16(dec, 2);
+        var aid1 = readU32(dec, 4);
+        var flag1 = dec[8];
+        var left1 = readU32(dec, 13);
+        var val1 = readI32(dec, 17);
+        if (ef1 !== 46) {
+          var isOn1 = flag1 === 1;
+          if (!charInfo.accountId || aid1 === charInfo.accountId || ef1 === 1190) {
+            if (isOn1) activeEfst[ef1] = { efstId: ef1, name: EFST_MAP[ef1] || ('EFST#' + ef1), val1: val1, aid: aid1, timeMs: timeMs, leftMs: left1 > 2000000000 ? -1 : left1 };
+            else delete activeEfst[ef1];
+          }
+          buffEvents.push({ timeMs: timeMs, timeSec: +(timeMs / 1000).toFixed(2), efstId: ef1, name: EFST_MAP[ef1] || ('EFST#' + ef1), state: isOn1 ? 'ON' : 'OFF', aid: aid1, val1: val1 });
+        }
+      } else if (pktId === 0x043F && plen >= 25) {
+        var ef2 = readU16(dec, 2);
+        var aid2 = readU32(dec, 4);
+        var flag2 = dec[8];
+        var left2 = readU32(dec, 9);
+        var val2 = readI32(dec, 13);
+        if (ef2 !== 46) {
+          var isOn2 = flag2 === 1;
+          if (!charInfo.accountId || aid2 === charInfo.accountId || ef2 === 1190) {
+            if (isOn2) activeEfst[ef2] = { efstId: ef2, name: EFST_MAP[ef2] || ('EFST#' + ef2), val1: val2, aid: aid2, timeMs: timeMs, leftMs: left2 > 2000000000 ? -1 : left2 };
+            else delete activeEfst[ef2];
+          }
+          buffEvents.push({ timeMs: timeMs, timeSec: +(timeMs / 1000).toFixed(2), efstId: ef2, name: EFST_MAP[ef2] || ('EFST#' + ef2), state: isOn2 ? 'ON' : 'OFF', aid: aid2, val1: val2 });
+        }
+      } else if (pktId === 0x0196 && plen >= 9) {
+        var ef3 = readU16(dec, 2);
+        var aid3 = readU32(dec, 4);
+        var flag3 = dec[8];
+        if (ef3 !== 46) {
+          var isOn3 = flag3 === 1;
+          var isOff3 = flag3 === 0 || flag3 === 128;
+          if (!charInfo.accountId || aid3 === charInfo.accountId || ef3 === 1190) {
+            if (isOn3) activeEfst[ef3] = { efstId: ef3, name: EFST_MAP[ef3] || ('EFST#' + ef3), val1: 0, aid: aid3, timeMs: timeMs, leftMs: -1 };
+            else if (isOff3) delete activeEfst[ef3];
+          }
+          buffEvents.push({ timeMs: timeMs, timeSec: +(timeMs / 1000).toFixed(2), efstId: ef3, name: EFST_MAP[ef3] || ('EFST#' + ef3), state: isOn3 ? 'ON' : (isOff3 ? 'OFF' : ('flag=' + flag3)), aid: aid3, val1: 0 });
+        }
+      } else if (pktId === 0x01DE && plen >= 33) {
+        var dSkId = readU16(dec, 2);
+        var dSrc = readU32(dec, 4);
+        var dDst = readU32(dec, 8);
+        var dmg = readI32(dec, 24);
+        var dLv = readU16(dec, 28);
+        var dHits = readU16(dec, 30);
+        var dType = dec[32];
+        if (dmg > 0) {
+          var keyBuffs = [];
+          var efKeys = Object.keys(activeEfst);
+          for (var ek = 0; ek < efKeys.length; ek++) {
+            var eid = Number(efKeys[ek]);
+            if (KEY_BUFF_IDS[eid]) keyBuffs.push(KEY_BUFF_IDS[eid]);
+          }
+          keyBuffs.sort();
+          damageEvents.push({
+            timeMs: timeMs,
+            timeSec: +(timeMs / 1000).toFixed(2),
+            kind: 'Skill',
+            skillId: dSkId,
+            skillName: '',
+            aegisName: '',
+            level: dLv,
+            damage: dmg,
+            hits: dHits,
+            type: dType,
+            srcId: dSrc,
+            dstId: dDst,
+            activeBuffs: keyBuffs,
+            activeEfstIds: efKeys.map(Number),
+            gearSwapped: activeSwapCount > 0,
+            swapSeq: activeSwapCount
+          });
+        }
+      } else if (pktId === 0x08C8 && plen >= 34) {
+        var bSrc = readU32(dec, 2);
+        var bDst = readU32(dec, 6);
+        var bDmg = readI32(dec, 22);
+        var bHits = readU16(dec, 28);
+        var bAct = dec[29];
+        if ((bAct === 0 || bAct === 10) && bDmg > 0) {
+          var bBuffs = [];
+          var bkKeys = Object.keys(activeEfst);
+          for (var bek = 0; bek < bkKeys.length; bek++) {
+            var beid = Number(bkKeys[bek]);
+            if (KEY_BUFF_IDS[beid]) bBuffs.push(KEY_BUFF_IDS[beid]);
+          }
+          bBuffs.sort();
+          damageEvents.push({
+            timeMs: timeMs,
+            timeSec: +(timeMs / 1000).toFixed(2),
+            kind: bAct === 10 ? 'Basic Crit' : 'Basic',
+            skillId: 0,
+            skillName: bAct === 10 ? 'Basic Attack (CRIT)' : 'Basic Attack',
+            aegisName: '',
+            level: 0,
+            damage: bDmg,
+            hits: bHits,
+            type: bAct,
+            srcId: bSrc,
+            dstId: bDst,
+            activeBuffs: bBuffs,
+            activeEfstIds: bkKeys.map(Number),
+            gearSwapped: activeSwapCount > 0,
+            swapSeq: activeSwapCount
+          });
+        }
+      }
+
+      pos += 10 + plen;
+    }
+
+    if (charInfo.durationMs <= 0 && lastTimeMs > 0) charInfo.durationMs = lastTimeMs;
+    if (charInfo.packetCount <= 0) charInfo.packetCount = streamPackets;
+
+    // Resolve skill names after full stream scan
+    for (var di = 0; di < damageEvents.length; di++) {
+      var de = damageEvents[di];
+      if (de.skillId > 0) {
+        var sm = skillMap[de.skillId];
+        if (sm) {
+          de.aegisName = sm.aegisName;
+          de.skillName = sm.displayName;
+        } else {
+          de.skillName = SKILL_ID_FALLBACK[de.skillId] || ('Skill #' + de.skillId);
+        }
+      }
+    }
+
+    // Also compute final active skill hit counts
+    var learnedSkills = Object.keys(skillMap).map(function (k) { return skillMap[k]; }).sort(function (a, b) { return a.id - b.id; });
+
+    // Group damage hits by (skillId, level, kind, activeBuffs, gearSwapped)
+    var gMap = {};
+    for (var gi = 0; gi < damageEvents.length; gi++) {
+      var ev = damageEvents[gi];
+      var bSig = ev.activeBuffs.join(' + ');
+      var gk = ev.skillId + '|' + ev.level + '|' + ev.kind + '|' + bSig + '|' + (ev.gearSwapped ? '1' : '0');
+      if (!gMap[gk]) {
+        gMap[gk] = {
+          key: gk,
+          skillId: ev.skillId,
+          skillName: ev.skillName,
+          aegisName: ev.aegisName,
+          level: ev.level,
+          kind: ev.kind,
+          activeBuffs: ev.activeBuffs.slice(),
+          buffSig: bSig,
+          gearSwapped: ev.gearSwapped,
+          hitCount: 0,
+          minDamage: ev.damage,
+          maxDamage: ev.damage,
+          sumDamage: 0,
+          firstSec: ev.timeSec,
+          lastSec: ev.timeSec,
+          damages: []
+        };
+      }
+      var gr = gMap[gk];
+      gr.hitCount++;
+      if (ev.damage < gr.minDamage) gr.minDamage = ev.damage;
+      if (ev.damage > gr.maxDamage) gr.maxDamage = ev.damage;
+      gr.sumDamage += ev.damage;
+      gr.lastSec = ev.timeSec;
+      gr.damages.push(ev.damage);
+    }
+
+    var damageGroups = Object.keys(gMap).map(function (k) {
+      var g = gMap[k];
+      g.avgDamage = Math.round(g.sumDamage / g.hitCount);
+      return g;
+    }).sort(function (a, b) { return b.maxDamage - a.maxDamage; });
+
+    return {
+      char: charInfo,
+      baseStats: baseStats,
+      bonusStats: bonusStats,
+      hasCoupleStatus: hasCoupleStatus,
+      hasTraitStats: hasTraitStats,
+      seenParams: seenParams,
+      params: params,
+      paramSnapshots: paramSnapshots,
+      equippedGear: equippedGear,
+      initialGear: initialGear,
+      equipSteps: equipSteps,
+      randomOptionCount: randomOptionCount,
+      learnedSkills: learnedSkills,
+      damageEvents: damageEvents,
+      damageGroups: damageGroups,
+      buffEvents: buffEvents,
+      gearSwapEvents: gearSwapEvents
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // B. Map Parsed .rrf -> Calculator Model
+  // ---------------------------------------------------------------------------
+  function assignCostumeStones(model, item, comp) {
+    var mask = item.wornLocMask;
+    var isLoftX2 = !!LOFT_X2_COSTUME_IDS[item.itemId];
+    var raw = (item.rawSlots || [0, 0, 0, 0]).map(function (x) {
+      var nid = normalizeCalcItemId(x, comp);
+      if (isLoftX2 && LOFT_STONE_X2_MAP[nid] && getItemObj(comp, LOFT_STONE_X2_MAP[nid])) {
+        return LOFT_STONE_X2_MAP[nid];
+      }
+      return nid;
+    });
+    var knownItem = getItemObj(comp, item.itemId);
+
+    // Only assign cosmetic item IDs that exist in the calculator item DB
+    if (knownItem) {
+      if (mask & 0x0400) model.costumeUpper = item.itemId;
+      if (mask & 0x0800) model.costumeMiddle = item.itemId;
+      else if (mask & 0x1000) model.costumeLower = item.itemId;
+      if (mask & 0x2000) model.costumeGarment = item.itemId;
+    }
+
+    // Map exact Costume Stones by itemSubTypeId (71..78) when known in item DB
+    var subTypeSlot = {
+      71: 'costumeEnchantUpper',
+      77: 'costumeEnchantUpper2',
+      78: 'costumeEnchantUpper3',
+      72: 'costumeEnchantMiddle',
+      73: 'costumeEnchantLower',
+      74: 'costumeEnchantGarment',
+      76: 'costumeEnchantGarment2',
+      75: 'costumeEnchantGarment4'
+    };
+    var mappedAny = false;
+    for (var i = 0; i < raw.length; i++) {
+      var sid = raw[i];
+      if (!sid) continue;
+      var sMeta = getItemObj(comp, sid);
+      var targetKey = sMeta && subTypeSlot[sMeta.itemSubTypeId];
+      if (targetKey) {
+        model[targetKey] = sid;
+        mappedAny = true;
+      }
+    }
+    if (mappedAny) return;
+
+    // Fallback positional mapping if stones weren't tagged with subType 71..78
+    var nonZero = raw.filter(function (x) { return x > 0; });
+    if (mask & 0x0400) {
+      if (raw[0] > 0) model.costumeEnchantUpper = raw[0];
+      if (raw[1] > 0) model.costumeEnchantUpper2 = raw[1];
+      if (raw[2] > 0) model.costumeEnchantUpper3 = raw[2];
+    }
+    if ((mask & 0x0800) && (mask & 0x1000)) {
+      if (nonZero[0] > 0) model.costumeEnchantMiddle = nonZero[0];
+      if (nonZero[1] > 0) model.costumeEnchantLower = nonZero[1];
+    } else if (mask & 0x0800) {
+      if (nonZero[0] > 0) model.costumeEnchantMiddle = nonZero[0];
+    } else if (mask & 0x1000) {
+      if (nonZero[0] > 0) model.costumeEnchantLower = nonZero[0];
+    }
+    if (mask & 0x2000) {
+      if (raw[0] > 0) model.costumeEnchantGarment = raw[0];
+      if (raw[1] > 0) model.costumeEnchantGarment2 = raw[1];
+      var g3 = raw[2] > 0 ? raw[2] : (raw[3] > 0 ? raw[3] : 0);
+      if (g3 > 0) model.costumeEnchantGarment4 = g3;
+      if (raw[2] > 0 && raw[3] > 0) {
+        model.costumeEnchantGarment3 = raw[2];
+        model.costumeEnchantGarment4 = raw[3];
+      }
+    }
+  }
+
+  function getAllowedEnchantIdSets(meta, comp) {
+    if (!meta || typeof window.__roGetEnchantLists !== 'function' || !comp || !comp.mapEnchant || typeof comp.mapEnchant.get !== 'function') {
+      return null;
+    }
+    var lists = null;
+    try {
+      lists = window.__roGetEnchantLists(meta.aegisName);
+      if (!Array.isArray(lists)) lists = window.__roGetEnchantLists(meta.scriptName || meta.name);
+    } catch (e) {
+      return null;
+    }
+    if (!Array.isArray(lists)) return null;
+    var sets = [{}, {}, {}, {}];
+    for (var s = 0; s < 4; s++) {
+      var arr = lists[s];
+      if (!Array.isArray(arr)) continue;
+      for (var i = 0; i < arr.length; i++) {
+        var aegis = arr[i];
+        if (!aegis) continue;
+        var entry = comp.mapEnchant.get(aegis);
+        if (entry && entry.id) sets[s][entry.id] = true;
+      }
+    }
+    return sets;
+  }
+
+  function assignEnchantsSmart(model, prefix, rawSlots, cardSlotCount, meta, comp) {
+    var raw = rawSlots || [0, 0, 0, 0];
+    var isWeapon = (prefix === 'weapon' || prefix === 'leftWeapon');
+    var isShadow = (prefix.indexOf('shadow') === 0);
+
+    var candidates = [];
+    if (isShadow) {
+      for (var si = 1; si <= 3; si++) {
+        if (raw[si] > 0) candidates.push({ rawIdx: si, id: raw[si] });
+      }
+      if (!candidates.length && raw[0] > 0) {
+        candidates.push({ rawIdx: 1, id: raw[0] });
+      }
+    } else if (isWeapon) {
+      for (var wi = cardSlotCount; wi < 4; wi++) {
+        if (raw[wi] > 0) candidates.push({ rawIdx: wi, id: raw[wi] });
+      }
+    } else {
+      if (cardSlotCount === 0 && raw[0] > 0 && !raw[1]) {
+        candidates.push({ rawIdx: 1, id: raw[0] });
+      }
+      for (var ai = 1; ai <= 3; ai++) {
+        if (raw[ai] > 0) candidates.push({ rawIdx: ai, id: raw[ai] });
+      }
+    }
+    if (!candidates.length) return;
+
+    function slotKey(slotIdx) {
+      if (slotIdx === 0) return isWeapon ? (prefix + 'Enchant0') : '';
+      return prefix + 'Enchant' + slotIdx;
+    }
+
+    var allowed = getAllowedEnchantIdSets(meta, comp);
+    if (!allowed) {
+      // Fallback: preserve original positional mapping
+      for (var fi = 0; fi < candidates.length; fi++) {
+        var fc = candidates[fi];
+        var fk = (isWeapon && fc.rawIdx === 0) ? (prefix + 'Enchant1') : slotKey(fc.rawIdx);
+        if (fk) model[fk] = fc.id;
+      }
+      return;
+    }
+
+    var usedSlots = {};
+    var placed = {};
+    var slotOrder = isWeapon ? [0, 1, 2, 3] : [1, 2, 3];
+
+    // Pass 1: exact slot match
+    for (var p1 = 0; p1 < candidates.length; p1++) {
+      var c1 = candidates[p1];
+      var k1 = slotKey(c1.rawIdx);
+      if (k1 && !usedSlots[c1.rawIdx] && allowed[c1.rawIdx] && allowed[c1.rawIdx][c1.id]) {
+        model[k1] = c1.id;
+        usedSlots[c1.rawIdx] = true;
+        placed[p1] = true;
+      }
+    }
+
+    // Pass 2: cross-slot match when replay rawSlots order differs from calculator dropdown slots
+    for (var p2 = 0; p2 < candidates.length; p2++) {
+      if (placed[p2]) continue;
+      var c2 = candidates[p2];
+      for (var oi = 0; oi < slotOrder.length; oi++) {
+        var s = slotOrder[oi];
+        var ks = slotKey(s);
+        if (ks && !usedSlots[s] && allowed[s] && allowed[s][c2.id]) {
+          model[ks] = c2.id;
+          usedSlots[s] = true;
+          placed[p2] = true;
+          break;
+        }
+      }
+    }
+
+    // Pass 3: unmatched fallback only if target slot has no registered enchant whitelist
+    for (var p3 = 0; p3 < candidates.length; p3++) {
+      if (placed[p3]) continue;
+      var c3 = candidates[p3];
+      var k3 = slotKey(c3.rawIdx);
+      if (k3 && !usedSlots[c3.rawIdx] && (!allowed[c3.rawIdx] || Object.keys(allowed[c3.rawIdx]).length === 0)) {
+        model[k3] = c3.id;
+        usedSlots[c3.rawIdx] = true;
+      }
+    }
+  }
+
+  function assignMainOrShadowGear(model, prefix, item, comp, defaultGrade) {
+    var resolvedItemId = normalizeCalcItemId(item.itemId, comp);
+    var meta = getItemObj(comp, resolvedItemId);
+    var slots = Number((meta && meta.slots) || 0);
+    var isShadow = prefix.indexOf('shadow') === 0;
+    var raw = (item.rawSlots || [0, 0, 0, 0]).map(function (x) { return normalizeCalcItemId(x, comp); });
+
+    model[prefix] = resolvedItemId;
+    if (item.refine > 0) {
+      model[prefix + 'Refine'] = item.refine;
+    }
+
+    if (!isShadow && MAIN_GRADE_SLOTS[prefix] && defaultGrade && defaultGrade !== 'NONE') {
+      if (meta && meta.canGrade && item.refine >= 9) {
+        model[prefix + 'Grade'] = defaultGrade;
+      }
+    }
+
+    if (isShadow) {
+      assignEnchantsSmart(model, prefix, raw, 0, meta, comp);
+      return;
+    }
+
+    if (prefix === 'weapon') {
+      for (var wi = 0; wi < slots && wi < 4; wi++) {
+        if (raw[wi] > 0) model['weaponCard' + (wi + 1)] = raw[wi];
+      }
+      assignEnchantsSmart(model, prefix, raw, slots, meta, comp);
+      return;
+    }
+
+    // Standard 1-slot or 0-slot armor/head/shield/garment/boot/acc
+    if (slots >= 1 && raw[0] > 0) {
+      model[prefix + 'Card'] = raw[0];
+    }
+    assignEnchantsSmart(model, prefix, raw, slots, meta, comp);
+  }
+
+  function resolveMainGearPrefix(mask, itemMeta) {
+    // Prefer exact itemSubTypeId for side-locked accessories (510=Acc_R, 511=Acc_L)
+    if ((mask & 0x88) && itemMeta) {
+      if (itemMeta.itemSubTypeId === 510) return 'accRight';
+      if (itemMeta.itemSubTypeId === 511) return 'accLeft';
+    }
+    var order = [
+      { b: 0x020000, k: 'shadowWeapon' },
+      { b: 0x040000, k: 'shadowShield' },
+      { b: 0x010000, k: 'shadowArmor' },
+      { b: 0x080000, k: 'shadowBoot' },
+      { b: 0x100000, k: 'shadowEarring' },
+      { b: 0x200000, k: 'shadowPendant' },
+      { b: 0x000100, k: 'headUpper' },
+      { b: 0x000200, k: 'headMiddle' },
+      { b: 0x000001, k: 'headLower' },
+      { b: 0x000010, k: 'armor' },
+      { b: 0x000002, k: 'weapon' },
+      { b: 0x000020, k: 'shield' },
+      { b: 0x000004, k: 'garment' },
+      { b: 0x000040, k: 'boot' },
+      { b: 0x000008, k: 'accRight' },
+      { b: 0x000080, k: 'accLeft' }
+    ];
+    for (var i = 0; i < order.length; i++) {
+      if ((mask & order[i].b) !== 0) return order[i].k;
+    }
+    return '';
+  }
+
+  function clearGearKeys(model) {
+    var eqRe = /^(weapon|leftWeapon|headUpper|headMiddle|headLower|armor|shield|garment|boot|accLeft|accRight|shadowWeapon|shadowArmor|shadowShield|shadowBoot|shadowEarring|shadowPendant|costumeUpper|costumeMiddle|costumeLower|costumeGarment|costumeEnchant)/;
+    var keys = Object.keys(model);
+    for (var i = 0; i < keys.length; i++) {
+      if (eqRe.test(keys[i])) delete model[keys[i]];
+    }
+  }
+
+  function buildSkillPassiveMap(parsed, comp, charInstantOverride) {
+    var map = {};
+    var learned = parsed.learnedSkills || [];
+    var calcPassives = [];
+    if (charInstantOverride && Array.isArray(charInstantOverride.passiveSkills)) {
+      calcPassives = charInstantOverride.passiveSkills;
+    } else if (comp && comp.selectedCharacter && Array.isArray(comp.selectedCharacter.passiveSkills)) {
+      calcPassives = comp.selectedCharacter.passiveSkills;
+    } else if (comp && Array.isArray(comp.passiveSkills)) {
+      calcPassives = comp.passiveSkills;
+    }
+    var byNorm = {};
+    var passiveList = [];
+    for (var i = 0; i < calcPassives.length; i++) {
+      var ps = calcPassives[i];
+      if (!ps || !ps.name) continue;
+      var entry = { ps: ps, idx: i, normName: normKey(ps.name), normLabel: normKey(ps.label) };
+      passiveList.push(entry);
+      byNorm[entry.normName] = entry;
+      if (entry.normLabel) byNorm[entry.normLabel] = entry;
+    }
+
+    function clampSkillLevel(ps, rawLv) {
+      var val = Number(rawLv || 0);
+      if (!Array.isArray(ps.dropdown) || !ps.dropdown.length) return val;
+      var exact = ps.dropdown.find(function (d) { return Number(d.value) === val; });
+      if (exact) return val;
+      var bestLe = 0;
+      var maxV = 0;
+      for (var di = 0; di < ps.dropdown.length; di++) {
+        var dv = Number(ps.dropdown[di].value);
+        if (!Number.isFinite(dv)) continue;
+        if (dv > maxV) maxV = dv;
+        if (dv <= val && dv > bestLe) bestLe = dv;
+      }
+      return bestLe > 0 ? bestLe : Math.min(val, maxV);
+    }
+
+    function matchPassiveEntry(ls) {
+      var aegis = String(ls.aegisName || '');
+      var mapped = AEGIS_TO_CALC_SKILL[aegis];
+      if (mapped && byNorm[normKey(mapped)]) return byNorm[normKey(mapped)];
+      if (ls.displayName && byNorm[normKey(ls.displayName)]) return byNorm[normKey(ls.displayName)];
+      var stripped = normKey(aegis.replace(/^[A-Z0-9]{2,4}_/, ''));
+      if (stripped && byNorm[stripped]) return byNorm[stripped];
+      if (stripped && stripped.length >= 8) {
+        for (var pi = 0; pi < passiveList.length; pi++) {
+          var pn = passiveList[pi].normName;
+          if (pn && (pn.indexOf(stripped) === 0 || stripped.indexOf(pn) === 0)) {
+            return passiveList[pi];
+          }
+        }
+      }
+      return null;
+    }
+
+    var arr = calcPassives.map(function () { return 0; });
+    var matched = 0;
+    for (var j = 0; j < learned.length; j++) {
+      var ls = learned[j];
+      if (!ls || ls.level <= 0) continue;
+      var hit = matchPassiveEntry(ls);
+      if (hit) {
+        var val = clampSkillLevel(hit.ps, ls.level);
+        map[hit.ps.name] = val;
+        arr[hit.idx] = val;
+        matched++;
+      } else if (AEGIS_TO_CALC_SKILL[ls.aegisName]) {
+        map[AEGIS_TO_CALC_SKILL[ls.aegisName]] = ls.level;
+        matched++;
+      }
+    }
+    return { map: map, array: arr, matchedCount: matched };
+  }
+
+  function findBestAtkSkillValue(skillName, lv, comp) {
+    if (!comp || !Array.isArray(comp.atkSkills) || !skillName) return null;
+    var targetNorm = normKey(skillName);
+    var exact = null;
+    var nameMatch = null;
+    for (var i = 0; i < comp.atkSkills.length; i++) {
+      var sk = comp.atkSkills[i];
+      if (!sk || !sk.value) continue;
+      var skNorm = normKey(sk.name);
+      if (skNorm === targetNorm || normKey(sk.label).indexOf(targetNorm) === 0) {
+        if (!nameMatch) nameMatch = sk.value;
+        if (String(sk.value).endsWith('==' + lv) || normKey(sk.value) === normKey(skillName + lv)) {
+          exact = sk.value;
+          break;
+        }
+      }
+    }
+    return exact || nameMatch;
+  }
+
+  function getValidOptionSet(comp) {
+    var set = {};
+    var hasAny = false;
+    function walk(arr) {
+      if (!Array.isArray(arr)) return;
+      for (var i = 0; i < arr.length; i++) {
+        var node = arr[i];
+        if (!node) continue;
+        if (Array.isArray(node.children) && node.children.length > 0) {
+          walk(node.children);
+        } else if (node.value) {
+          set[String(node.value)] = true;
+          hasAny = true;
+        }
+      }
+    }
+    if (comp && Array.isArray(comp.optionList)) walk(comp.optionList);
+    return { set: set, hasAny: hasAny };
+  }
+
+  function getSlotOptionIndices(prefix, comp) {
+    var e = (comp && comp.itemOptionNumber) || {};
+    var d = function (k, fb) { return Number.isInteger(e[k]) ? e[k] : fb; };
+    switch (prefix) {
+      case 'weapon': return [d('W_Left_1', 0), d('W_Left_2', 1), d('W_Left_3', 2), d('W_Left_4', 33)];
+      case 'shield': return [d('Shield_1', 6), d('Shield_2', 7)];
+      case 'headUpper': return [d('H_Upper_1', 8), d('H_Upper_2', 9)];
+      case 'headMiddle': return [d('H_Mid_1', 10), d('H_Mid_2', 11), d('H_Mid_3', 29)];
+      case 'headLower': return [d('H_Low_1', 30), d('H_Low_2', 31), d('H_Low_3', 32)];
+      case 'armor': return [d('Armor_1', 12), d('Armor_2', 13), d('Armor_3', 28)];
+      case 'garment': return [d('Garment_1', 14), d('Garment_2', 15)];
+      case 'accRight': return [d('A_Right_1', 16), d('A_Right_2', 17)];
+      case 'accLeft': return [d('A_Left_1', 18), d('A_Left_2', 19)];
+      case 'shadowWeapon': return [d('SD_Wp_1', 20), d('SD_Wp_2', 35)];
+      case 'shadowArmor': return [d('SD_Ar_1', 21), d('SD_Ar_2', 36)];
+      case 'shadowShield': return [d('SD_Sh_1', 22), d('SD_Sh_2', 37)];
+      case 'shadowBoot': return [d('SD_B_1', 23), d('SD_B_2', 38)];
+      case 'shadowEarring': return [d('SD_Ear_1', 24), d('SD_Ear_2', 39)];
+      case 'shadowPendant': return [d('SD_Pan_1', 25), d('SD_Pan_2', 40)];
+      default: return [];
+    }
+  }
+
+  function applyItemRandomOptions(base, prefix, item, comp, validOpt) {
+    if (!item || !Array.isArray(item.randomOptions) || !item.randomOptions.length) return 0;
+    var slots = getSlotOptionIndices(prefix, comp);
+    if (!slots.length) return 0;
+    if (!Array.isArray(base.rawOptionTxts)) base.rawOptionTxts = [];
+    var written = 0;
+    for (var i = 0; i < item.randomOptions.length && written < slots.length; i++) {
+      var ro = item.randomOptions[i];
+      if (!ro || !ro.id) continue;
+      var key = RDMOPT_TO_CALC_KEY[ro.id];
+      if (!key) continue;
+      var optStr = ro.id === 163 ? 'ignore_size_penalty:1' : (key + ':' + ro.val);
+      if (!validOpt.hasAny || validOpt.set[optStr]) {
+        base.rawOptionTxts[slots[written]] = optStr;
+        written++;
+      }
+    }
+    return written;
+  }
+
+  function getSimMonsterData(comp) {
+    if (!comp) return null;
+    if (comp.monsterDataMap && comp.selectedMonster !== undefined && comp.monsterDataMap[comp.selectedMonster]) {
+      return comp.monsterDataMap[comp.selectedMonster];
+    }
+    if (comp.calculator && comp.calculator.monster && comp.calculator.monster._monster) {
+      return comp.calculator.monster._monster;
+    }
+    if (comp.monsterDataMap) {
+      var keys = Object.keys(comp.monsterDataMap);
+      if (keys.length > 0) return comp.monsterDataMap[keys[0]];
+    }
+    return null;
+  }
+
+  function createSimInstance(comp, charInstant, monData, learnedMap, skBonus) {
+    if (!comp || !comp.calculator || typeof comp.calculator.constructor !== 'function' || !comp.items || !charInstant || !monData) {
+      return null;
+    }
+    var sim = new comp.calculator.constructor();
+    sim.setMasterItems(comp.items);
+    if (typeof sim.setHpSpTable === 'function' && comp.hpSpTable) {
+      sim.setHpSpTable(comp.hpSpTable);
+    }
+    sim.setClass(charInstant)
+      .setMonster(monData)
+      .setEquipAtkSkillAtk((skBonus && skBonus.equipAtks) || {})
+      .setBuffBonus({ masteryAtk: {}, equipAtk: {} })
+      .setMasterySkillAtk((skBonus && skBonus.masteryAtks) || {})
+      .setConsumables([])
+      .setConsumableOverlapRules({ almightyAllStatus: 0, foodStatOverrides: {} })
+      .setUsedSkillNames(new Set())
+      .setLearnedSkills(learnedMap || new Map());
+    return sim;
+  }
+
+  function evalSimModel(sim, comp, simModel, needHpSp) {
+    if (!sim) return null;
+    sim.loadItemFromModel(simModel)
+      .setExtraOptions(typeof comp.getExtraScripts === 'function' ? comp.getExtraScripts((simModel.rawOptionTxts || []).filter(Boolean), []) : [])
+      .prepareAllItemBonus()
+      .calcAllAtk()
+      .calcAllDefs();
+    if (needHpSp && typeof sim.calculateHpSp === 'function' && comp.hpSpTable) {
+      sim.calculateHpSp({ isUseHpL: false });
+    }
+    var dc = sim.dmgCalculator || {};
+    var st = dc.status || {};
+    var tb = sim.totalEquipStatus || {};
+    var atkUI = dc.atkSummaryForUI || {};
+    var tr = dc.traitBonus || {};
+    var w = (sim.weaponData && sim.weaponData.data) || {};
+    var lw = (sim.leftWeaponData && sim.leftWeaponData.data) || {};
+    return {
+      rightAtk: num(w.baseWeaponAtk) + num(w.refineBonus) + num(lw.baseWeaponAtk) + num(lw.refineBonus) + num(atkUI.totalMasteryAtk) + num(atkUI.totalEquipAtk) + num(tb.weaponAtk),
+      equipMatk: num(w.baseWeaponMatk) + num(w.refineBonus) + num(lw.refineBonus) + num(tb.matk),
+      pAtk: num(tr.pAtk),
+      sMatk: num(tr.sMatk),
+      cRate: num(tr.cRate),
+      res: num(sim.res),
+      mres: num(sim.mres),
+      cri: typeof dc.getBaseCriRate === 'function' ? num(dc.getBaseCriRate(true)) : (1 + Math.floor(num(st.totalLuk) * 0.3) + num(tb.cri)),
+      perfectDodge: 1 + Math.floor(num(st.totalLuk) * 0.1) + num(tb.perfectDodge),
+      str: num(st.totalStr) - num(st.baseStr),
+      agi: num(st.totalAgi) - num(st.baseAgi),
+      vit: num(st.totalVit) - num(st.baseVit),
+      int: num(st.totalInt) - num(st.baseInt),
+      dex: num(st.totalDex) - num(st.baseDex),
+      luk: num(st.totalLuk) - num(st.baseLuk),
+      pow: num(st.totalPow) - num(st.basePow),
+      sta: num(st.totalSta) - num(st.baseSta),
+      wis: num(st.totalWis) - num(st.baseWis),
+      spl: num(st.totalSpl) - num(st.baseSpl),
+      con: num(st.totalCon) - num(st.baseCon),
+      crt: num(st.totalCrt) - num(st.baseCrt),
+      maxHp: num(sim.maxHp),
+      maxSp: num(sim.maxSp)
+    };
+  }
+
+  function clearSlotPrefix(simModel, prefix, comp) {
+    if (!simModel || !prefix) return;
+    delete simModel[prefix];
+    delete simModel[prefix + 'Refine'];
+    delete simModel[prefix + 'Grade'];
+    delete simModel[prefix + 'Card'];
+    for (var ci = 1; ci <= 4; ci++) delete simModel[prefix + 'Card' + ci];
+    for (var ei = 0; ei <= 4; ei++) delete simModel[prefix + 'Enchant' + ei];
+    if (Array.isArray(simModel.rawOptionTxts)) {
+      var idxs = getSlotOptionIndices(prefix, comp);
+      for (var ii = 0; ii < idxs.length; ii++) {
+        delete simModel.rawOptionTxts[idxs[ii]];
+      }
+    }
+  }
+
+  function clearCostumeMask(simModel, mask) {
+    if (!simModel) return;
+    if (mask & 0x0400) {
+      delete simModel.costumeUpper;
+      delete simModel.costumeEnchantUpper;
+      delete simModel.costumeEnchantUpper2;
+      delete simModel.costumeEnchantUpper3;
+    }
+    if (mask & 0x0800) {
+      delete simModel.costumeMiddle;
+      delete simModel.costumeEnchantMiddle;
+    }
+    if (mask & 0x1000) {
+      delete simModel.costumeLower;
+      delete simModel.costumeEnchantLower;
+    }
+    if (mask & 0x2000) {
+      delete simModel.costumeGarment;
+      delete simModel.costumeEnchantGarment;
+      delete simModel.costumeEnchantGarment2;
+      delete simModel.costumeEnchantGarment3;
+      delete simModel.costumeEnchantGarment4;
+    }
+  }
+
+  function cloneSimModel(m) {
+    var copy = Object.assign({}, m);
+    if (Array.isArray(m.rawOptionTxts)) copy.rawOptionTxts = m.rawOptionTxts.slice();
+    return copy;
+  }
+
+  function applyGearItemToSim(simModel, item, comp, validOpt, gradeOverride) {
+    var mask = item.wornLocMask;
+    if (mask & 0x3C00) {
+      clearCostumeMask(simModel, mask);
+      assignCostumeStones(simModel, item, comp);
+      return '';
+    }
+    var resolvedId = normalizeCalcItemId(item.itemId, comp);
+    var meta = getItemObj(comp, resolvedId);
+    var prefix = resolveMainGearPrefix(mask, meta);
+    if (!prefix) return '';
+    clearSlotPrefix(simModel, prefix, comp);
+    assignMainOrShadowGear(simModel, prefix, item, comp, 'NONE');
+    if (gradeOverride && MAIN_GRADE_SLOTS[prefix] && meta && meta.canGrade) {
+      simModel[prefix + 'Grade'] = gradeOverride;
+    } else {
+      delete simModel[prefix + 'Grade'];
+    }
+    if (Array.isArray(item.randomOptions) && item.randomOptions.length > 0) {
+      applyItemRandomOptions(simModel, prefix, item, comp, validOpt || { set: {}, hasAny: false });
+    }
+    return prefix;
+  }
+
+  function pickGradeTieBreaker(tied, refine, defaultGrade) {
+    if (!tied || !tied.length) return '';
+    if (tied.length === 1) return tied[0];
+    if (defaultGrade && defaultGrade !== 'NONE' && refine >= 9 && tied.indexOf(defaultGrade) >= 0) {
+      return defaultGrade;
+    }
+    if (refine < 9 && tied.indexOf('') >= 0) return '';
+    var rank = { '': 0, D: 1, C: 2, B: 3, A: 4 };
+    var best = tied[0];
+    for (var i = 1; i < tied.length; i++) {
+      if ((rank[tied[i]] || 0) > (rank[best] || 0)) best = tied[i];
+    }
+    return best;
+  }
+
+  function scoreGradeCandidates(candList, simDeltas, obsDelta, prevHas) {
+    var discKeys = [];
+    for (var ki = 0; ki < OBS_GRADE_KEYS.length; ki++) {
+      var k = OBS_GRADE_KEYS[ki];
+      if (!prevHas || !prevHas[k]) continue;
+      var minV = Infinity;
+      var maxV = -Infinity;
+      for (var ci = 0; ci < candList.length; ci++) {
+        var v = num(simDeltas[candList[ci]][k], 0);
+        if (v < minV) minV = v;
+        if (v > maxV) maxV = v;
+      }
+      if (minV !== maxV) {
+        discKeys.push({ key: k, minV: minV, maxV: maxV });
+      }
+    }
+    var scores = {};
+    for (var c0 = 0; c0 < candList.length; c0++) scores[candList[c0]] = 0;
+    if (discKeys.length > 0) {
+      for (var di = 0; di < discKeys.length; di++) {
+        var dk = discKeys[di];
+        var obs = num(obsDelta && obsDelta[dk.key], 0);
+        var span = dk.maxV - dk.minV;
+        var isHpSp = (dk.key === 'maxHp' || dk.key === 'maxSp');
+        var weight = isHpSp ? 0.6 : 1.0;
+        var denom = isHpSp ? Math.max(span, 200) : Math.max(span, 1);
+        for (var c1 = 0; c1 < candList.length; c1++) {
+          var g = candList[c1];
+          var err = Math.abs(obs - num(simDeltas[g][dk.key], 0)) / denom;
+          scores[g] += weight * Math.min(5, err);
+        }
+      }
+    }
+    var minScore = Infinity;
+    for (var c2 = 0; c2 < candList.length; c2++) {
+      if (scores[candList[c2]] < minScore) minScore = scores[candList[c2]];
+    }
+    var TIE_EPS = 0.08;
+    var tied = [];
+    for (var c3 = 0; c3 < candList.length; c3++) {
+      if (scores[candList[c3]] <= minScore + TIE_EPS) tied.push(candList[c3]);
+    }
+    return {
+      discKeys: discKeys.map(function (x) { return x.key; }),
+      scores: scores,
+      minScore: minScore,
+      tied: tied
+    };
+  }
+
+  function inferGradesByScriptComparison(parsed, comp, baseModel, charInstant, validOpt, skRes) {
+    if (!parsed || !Array.isArray(parsed.equipSteps) || !parsed.equipSteps.length) return null;
+    var monData = getSimMonsterData(comp);
+    if (!comp || !comp.calculator || typeof comp.calculator.constructor !== 'function' || !comp.items || !charInstant || !monData) {
+      return null;
+    }
+
+    var hadPrevBonuses = !!(charInstant && charInstant.bonuses);
+    var prevActIds = Array.isArray(charInstant.activeSkillIds) ? charInstant.activeSkillIds.slice() : [];
+    var prevPasIds = Array.isArray(charInstant.passiveSkillIds) ? charInstant.passiveSkillIds.slice() : [];
+    var passiveIds = (skRes && Array.isArray(skRes.array)) ? skRes.array.slice() : [];
+    var passiveSkillMap = (skRes && skRes.map && typeof skRes.map === 'object') ? skRes.map : (baseModel.passiveSkillMap || {});
+
+    var skBonus = (typeof charInstant.setLearnSkills === 'function' && typeof charInstant.getSkillBonusAndName === 'function')
+      ? charInstant.setLearnSkills({ activeSkillIds: [], passiveSkillIds: passiveIds }).getSkillBonusAndName()
+      : { equipAtks: {}, masteryAtks: {}, learnedSkillMap: new Map() };
+
+    var learnedMap = (skBonus && skBonus.learnedSkillMap instanceof Map) ? new Map(skBonus.learnedSkillMap) : new Map();
+    if (passiveSkillMap && typeof passiveSkillMap === 'object') {
+      var psk = Object.keys(passiveSkillMap);
+      for (var li = 0; li < psk.length; li++) {
+        learnedMap.set(psk[li], num(passiveSkillMap[psk[li]], 0));
+      }
+    }
+
+    var simModel = {
+      class: baseModel.class,
+      level: baseModel.level,
+      jobLevel: baseModel.jobLevel,
+      str: baseModel.str, agi: baseModel.agi, vit: baseModel.vit,
+      int: baseModel.int, dex: baseModel.dex, luk: baseModel.luk,
+      pow: baseModel.pow, sta: baseModel.sta, wis: baseModel.wis,
+      spl: baseModel.spl, con: baseModel.con, crt: baseModel.crt,
+      rawOptionTxts: [],
+      passiveSkillMap: passiveSkillMap || {}
+    };
+
+    var initGear = Array.isArray(parsed.initialGear) ? parsed.initialGear : [];
+    for (var igi = 0; igi < initGear.length; igi++) {
+      var ig = initGear[igi];
+      var igResolved = normalizeCalcItemId(ig.itemId, comp);
+      var igMeta = getItemObj(comp, igResolved);
+      var igDefGrade = (igMeta && igMeta.canGrade && ig.refine >= 9 && rrfState.defaultGrade && rrfState.defaultGrade !== 'NONE')
+        ? rrfState.defaultGrade : '';
+      applyGearItemToSim(simModel, ig, comp, validOpt, igDefGrade);
+    }
+
+    var CANDS = ['', 'D', 'C', 'B', 'A'];
+    var grades = {};
+    var ambiguous = {};
+    var details = [];
+    var detailByPrefix = {};
+
+    function applyLv2AccResFix(simDelta, prefix, meta, refine) {
+      if ((prefix === 'accLeft' || prefix === 'accRight') && meta && meta.itemLevel === 2 && refine > 0) {
+        simDelta.res = num(simDelta.res, 0) + refine * 2;
+        simDelta.mres = num(simDelta.mres, 0) + refine * 2;
+      }
+    }
+
+    function diffSim(afterSim, beforeSim) {
+      var d = {};
+      for (var i = 0; i < OBS_GRADE_KEYS.length; i++) {
+        var k = OBS_GRADE_KEYS[i];
+        d[k] = num(afterSim[k], 0) - num(beforeSim[k], 0);
+      }
+      return d;
+    }
+
+    var sim = createSimInstance(comp, charInstant, monData, learnedMap, skBonus);
+    if (!sim) return null;
+
+    try {
+      for (var si = 0; si < parsed.equipSteps.length; si++) {
+        var step = parsed.equipSteps[si];
+        if (!step) continue;
+
+        if (step.action === 'UNEQUIP') {
+          var uMask = step.wornLocMask;
+          if (uMask & 0x3C00) clearCostumeMask(simModel, uMask);
+          for (var lb = 0; lb < LOC_BITS.length; lb++) {
+            var lBit = LOC_BITS[lb];
+            if ((uMask & lBit.b) && !(lBit.b & 0x3C00)) {
+              clearSlotPrefix(simModel, lBit.key, comp);
+              delete ambiguous[lBit.key];
+            }
+          }
+          continue;
+        }
+
+        if (step.action !== 'EQUIP' || !step.item) continue;
+        var item = step.item;
+        var mask = item.wornLocMask;
+
+        if (mask & 0x3C00) {
+          clearCostumeMask(simModel, mask);
+          assignCostumeStones(simModel, item, comp);
+          continue;
+        }
+
+        var resolvedId = normalizeCalcItemId(item.itemId, comp);
+        var meta = getItemObj(comp, resolvedId);
+        var prefix = resolveMainGearPrefix(mask, meta);
+        if (!prefix) continue;
+
+        var needHpSp = !!(step.prevHas && (step.prevHas.maxHp || step.prevHas.maxSp));
+        var beforeModel = cloneSimModel(simModel);
+        var beforeSim = evalSimModel(sim, comp, beforeModel, needHpSp);
+        if (!beforeSim) continue;
+
+        var isGradable = !!(MAIN_GRADE_SLOTS[prefix] && meta && meta.canGrade);
+        if (isGradable) {
+          var simDeltas = {};
+          for (var gi = 0; gi < CANDS.length; gi++) {
+            var g = CANDS[gi];
+            var testModel = cloneSimModel(beforeModel);
+            applyGearItemToSim(testModel, item, comp, validOpt, g);
+            var afterSim = evalSimModel(sim, comp, testModel, needHpSp);
+            var sd = afterSim ? diffSim(afterSim, beforeSim) : {};
+            applyLv2AccResFix(sd, prefix, meta, item.refine);
+            simDeltas[g] = sd;
+          }
+          var sc = scoreGradeCandidates(CANDS, simDeltas, step.delta, step.prevHas);
+          var chosen = pickGradeTieBreaker(sc.tied, item.refine, rrfState.defaultGrade);
+          grades[prefix] = chosen;
+          applyGearItemToSim(simModel, item, comp, validOpt, chosen);
+          if (sc.tied.length > 1) {
+            ambiguous[prefix] = { item: item, tied: sc.tied.slice(), refine: item.refine };
+          } else {
+            delete ambiguous[prefix];
+          }
+          var det = {
+            prefix: prefix,
+            itemId: resolvedId,
+            name: meta.name,
+            refine: item.refine,
+            chosen: chosen,
+            tied: sc.tied.slice(),
+            discKeys: sc.discKeys,
+            scores: sc.scores,
+            obsDelta: step.delta
+          };
+          details.push(det);
+          detailByPrefix[prefix] = det;
+        } else {
+          applyGearItemToSim(simModel, item, comp, validOpt, '');
+        }
+
+        // Reverse-order set-partner check: re-score earlier ambiguous items whose set bonus activates now
+        var ambKeys = Object.keys(ambiguous);
+        for (var ai = 0; ai < ambKeys.length; ai++) {
+          var ambPref = ambKeys[ai];
+          if (ambPref === prefix) continue;
+          var ambInfo = ambiguous[ambPref];
+          if (!ambInfo || !ambInfo.tied || ambInfo.tied.length <= 1) continue;
+          var pSimDeltas = {};
+          var okPartner = true;
+          for (var pg = 0; pg < ambInfo.tied.length; pg++) {
+            var candG = ambInfo.tied[pg];
+            var pbModel = cloneSimModel(beforeModel);
+            if (candG) pbModel[ambPref + 'Grade'] = candG;
+            else delete pbModel[ambPref + 'Grade'];
+            var pbSim = evalSimModel(sim, comp, pbModel, needHpSp);
+            var paModel = cloneSimModel(pbModel);
+            applyGearItemToSim(paModel, item, comp, validOpt, isGradable ? grades[prefix] : '');
+            var paSim = evalSimModel(sim, comp, paModel, needHpSp);
+            if (!pbSim || !paSim) { okPartner = false; break; }
+            var pd = diffSim(paSim, pbSim);
+            applyLv2AccResFix(pd, prefix, meta, item.refine);
+            pSimDeltas[candG] = pd;
+          }
+          if (!okPartner) continue;
+          var pSc = scoreGradeCandidates(ambInfo.tied, pSimDeltas, step.delta, step.prevHas);
+          if (pSc.discKeys.length > 0 && pSc.tied.length < ambInfo.tied.length) {
+            ambInfo.tied = pSc.tied.slice();
+            var newChosen = pickGradeTieBreaker(ambInfo.tied, ambInfo.refine, rrfState.defaultGrade);
+            grades[ambPref] = newChosen;
+            if (newChosen) simModel[ambPref + 'Grade'] = newChosen;
+            else delete simModel[ambPref + 'Grade'];
+            if (detailByPrefix[ambPref]) {
+              detailByPrefix[ambPref].chosen = newChosen;
+              detailByPrefix[ambPref].tied = ambInfo.tied.slice();
+              detailByPrefix[ambPref].resolvedBy = prefix;
+            }
+            if (ambInfo.tied.length <= 1) delete ambiguous[ambPref];
+          }
+        }
+      }
+    } finally {
+      if (hadPrevBonuses && typeof charInstant.setLearnSkills === 'function' && typeof charInstant.getSkillBonusAndName === 'function') {
+        try {
+          charInstant.setLearnSkills({ activeSkillIds: prevActIds, passiveSkillIds: prevPasIds }).getSkillBonusAndName();
+        } catch (e) {}
+      }
+    }
+
+    var result = { grades: grades, details: details };
+    try {
+      window.__roRrfLastAutoGrade = result;
+      console.info('[ro-rrf-importer] Auto-Grade:', details.map(function (d) {
+        return d.prefix + '=' + (d.chosen || 'NONE') + ' (' + d.name + ' +' + d.refine + ', tied=[' + d.tied.map(function (t) { return t || '-'; }).join(',') + '], keys=[' + d.discKeys.join(',') + '])';
+      }));
+    } catch (e) {}
+    return result;
+  }
+
+  function buildCalculatorModel(parsed, comp) {
+    var base = {};
+    if (rrfState.keepBuffsAndOpts && comp && comp.model) {
+      base = JSON.parse(JSON.stringify(comp.model));
+    }
+
+    var warnings = [];
+    var mappedGearCount = 0;
+    var gradedCount = 0;
+
+    if (rrfState.importStats) {
+      if (parsed.char.jobId > 0) base.class = parsed.char.jobId;
+      if (parsed.char.baseLv > 0) base.level = parsed.char.baseLv;
+      if (parsed.char.jobLv > 0) base.jobLevel = parsed.char.jobLv;
+      var baseKeys = ['str', 'agi', 'vit', 'int', 'dex', 'luk'];
+      for (var si = 0; si < baseKeys.length; si++) {
+        var sk = baseKeys[si];
+        var val = parsed.baseStats[sk.toUpperCase()];
+        if (Number.isFinite(val)) base[sk] = val;
+      }
+      var traitKeys = ['pow', 'sta', 'wis', 'spl', 'con', 'crt'];
+      for (var ti = 0; ti < traitKeys.length; ti++) {
+        var tk = traitKeys[ti];
+        var tUp = tk.toUpperCase();
+        if (parsed.hasTraitStats) {
+          var tVal = parsed.baseStats[tUp];
+          if (Number.isFinite(tVal)) base[tk] = tVal;
+        } else {
+          var manRaw = rrfState.manualTraits && rrfState.manualTraits[tUp];
+          if (manRaw !== '' && manRaw !== null && manRaw !== undefined && Number.isFinite(Number(manRaw))) {
+            base[tk] = Math.max(0, Math.min(120, Math.floor(Number(manRaw))));
+          } else if (!(rrfState.keepBuffsAndOpts && Number.isFinite(Number(base[tk])))) {
+            base[tk] = 0;
+          }
+        }
+      }
+    }
+
+    var charEntry = comp && Array.isArray(comp.characterList)
+      ? comp.characterList.find(function (c) { return c && c.value === base.class; })
+      : null;
+    var charInstant = (charEntry && charEntry.instant) || (comp && comp.selectedCharacter) || null;
+
+    var skRes = null;
+    if (rrfState.importSkills) {
+      skRes = buildSkillPassiveMap(parsed, comp, charInstant);
+    }
+
+    if (rrfState.importGear) {
+      clearGearKeys(base);
+      var hasReplayOpts = num(parsed.randomOptionCount, 0) > 0;
+      var validOpt = hasReplayOpts ? getValidOptionSet(comp) : { set: {}, hasAny: false };
+      if (hasReplayOpts) {
+        base.rawOptionTxts = [];
+      }
+      for (var gi = 0; gi < parsed.equippedGear.length; gi++) {
+        var item = parsed.equippedGear[gi];
+        var m = item.wornLocMask;
+        if (m & 0x3C00) {
+          assignCostumeStones(base, item, comp);
+          mappedGearCount++;
+        } else {
+          var prefix = resolveMainGearPrefix(m, getItemObj(comp, item.itemId));
+          if (prefix) {
+            assignMainOrShadowGear(base, prefix, item, comp, rrfState.defaultGrade);
+            if (hasReplayOpts) {
+              applyItemRandomOptions(base, prefix, item, comp, validOpt);
+            }
+            mappedGearCount++;
+          } else {
+            warnings.push('ไม่พบช่องสวมใส่สำหรับ ' + getItemName(comp, item.itemId) + ' (mask=0x' + m.toString(16) + ')');
+          }
+        }
+      }
+
+      var autoGradeRes = null;
+      try {
+        autoGradeRes = inferGradesByScriptComparison(parsed, comp, base, charInstant, validOpt, skRes);
+      } catch (e) {
+        console.error('[ro-rrf-importer] Auto-Grade failed, using fallback:', e);
+        warnings.push('Auto-Grade error: ' + String(e && e.message ? e.message : e));
+      }
+      if (autoGradeRes && autoGradeRes.grades) {
+        var gPrefixes = Object.keys(autoGradeRes.grades);
+        for (var gp = 0; gp < gPrefixes.length; gp++) {
+          var gPref = gPrefixes[gp];
+          var detected = autoGradeRes.grades[gPref];
+          if (detected) {
+            base[gPref + 'Grade'] = detected;
+          } else {
+            delete base[gPref + 'Grade'];
+          }
+        }
+      }
+
+      var mgKeys = Object.keys(MAIN_GRADE_SLOTS);
+      for (var mgi = 0; mgi < mgKeys.length; mgi++) {
+        if (base[mgKeys[mgi] + 'Grade']) gradedCount++;
+      }
+
+      if (autoGradeRes && autoGradeRes.details && autoGradeRes.details.length > 0) {
+        warnings.push('วิเคราะห์เกรดจากการเทียบสคริปต์อัตโนมัติ ' + autoGradeRes.details.length + ' ชิ้น (ตั้งเกรดจริง ' + gradedCount + ' ชิ้น)');
+      } else if (rrfState.defaultGrade && rrfState.defaultGrade !== 'NONE') {
+        warnings.push((hasReplayOpts ? 'หมายเหตุ: ไฟล์ .rrf v0.05 ไม่เก็บค่า Grade — ' : 'หมายเหตุ: ไฟล์ .rrf v0.05 ไม่เก็บค่า Grade/Random Options — ') + 'ระบบตั้ง Grade [' + rrfState.defaultGrade + '] ให้ไอเท็มที่อัปได้และตีบวก ≥ 9 (' + gradedCount + ' ชิ้น)');
+      }
+    }
+
+    var skillMatched = 0;
+    if (rrfState.importSkills && skRes) {
+      base.passiveSkillMap = Object.assign({}, base.passiveSkillMap || {}, skRes.map);
+      skillMatched = skRes.matchedCount;
+      // Pick most frequent recorded attack skill if available
+      if (parsed.damageGroups.length > 0) {
+        var topGrp = parsed.damageGroups.find(function (g) { return g.skillId > 0; });
+        if (topGrp) {
+          var matchedAtk = findBestAtkSkillValue(topGrp.skillName, topGrp.level, comp);
+          if (matchedAtk) {
+            base.selectedAtkSkill = matchedAtk;
+          } else if (topGrp.skillName && topGrp.level > 0 && topGrp.skillName.indexOf('Skill #') !== 0) {
+            base.selectedAtkSkill = topGrp.skillName + '==' + topGrp.level;
+          }
+        }
+      }
+    }
+
+    return {
+      model: base,
+      mappedGearCount: mappedGearCount,
+      gradedCount: gradedCount,
+      skillMatched: skillMatched,
+      warnings: warnings
+    };
+  }
+
+  function unlockBlockUI(comp) {
+    try {
+      if (comp) {
+        comp.isInProcessingPreset = false;
+        if (comp.isCalculatingEvent && typeof comp.isCalculatingEvent.next === 'function') {
+          comp.isCalculatingEvent.next(false);
+        }
+      }
+      var masks = document.querySelectorAll('.p-blockui-document, .p-blockui');
+      for (var i = 0; i < masks.length; i++) {
+        var el = masks[i];
+        if (el && el.parentElement && el.classList.contains('p-blockui-document')) {
+          el.style.display = 'none';
+          el.style.pointerEvents = 'none';
+        }
+      }
+      document.body.classList.remove('p-overflow-hidden');
+    } catch (e) {}
+  }
+
+  function nudgeAngularCD() {
+    try {
+      var target = document.querySelector('app-ro-calculator input, app-ro-calculator button');
+      if (target) {
+        target.dispatchEvent(new Event('blur', { bubbles: true }));
+      }
+    } catch (e) {}
+  }
+
+  function savePresetEntry(cleanName, model) {
+    var presets = [];
+    try {
+      presets = JSON.parse(localStorage.getItem('presets') || '[]');
+      if (!Array.isArray(presets)) presets = [];
+    } catch (e) { presets = []; }
+
+    var existingIdx = presets.findIndex(function (p) {
+      return p && String(p.value || '').toLowerCase() === cleanName.toLowerCase();
+    });
+    var entry = { label: cleanName, value: cleanName, model: JSON.parse(JSON.stringify(model)) };
+    if (existingIdx >= 0) presets[existingIdx] = entry;
+    else presets.push(entry);
+    localStorage.setItem('presets', JSON.stringify(presets));
+  }
+
+  function saveAndLoadPreset(presetName, model, comp, parsed) {
+    var cleanName = String(presetName || '').trim();
+    if (!cleanName) throw new Error('กรุณาตั้งชื่อ Preset');
+
+    savePresetEntry(cleanName, model);
+
+    if (!comp) throw new Error('ยังไม่พบตัวคำนวณ Angular บนหน้าเว็บ');
+    if (typeof comp.setPresetList === 'function') comp.setPresetList();
+    comp.selectedPreset = cleanName;
+
+    return new Promise(function (resolve) {
+      var settled = false;
+      var finish = function (res) {
+        if (settled) return;
+        settled = true;
+        unlockBlockUI(comp);
+        setTimeout(function () { unlockBlockUI(comp); nudgeAngularCD(); }, 120);
+        setTimeout(function () { unlockBlockUI(comp); nudgeAngularCD(); }, 550);
+        resolve(res);
+      };
+
+      try {
+        var obs = comp.loadItemSet(model);
+        // Immediately prevent BlockUI from locking the page during async RxJS timers
+        comp.isInProcessingPreset = false;
+        if (obs && typeof obs.subscribe === 'function') {
+          obs.subscribe({
+            next: function () {
+              comp.isInProcessingPreset = false;
+            },
+            error: function (err) {
+              console.error('[ro-rrf-importer] loadItemSet error:', err);
+              finish({ ok: false, error: String(err) });
+            },
+            complete: function () {
+              try {
+                comp.isInProcessingPreset = false;
+                // Phase 2: apply learned passive skills now that comp.selectedCharacter is the target class
+                if (parsed && rrfState.importSkills && comp.selectedCharacter) {
+                  var skRes = buildSkillPassiveMap(parsed, comp);
+                  comp.model.passiveSkillMap = skRes.map;
+                  comp.model.passiveSkills = skRes.array;
+                  // Auto-enable "On Magogear = Yes" when replay uses a Madogear skill
+                  var madoSkills = { 6002: 1, 6003: 1, 6005: 1, 2256: 1, 2258: 1, 2261: 1 };
+                  var usedMado = Array.isArray(parsed.damageEvents) && parsed.damageEvents.some(function (ev) { return ev && madoSkills[ev.skillId]; });
+                  if (usedMado) {
+                    var actList = Array.isArray(comp.selectedCharacter.activeSkills) ? comp.selectedCharacter.activeSkills : (Array.isArray(comp.activeSkills) ? comp.activeSkills : []);
+                    var mgIdx = actList.findIndex(function (as) { return as && as.name === 'On Magogear'; });
+                    if (mgIdx >= 0) {
+                      comp.model.activeSkillMap = Object.assign({}, comp.model.activeSkillMap || {}, { 'On Magogear': 1 });
+                      if (Array.isArray(comp.model.activeSkills)) {
+                        comp.model.activeSkills[mgIdx] = 1;
+                      }
+                    }
+                  }
+                  if (parsed.damageGroups && parsed.damageGroups.length > 0) {
+                    var topGrp = parsed.damageGroups.find(function (g) { return g.skillId > 0; });
+                    if (topGrp) {
+                      var matchedAtk = findBestAtkSkillValue(topGrp.skillName, topGrp.level, comp);
+                      if (matchedAtk) comp.model.selectedAtkSkill = matchedAtk;
+                    }
+                  }
+                  if (typeof comp.onSkillClassChange === 'function') comp.onSkillClassChange();
+                  else if (comp.updateItemEvent && typeof comp.updateItemEvent.next === 'function') comp.updateItemEvent.next(1);
+                }
+                if (typeof comp.saveCurrentStateItemset === 'function') comp.saveCurrentStateItemset();
+                savePresetEntry(cleanName, comp.model);
+                if (typeof comp.setPresetList === 'function') comp.setPresetList();
+                comp.selectedPreset = cleanName;
+              } catch (e) {
+                console.error('[ro-rrf-importer] post-load skill apply error:', e);
+              }
+              finish({ ok: true });
+            }
+          });
+          // Safety net in case Angular's RxJS timer never completes outside NgZone
+          setTimeout(function () { finish({ ok: true }); }, 1600);
+        } else {
+          if (typeof comp.onBaseStatusChange === 'function') comp.onBaseStatusChange();
+          finish({ ok: true });
+        }
+      } catch (err) {
+        console.error('[ro-rrf-importer] loadItemSet threw:', err);
+        finish({ ok: false, error: String(err) });
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // D. Styles & UI Modal
+  // ---------------------------------------------------------------------------
+  function injectStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+    var css = [
+      '#' + DOCK_BTN_ID + '{background:#7dd3fc;border:1px solid #38bdf8;color:#0b1220;border-radius:6px;width:100%;min-width:0;min-height:36px;padding:7px 6px;font-size:13px;font-weight:700;font-family:"Segoe UI","Noto Sans Thai",sans-serif;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:background .15s ease,border-color .15s ease;}',
+      '#' + DOCK_BTN_ID + ':hover{background:#bae6fd;border-color:#7dd3fc;color:#020617;}',
+      '#' + MODAL_ID + '{position:fixed;inset:0;z-index:10050;background:rgba(10,8,7,.76);display:flex;align-items:center;justify-content:center;padding:18px;font-family:"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;color:#f3e9db;backdrop-filter:blur(3px);}',
+      '.rrf-dlg{width:min(540px,94vw);max-height:92vh;background:linear-gradient(180deg,#261d17,#1a1410);border:1px solid #8a6b48;border-radius:10px;box-shadow:0 18px 54px rgba(0,0,0,.72);display:flex;flex-direction:column;overflow:hidden;}',
+      '.rrf-guide-box{margin-top:14px;padding:12px 14px;background:#14100d;border:1px solid #96744d;border-radius:8px;color:#f7efe2;font-size:13px;line-height:1.65;box-shadow:inset 0 1px 0 rgba(255,228,176,.08);}',
+      '.rrf-guide-title{font-size:13.5px;font-weight:700;color:#ffd88a;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid #4d3a27;display:flex;align-items:center;gap:6px;}',
+      '.rrf-guide-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;}',
+      '.rrf-guide-list li{color:#f5ece0;}',
+      '.rrf-guide-list b{color:#ffe5a8;}',
+      '.rrf-guide-code{display:inline-block;background:#261d15;border:1px solid #6b5239;color:#93dcff;border-radius:4px;padding:0 5px;font-family:Consolas,monospace;font-size:12px;font-weight:700;}',
+      '.rrf-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:linear-gradient(180deg,#3b2c21,#291e16);border-bottom:1px solid #6b5035;}',
+      '.rrf-title{font-size:15.5px;font-weight:700;color:#ffe6bd;display:flex;align-items:center;gap:8px;}',
+      '.rrf-close{background:transparent;border:1px solid #755b3e;color:#f0dfc8;border-radius:5px;width:30px;height:28px;font-size:15px;cursor:pointer;}',
+      '.rrf-close:hover{background:#523828;color:#fff;}',
+      '.rrf-body{padding:14px 16px;overflow-y:auto;flex:1 1 auto;}',
+      '.rrf-drop{border:2px dashed #8a6b48;border-radius:8px;padding:18px;text-align:center;background:rgba(255,224,178,.04);cursor:pointer;transition:background .15s,border-color .15s;}',
+      '.rrf-drop:hover,.rrf-drop.drag{background:rgba(255,204,128,.12);border-color:#e5b772;}',
+      '.rrf-drop-title{font-size:14px;font-weight:700;color:#ffe3b5;margin-bottom:4px;}',
+      '.rrf-drop-sub{font-size:12px;color:#cbb89d;}',
+      '.rrf-input{background:#0e0b09;border:1px solid #6b5239;color:#fff;border-radius:4px;padding:5px 8px;font-size:12.5px;font-family:inherit;}',
+      '.rrf-btn{background:linear-gradient(180deg,#3d6e43,#294c2d);border:1px solid #6bb072;color:#fff;border-radius:5px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}',
+      '.rrf-btn:hover:not(:disabled){filter:brightness(1.12);}',
+      '.rrf-btn:disabled{opacity:.45;cursor:not-allowed;}',
+      '.rrf-field{margin-top:14px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#ffe3b5;font-weight:600;}',
+      '.rrf-err-line{margin-top:10px;padding:7px 10px;background:#471f1f;border:1px solid #a14747;border-radius:6px;color:#ffd0d0;font-size:12.5px;font-weight:600;}',
+      '.rrf-warn-box{margin-top:8px;padding:7px 10px;background:#3a2c15;border:1px solid #8a6930;border-radius:5px;font-size:12px;color:#ffe2a8;}'
+    ].join('\n');
+    var el = document.createElement('style');
+    el.id = STYLE_ID;
+    el.textContent = css;
+    document.head.appendChild(el);
+  }
+
+  function renderModal() {
+    var modal = document.getElementById(MODAL_ID);
+    if (!modal) return;
+    var parsed = rrfState.parsed;
+
+    var errHtml = (rrfState.statusKind === 'err' && rrfState.statusMsg)
+      ? ('<div class="rrf-err-line">' + esc(rrfState.statusMsg) + '</div>')
+      : '';
+
+    var missingTraitHtml = '';
+    if (parsed && !parsed.hasTraitStats) {
+      var tkList = ['POW', 'STA', 'WIS', 'SPL', 'CON', 'CRT'];
+      missingTraitHtml =
+        '<div class="rrf-warn-box" style="margin-top:12px;">' +
+          '<div style="margin-bottom:6px;">ไฟล์นี้ไม่มีค่า <b>POW–CRT</b> (อัดรีเพลย์ให้ถอด/ใส่ของ 1 ชิ้น หรือกรอกเพิ่มด้านล่าง)</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">' +
+            tkList.map(function (tk) {
+              var mv = (rrfState.manualTraits && rrfState.manualTraits[tk] !== undefined) ? rrfState.manualTraits[tk] : '';
+              return '<label style="display:flex;align-items:center;justify-content:space-between;background:#211912;border:1px solid #6b5239;border-radius:4px;padding:3px 6px;font-size:12px;gap:4px;">' +
+                '<b>' + tk + '</b>' +
+                '<input type="number" min="0" max="120" class="rrf-input" data-manual-trait="' + tk + '" value="' + esc(mv) + '" placeholder="คงเดิม" style="width:54px;padding:2px 4px;text-align:center;font-size:12px;">' +
+              '</label>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+    }
+
+    modal.innerHTML =
+      '<div class="rrf-dlg" role="dialog" aria-modal="true">' +
+        '<div class="rrf-hdr">' +
+          '<div class="rrf-title">Ro replay Import</div>' +
+          '<button type="button" class="rrf-close" id="rrf-close-btn" title="ปิด (Esc)">✕</button>' +
+        '</div>' +
+        '<div class="rrf-body">' +
+          '<div class="rrf-drop" id="rrf-drop-zone">' +
+            '<input type="file" id="rrf-file-input" accept=".rrf" style="display:none;">' +
+            '<div class="rrf-drop-title">' + (parsed ? ('📄 ' + esc(parsed.char.fileName)) : 'คลิกหรือลากไฟล์ Replay (.rrf) มาวางที่นี่') + '</div>' +
+            (parsed ? '<div class="rrf-drop-sub">คลิกหรือลากไฟล์อื่นเพื่อเปลี่ยน</div>' : '') +
+          '</div>' +
+          '<div class="rrf-field">' +
+            '<label for="rrf-preset-name">ตั้งชื่อ Preset</label>' +
+            '<input id="rrf-preset-name" class="rrf-input" type="text" value="' + esc(rrfState.presetName) + '" placeholder="เช่น RRF_1208">' +
+          '</div>' +
+          missingTraitHtml +
+          errHtml +
+          '<button type="button" class="rrf-btn" id="rrf-apply-btn" style="width:100%;margin-top:14px;padding:9px 14px;font-size:14px;"' + (parsed ? '' : ' disabled') + '>Import</button>' +
+          '<div class="rrf-guide-box">' +
+            '<div class="rrf-guide-title">📌 วิธีอัดและนำเข้าไฟล์ Replay (.rrf)</div>' +
+            '<ol class="rrf-guide-list">' +
+              '<li><b>ถอดของออกทั้งหมดทุกชิ้น</b> ก่อนเริ่มอัดรีเพลย์</li>' +
+              '<li>กด <b>อัดรีเพลย์</b> จากนั้น <b>ใส่ของทีละชิ้นจนครบทุกชิ้น</b> แล้วกด <b>ปิดการอัดรีเพลย์</b></li>' +
+              '<li>เปิดโฟลเดอร์ <span class="rrf-guide-code">Ragnarok</span> → โฟลเดอร์ <span class="rrf-guide-code">Replay</span> แล้วลากไฟล์ล่าสุดนามสกุล <span class="rrf-guide-code">.rrf</span> มาใส่ในช่องด้านบน</li>' +
+              '<li><b>ตั้งชื่อ Preset</b> แล้วกดปุ่ม <b>Import</b></li>' +
+            '</ol>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    bindModalEvents(modal);
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    rrfState.statusMsg = '';
+    rrfState.statusKind = 'info';
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        var parsed = parseRrfBuffer(ev.target.result, file.name);
+        rrfState.parsed = parsed;
+        rrfState.manualTraits = { POW: '', STA: '', WIS: '', SPL: '', CON: '', CRT: '' };
+        var base = file.name.replace(/\.rrf$/i, '');
+        rrfState.presetName = 'RRF_' + base;
+        rrfState.statusMsg = '';
+        rrfState.statusKind = 'ok';
+        renderModal();
+      } catch (err) {
+        rrfState.parsed = null;
+        rrfState.statusMsg = 'ไม่สามารถอ่านไฟล์ได้: ' + (err && err.message ? err.message : String(err));
+        rrfState.statusKind = 'err';
+        renderModal();
+      }
+    };
+    reader.onerror = function () {
+      rrfState.parsed = null;
+      rrfState.statusMsg = 'เกิดข้อผิดพลาดในการอ่านไฟล์จากเครื่อง';
+      rrfState.statusKind = 'err';
+      renderModal();
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function bindModalEvents(modal) {
+    var closeBtn = modal.querySelector('#rrf-close-btn');
+    if (closeBtn) closeBtn.onclick = closeModal;
+
+    var drop = modal.querySelector('#rrf-drop-zone');
+    var fi = modal.querySelector('#rrf-file-input');
+    if (drop && fi) {
+      drop.onclick = function (ev) {
+        if (ev.target === fi) return;
+        fi.click();
+      };
+      fi.onchange = function () {
+        if (fi.files && fi.files[0]) handleFile(fi.files[0]);
+      };
+      drop.ondragover = function (ev) { ev.preventDefault(); drop.classList.add('drag'); };
+      drop.ondragleave = function () { drop.classList.remove('drag'); };
+      drop.ondrop = function (ev) {
+        ev.preventDefault();
+        drop.classList.remove('drag');
+        if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+          handleFile(ev.dataTransfer.files[0]);
+        }
+      };
+    }
+
+    var pNameInp = modal.querySelector('#rrf-preset-name');
+    if (pNameInp) pNameInp.oninput = function () { rrfState.presetName = pNameInp.value; };
+    modal.querySelectorAll('[data-manual-trait]').forEach(function (inp) {
+      inp.oninput = function () {
+        var tk = inp.getAttribute('data-manual-trait');
+        rrfState.manualTraits[tk] = inp.value.trim();
+      };
+    });
+
+    var applyBtn = modal.querySelector('#rrf-apply-btn');
+    if (applyBtn) {
+      applyBtn.onclick = function () {
+        if (!rrfState.parsed) return;
+        var comp = getComp();
+        if (!comp) {
+          rrfState.statusMsg = 'ยังไม่พบตัวคำนวณ กรุณารอหน้าเว็บโหลดเสร็จก่อนครับ';
+          rrfState.statusKind = 'err';
+          renderModal();
+          return;
+        }
+        try {
+          var built = buildCalculatorModel(rrfState.parsed, comp);
+          applyBtn.disabled = true;
+          applyBtn.textContent = 'Importing...';
+          saveAndLoadPreset(rrfState.presetName, built.model, comp, rrfState.parsed).then(function (res) {
+            if (res && res.ok) {
+              rrfState.statusMsg = '';
+              rrfState.statusKind = 'ok';
+              closeModal();
+            } else {
+              rrfState.statusMsg = 'Import ไม่สำเร็จ: ' + ((res && res.error) || 'Unknown error');
+              rrfState.statusKind = 'err';
+              renderModal();
+            }
+          });
+        } catch (err) {
+          rrfState.statusMsg = 'เกิดข้อผิดพลาด: ' + (err && err.message ? err.message : String(err));
+          rrfState.statusKind = 'err';
+          renderModal();
+        }
+      };
+    }
+  }
+
+  function openModal() {
+    injectStyles();
+    var existing = document.getElementById(MODAL_ID);
+    if (!existing) {
+      existing = document.createElement('div');
+      existing.id = MODAL_ID;
+      existing.onclick = function (ev) {
+        if (ev.target === existing) closeModal();
+      };
+      document.body.appendChild(existing);
+    }
+    renderModal();
+  }
+
+  function closeModal() {
+    var existing = document.getElementById(MODAL_ID);
+    if (existing && existing.parentElement) existing.parentElement.removeChild(existing);
+  }
+
+  function ensureDockButton() {
+    injectStyles();
+    var hasDock = false;
+    var dock = document.getElementById('ro-item-search-dock');
+    if (dock) {
+      if (!document.getElementById(DOCK_BTN_ID)) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = DOCK_BTN_ID;
+        btn.title = 'นำเข้าไฟล์รีเพลย์ .rrf เพื่อสร้าง Preset และเทียบดาเมจ';
+        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Import .rrf</span>';
+        btn.onclick = openModal;
+        dock.appendChild(btn);
+      }
+      hasDock = true;
+    }
+    var hasBanner = false;
+    var bannerActions = document.querySelector('#ro-altq-root .roq-banner-actions');
+    if (bannerActions) {
+      if (!document.getElementById(BANNER_BTN_ID)) {
+        var bbtn = document.createElement('button');
+        bbtn.type = 'button';
+        bbtn.id = BANNER_BTN_ID;
+        bbtn.className = 'roq-topbtn';
+        bbtn.textContent = '📂 Import .rrf';
+        bbtn.onclick = openModal;
+        bannerActions.insertBefore(bbtn, bannerActions.firstChild);
+      }
+      hasBanner = true;
+    }
+    return hasDock && hasBanner;
+  }
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && document.getElementById(MODAL_ID)) {
+      closeModal();
+    }
+  });
+
+  // Expose API for console/testing & synchronous UI mount hook
+  window.__roRrfOpen = openModal;
+  window.__roRrfClose = closeModal;
+  window.__roRrfParseBuffer = parseRrfBuffer;
+  window.__roRrfEnsureDock = ensureDockButton;
+  window.__roRrfGetState = function () { return rrfState; };
+
+  // Self-clearing bootstrap mount timer (stops once mounted or after 30 ticks)
+  var dockTicks = 0;
+  var dockTimer = null;
+  function tryMountDock() {
+    dockTicks++;
+    if (ensureDockButton() || dockTicks >= 30) {
+      if (dockTimer !== null) {
+        clearInterval(dockTimer);
+        dockTimer = null;
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tryMountDock);
+  } else {
+    tryMountDock();
+  }
+  if (dockTicks === 0 || !ensureDockButton()) {
+    dockTimer = setInterval(tryMountDock, 400);
+  }
 })();
 </script></body>
 </html>
