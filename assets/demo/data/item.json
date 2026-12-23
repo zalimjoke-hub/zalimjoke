@@ -313259,7 +313259,13 @@
                                                   ],
                                  "aspdPercent":  [
                                                      "9===10"
-                                                 ]
+                                                 ],
+                                 "chance__luk":  [
+                                                     "EQUIP[Ancient Hero Boots]===20"
+                                                 ],
+                                 "chance__criDmg":  [
+                                                        "EQUIP[Ancient Hero Boots]===10"
+                                                    ]
                              }
               },
     "28900":  {
@@ -327892,6 +327898,638 @@
                                    ],
                    "script":  {
 
+                              }
+               },
+    "491156":  {
+                   "id":  491156,
+                   "aegisName":  "FuriousRing_SH",
+                   "name":  "Furious Ring (Spirit Handler) [1]",
+                   "unidName":  "Furious Ring (Spirit Handler)",
+                   "resName":  "Ring_Of_Brave",
+                   "description":  "แหวนที่สั่นพ้องกับ Furious Weapon เพื่อปลุกพลังที่หลับใหลภายใน\n\nMATK + 100\nMATK + 10%\nSPL + 10\nลดระยะเวลาร่ายแบบคงที่ 0.5 วินาที\nเพิ่ม Damage ทางเวทมนตร์ต่อศัตรูทุกประเภท 15%\n\nเมื่อสวมใส่ร่วมกับ Furious Foxtail Model,\nเพิ่ม Damage ทางเวทมนตร์ต่อศัตรูทุกขนาด 15%,\nเพิ่ม Damage สกิล Hyunrok Cannon, Hyunrok Breeze 25%\n\nเมื่อ Furious Foxtail Model มีขั้นอัพเกรดตั้งแต่ 10 ขึ้นไป,\nเพิ่ม Damage ทางเวทมนตร์ต่อศัตรูทุกธาตุ 15%,\nเพิ่ม Damage สกิล Hyunrok Cannon, Hyunrok Breeze 25%\n\nเมื่อ Furious Foxtail Model มี Grade C ขึ้นไป,\nS.MATK + 10,\nลด Cooldown สกิล Hyunrok Breeze 1.5 วินาที,\nลด Cooldown สกิล Hyunrok Cannon 0.3 วินาที,\nเพิ่ม Damage สกิล Hyunrok Cannon, Hyunrok Breeze 25%\n\nเมื่อ Furious Foxtail Model มี Grade B ขึ้นไป,\nเพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 25%\nเมื่อใช้งานสกิล Hyunrok Breeze มีโอกาส 40% ที่จะ Autospell สกิล Comet Lv.5 (Comet ที่เกิดจาก Autospell จะร่ายลงที่ตำแหน่งของผู้ร่ายเท่านั้น),\nเมื่อใช้งานสกิล Hyunrok Cannon มีโอกาส 30% ที่จะ Autospell สกิล Hyunrok Cannon Lv.1 (เมื่อเรียนรู้สกิลในเลเวลที่สูงกว่า จะร่ายในเลเวลสูงสุด),\nเมื่อใช้งานสกิล Temporary Communion จะลด Cooldown ของสกิล Lope 6 วินาที เป็นเวลา 150 วินาที,\nเพิ่ม Damage สกิล Hyunrok Cannon, Hyunrok Breeze 25%\n\nประเภท : ^777777Accessory (Right)^000000 พลังป้องกัน : ^7777770^000000\nน้ำหนัก : ^77777720^000000\nเลเวลที่ต้องการ : ^777777205^000000\nอาชีพที่ใส่ได้ : ^777777Spirit Handler^000000",
+                   "slots":  1,
+                   "itemTypeId":  2,
+                   "itemSubTypeId":  517,
+                   "itemLevel":  null,
+                   "attack":  0,
+                   "defense":  0,
+                   "weight":  20,
+                   "requiredLevel":  205,
+                   "location":  null,
+                   "compositionPos":  null,
+                   "canGrade":  false,
+                   "usableClass":  [
+                                       "all"
+                                   ],
+                   "script":  {
+                                  "matk":  [
+                                               "100"
+                                           ],
+                                  "matkPercent":  [
+                                                      "10"
+                                                  ],
+                                  "spl":  [
+                                              "10"
+                                          ],
+                                  "fct":  [
+                                              "0.5"
+                                          ],
+                                  "m_class_all":  [
+                                                      "15"
+                                                  ],
+                                  "Hyunrok Cannon":  [
+                                                         "EQUIP[Furious Foxtail Model]===25",
+                                                         "EQUIP[Furious Foxtail Model]REFINE[weapon==10]===25",
+                                                         "EQUIP[Furious Foxtail Model]GRADE[weapon==C]===25",
+                                                         "EQUIP[Furious Foxtail Model]GRADE[weapon==B]===25"
+                                                     ],
+                                  "Hyunrok Breeze":  [
+                                                         "EQUIP[Furious Foxtail Model]===25",
+                                                         "EQUIP[Furious Foxtail Model]REFINE[weapon==10]===25",
+                                                         "EQUIP[Furious Foxtail Model]GRADE[weapon==C]===25",
+                                                         "EQUIP[Furious Foxtail Model]GRADE[weapon==B]===25"
+                                                     ],
+                                  "m_element_all":  [
+                                                        "EQUIP[Furious Foxtail Model]REFINE[weapon==10]===15"
+                                                    ],
+                                  "sMatk":  [
+                                                "EQUIP[Furious Foxtail Model]GRADE[weapon==C]===10"
+                                            ],
+                                  "cd__Hyunrok Breeze":  [
+                                                             "EQUIP[Furious Foxtail Model]GRADE[weapon==C]===1.5"
+                                                         ],
+                                  "cd__Hyunrok Cannon":  [
+                                                             "EQUIP[Furious Foxtail Model]GRADE[weapon==C]===0.3"
+                                                         ],
+                                  "m_my_element_all":  [
+                                                           "EQUIP[Furious Foxtail Model]GRADE[weapon==B]===25"
+                                                       ],
+                                  "m_size_all":  [
+                                                     "EQUIP[Furious Foxtail Model]===15"
+                                                 ],
+                                  "chance__cd__Lope":  [
+                                                           "EQUIP[Furious Foxtail Model]GRADE[weapon==B]===6"
+                                                       ]
+                              }
+               },
+    "491157":  {
+                   "id":  491157,
+                   "aegisName":  "FuriousRing_BO2",
+                   "name":  "White Furious Ring (Biolo) [1]",
+                   "unidName":  "White Furious Ring (Biolo)",
+                   "resName":  "루파크의반지",
+                   "description":  "แหวนที่สั่นพ้องกับ Furious Weapon เพื่อปลุกพลังที่หลับใหลภายใน\n\nATK + 100\nลด Global Cooldown 10%\nPOW + 10\nCRI + 15\nเพิ่ม Damage ทางกายภาพต่อศัตรูทุกประเภท 15%\n\nเมื่อสวมใส่ร่วมกับ Furious Sharp Sword,\nเพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 15%\nเพิ่ม Damage สกิล Mayhemic Thorns 20%\n\nเมื่อ Furious Sharp Sword มีขั้นอัพเกรดตั้งแต่ 10 ขึ้นไป,\nเพิ่ม Damage ทางกายภาพต่อศัตรูทุกธาตุ 15%\nเพิ่ม Damage สกิล Mayhemic Thorns 20%\n\nเมื่อ Furious Sharp Sword มี Grade C ขึ้นไป,\nP.ATK + 10,\nลด Cooldown สกิล Mayhemic Thorns 0.5 วินาที,\nเพิ่ม Damage สกิล Mayhemic Thorns 20%\n\nเมื่อ Furious Sharp Sword มี Grade B ขึ้นไป,\nCritical Damage + 20%,\nสามารถใช้งานสกิล Power Lv.2,\nเมื่อใช้งานสกิล Mayhemic Thorns มีโอกาส 30% ที่จะ Autospell สกิล Mayhemic Thorns Lv.1 (เมื่อเรียนสกิลในเลเวลที่สูงกว่า จะร่ายในเลเวลสูงสุด),\nเพิ่ม Damage สกิล Mayhemic Thorns 20%\n\nประเภท : ^777777Accessory (Right)^000000 พลังป้องกัน : ^7777770^000000\nน้ำหนัก : ^77777720^000000\nเลเวลที่ต้องการ : ^777777205^000000\nอาชีพที่ใส่ได้ : ^777777Biolo^000000",
+                   "slots":  1,
+                   "itemTypeId":  2,
+                   "itemSubTypeId":  517,
+                   "itemLevel":  null,
+                   "attack":  0,
+                   "defense":  0,
+                   "weight":  20,
+                   "requiredLevel":  205,
+                   "location":  null,
+                   "compositionPos":  null,
+                   "canGrade":  false,
+                   "usableClass":  [
+                                       "all"
+                                   ],
+                   "script":  {
+                                  "atk":  [
+                                              "100"
+                                          ],
+                                  "acd":  [
+                                              "10"
+                                          ],
+                                  "pow":  [
+                                              "10"
+                                          ],
+                                  "cri":  [
+                                              "15"
+                                          ],
+                                  "p_class_all":  [
+                                                      "15"
+                                                  ],
+                                  "Mayhemic Thorns":  [
+                                                          "EQUIP[Furious Sharp Sword]===20",
+                                                          "EQUIP[Furious Sharp Sword]REFINE[weapon==10]===20",
+                                                          "EQUIP[Furious Sharp Sword]GRADE[weapon==C]===20",
+                                                          "EQUIP[Furious Sharp Sword]GRADE[weapon==B]===20"
+                                                      ],
+                                  "p_element_all":  [
+                                                        "EQUIP[Furious Sharp Sword]REFINE[weapon==10]===15"
+                                                    ],
+                                  "pAtk":  [
+                                               "EQUIP[Furious Sharp Sword]GRADE[weapon==C]===10"
+                                           ],
+                                  "cd__Mayhemic Thorns":  [
+                                                              "EQUIP[Furious Sharp Sword]GRADE[weapon==C]===0.5"
+                                                          ],
+                                  "criDmg":  [
+                                                 "EQUIP[Furious Sharp Sword]GRADE[weapon==B]===20"
+                                             ],
+                                  "power":  [
+                                                "EQUIP[Furious Sharp Sword]GRADE[weapon==B]===40"
+                                            ],
+                                  "p_size_all":  [
+                                                     "EQUIP[Furious Sharp Sword]===15"
+                                                 ]
+                              }
+               },
+    "491158":  {
+                   "id":  491158,
+                   "aegisName":  "FuriousRing_HN2",
+                   "name":  "White Furious Ring (Hyper Novice) [1]",
+                   "unidName":  "White Furious Ring (Hyper Novice)",
+                   "resName":  "루파크의반지",
+                   "description":  "แหวนที่สั่นพ้องกับ Furious Weapon เพื่อปลุกพลังที่หลับใหลภายใน\n\nATK + 100\nลด Global Cooldown 10%\nPOW + 10\nเพิ่ม HIT Damage ทางกายภาพ 10%\nเพิ่ม Damage ทางกายภาพต่อศัตรูทุกประเภท 15%\n\nเมื่อสวมใส่ร่วมกับ Furious White Sword,\nเพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 15%\nเพิ่ม Damage สกิล Double Bowling Bash 25%\n\nเมื่อ Furious White Sword มีขั้นอัพเกรดตั้งแต่ 10 ขึ้นไป,\nเพิ่ม Damage ทางกายภาพต่อศัตรูทุกธาตุ 15%\nเพิ่ม Damage สกิล Double Bowling Bash 25%\n\nเมื่อ Furious White Sword มี Grade C ขึ้นไป,\nP.ATK + 10,\nลด Cooldown สกิล Double Bowling Bash 0.6 วินาที,\nเพิ่ม Damage สกิล Double Bowling Bash 25%\n\nเมื่อ Furious White Sword มี Grade B ขึ้นไป,\nสามารถใช้งานสกิล Power Lv.4 ได้,\nสามารถใช้งานสกิล Flying Kick Lv.7 ได้,\nเมื่อใช้งานสกิล Flying Kick จะ Autospell สกิล Double Bowling Bash Lv.1 (เมื่อเรียนรู้สกิลในเลเวลที่สูงกว่า จะร่ายในเลเวลสูงสุด),\nเมื่อโจมตีทางกายภาพ มีโอกาส 3% ที่จะ P.ATK + 25, POW + 50, เพิ่ม Damage สกิล Double Bowling Bash 50% เป็นเวลา 10 วินาที,\nเพิ่ม Damage สกิล Double Bowling Bash 25%\n\nประเภท : ^777777Accessory (Right)^000000 พลังป้องกัน : ^7777770^000000\nน้ำหนัก : ^77777720^000000\nเลเวลที่ต้องการ : ^777777205^000000\nอาชีพที่ใส่ได้ : ^777777Hyper Novice^000000",
+                   "slots":  1,
+                   "itemTypeId":  2,
+                   "itemSubTypeId":  517,
+                   "itemLevel":  null,
+                   "attack":  0,
+                   "defense":  0,
+                   "weight":  20,
+                   "requiredLevel":  205,
+                   "location":  null,
+                   "compositionPos":  null,
+                   "canGrade":  false,
+                   "usableClass":  [
+                                       "all"
+                                   ],
+                   "script":  {
+                                  "atk":  [
+                                              "100"
+                                          ],
+                                  "acd":  [
+                                              "10"
+                                          ],
+                                  "pow":  [
+                                              "10"
+                                          ],
+                                  "hitDmg":  [
+                                                 "10"
+                                             ],
+                                  "p_class_all":  [
+                                                      "15"
+                                                  ],
+                                  "Double Bowling Bash":  [
+                                                              "EQUIP[Furious White Sword]===25",
+                                                              "EQUIP[Furious White Sword]REFINE[weapon==10]===25",
+                                                              "EQUIP[Furious White Sword]GRADE[weapon==C]===25",
+                                                              "EQUIP[Furious White Sword]GRADE[weapon==B]===25"
+                                                          ],
+                                  "p_element_all":  [
+                                                        "EQUIP[Furious White Sword]REFINE[weapon==10]===15"
+                                                    ],
+                                  "pAtk":  [
+                                               "EQUIP[Furious White Sword]GRADE[weapon==C]===10"
+                                           ],
+                                  "cd__Double Bowling Bash":  [
+                                                                  "EQUIP[Furious White Sword]GRADE[weapon==C]===0.6"
+                                                              ],
+                                  "power":  [
+                                                "EQUIP[Furious White Sword]GRADE[weapon==B]===80"
+                                            ],
+                                  "p_size_all":  [
+                                                     "EQUIP[Furious White Sword]===15"
+                                                 ],
+                                  "chance__pAtk":  [
+                                                       "EQUIP[Furious White Sword]GRADE[weapon==B]===25"
+                                                   ],
+                                  "chance__pow":  [
+                                                      "EQUIP[Furious White Sword]GRADE[weapon==B]===50"
+                                                  ],
+                                  "chance__Double Bowling Bash":  [
+                                                                      "EQUIP[Furious White Sword]GRADE[weapon==B]===50"
+                                                                  ]
+                              }
+               },
+    "2580":  {
+                 "id":  2580,
+                 "aegisName":  "White_Wing_Manteau",
+                 "name":  "White Wing Manteau",
+                 "unidName":  "Garment",
+                 "resName":  "흰날개의망토",
+                 "description":  "Manteau จาก archer guild ที่รู้จักกันในนาม Icarus\nAGI + 2, FLEE + 10\nมีโอกาสที่ FLEE +20 เป็นเวลา 7 วินาที เมื่อโจมตีทางกายภาพ\nประเภท : ^777777Garment^000000\nพลังป้องกัน : ^77777715^000000\nน้ำหนัก : ^77777720^000000\nLv ที่ต้องการ : ^777777100^000000\nอาชีพ : ^777777Ranger^000000",
+                 "slots":  0,
+                 "itemTypeId":  2,
+                 "itemSubTypeId":  515,
+                 "itemLevel":  null,
+                 "attack":  null,
+                 "defense":  15,
+                 "weight":  20,
+                 "requiredLevel":  100,
+                 "location":  null,
+                 "compositionPos":  null,
+                 "usableClass":  [
+                                     "Ranger"
+                                 ],
+                 "script":  {
+                                "agi":  [
+                                            "2"
+                                        ],
+                                "flee":  [
+                                             "10"
+                                         ],
+                                "chance__flee":  [
+                                                     "20"
+                                                 ]
+                            }
+             },
+    "15394":  {
+                  "id":  15394,
+                  "aegisName":  "DragonA_Purple",
+                  "name":  "Purple Dragon Plate [1]",
+                  "unidName":  "Mail",
+                  "resName":  "DragonA_Purple",
+                  "description":  "ชุดเกราะที่สั่งสมพลังมังกรเอาไว้มาอย่างช้านาน \nเพียงแค่สวมใส่ก็รู้สึกได้ถึงพรสวรรค์ของมังกรขึ้นมา\n\nDEX +12, MHP +15%, MSP +10%\nทุก ๆ การอัพเกรด 2 ขั้น ลดระยะเวลาร่ายแบบแปรผัน 4%, ASPD +4%\nทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage ทางกายภาพและเวทมนตร์ที่ทำต่อเผ่า Dragon 8%\nเมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damage ทางกายภาพและเวทมนตร์ที่ทำต่อมอนสเตอร์ขนาดกลางและใหญ่ 8%, ลดระยะเวลาร่ายแบบคงที่ 0.2 วินาที\n\nเมื่อสวมใส่ร่วมกับ Dragon Scale Boots และ Dragon Scale Hood \nDEF +50, MDEF +8, ATK +5%, MATK +5%\nทุก ๆ Base DEX 15, ASPD +3%, ลดระยะเวลาร่ายแบบแปรผัน 3% \n[Dragon\u0027s Speed] \nเมื่อถูกโจมตีทางกายภาพและเวทมนตร์ มีโอกาส FLEE +50, Perfect Dodge +10 เป็นเวลา 10 วินาที\nเมื่อ Base DEX ตั้งแต่ 120 ขึ้นไป เพิ่มโอกาสที่ [Dragon\u0027s Speed] จะมีผลและ FLEE +30, Perfect Dodge + 5 เพิ่มเติม\n\nเมื่อค่าอัพเกรดของ Purple Dragon Plate, Dragon Scale Boots, Dragon Scale Hood รวมกันตั้งแต่ 33 ขึ้นไป \nASPD +15%, ลดระยะร่ายแบบแปรผัน 15%,\nลด Delay หลังใช้สกิล 25%\nประเภท : ^777777Armor^000000  พลังป้องกัน : ^777777110^000000\nน้ำหนัก : ^777777120^000000\nเลเวลที่ต้องการ : ^777777170^000000\nอาชีพที่ใส่ได้ : ^777777ทุกอาชีพ^000000",
+                  "slots":  1,
+                  "itemTypeId":  2,
+                  "itemSubTypeId":  513,
+                  "itemLevel":  null,
+                  "attack":  null,
+                  "defense":  110,
+                  "weight":  120,
+                  "requiredLevel":  170,
+                  "location":  null,
+                  "compositionPos":  null,
+                  "usableClass":  [
+                                      "all"
+                                  ],
+                  "script":  {
+                                 "dex":  [
+                                             "12"
+                                         ],
+                                 "hpPercent":  [
+                                                   "15"
+                                               ],
+                                 "spPercent":  [
+                                                   "10"
+                                               ],
+                                 "vct":  [
+                                             "2---4",
+                                             "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]REFINE[armor,garment,boot==33]15",
+                                             "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]dex:15---3"
+                                         ],
+                                 "aspdPercent":  [
+                                                     "2---4",
+                                                     "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]REFINE[armor,garment,boot==33]15",
+                                                     "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]dex:15---3"
+                                                 ],
+                                 "p_race_dragon":  [
+                                                       "3---8"
+                                                   ],
+                                 "m_race_dragon":  [
+                                                       "3---8"
+                                                   ],
+                                 "p_size_m":  [
+                                                  "11===8"
+                                              ],
+                                 "p_size_l":  [
+                                                  "11===8"
+                                              ],
+                                 "m_size_m":  [
+                                                  "11===8"
+                                              ],
+                                 "m_size_l":  [
+                                                  "11===8"
+                                              ],
+                                 "fct":  [
+                                             "11===0.2"
+                                         ],
+                                 "acd":  [
+                                             "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]REFINE[armor,garment,boot==33]25"
+                                         ],
+                                 "def":  [
+                                             "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]50"
+                                         ],
+                                 "mdef":  [
+                                              "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]8"
+                                          ],
+                                 "atkPercent":  [
+                                                    "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]5"
+                                                ],
+                                 "matkPercent":  [
+                                                     "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]5"
+                                                 ],
+                                 "chance__flee":  [
+                                                      "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]===50",
+                                                      "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]SUM[dex==120]===30"
+                                                  ],
+                                 "chance__perfectDodge":  [
+                                                              "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]===10",
+                                                              "EQUIP[Dragon Scale Boots\u0026\u0026Dragon Scale Hood]SUM[dex==120]===5"
+                                                          ]
+                             }
+              },
+    "19020":  {
+                  "id":  19020,
+                  "aegisName":  "Survive_Circlet",
+                  "name":  "Survival Circlet [1]",
+                  "unidName":  "Helm",
+                  "resName":  "서바이벌서클릿",
+                  "description":  "เครื่องประดับศีรษะของ Performer กล่าวกันว่ามีพลังที่สามารถดึง MANA ของผู้สวมใส่ได้ซ่อนอยู่\nINT +3.\nMATK +4%.\nเมื่อ Base LV น้อยกว่า 130 ทุกๆ การอัพเกรด 2 ขั้น เพิ่ม int+ 1\nเมื่อ Base LV ตั้งแต่ 130 ขึ้นไป จะถูกเปลี่ยนเป็น ทุกๆ การอัพเกรด 1 ขั้น เพิ่ม int+ 1\nเมื่อสวมใส่กับ Survivor\u0027s Rod [1] (INT),ทุกๆการอัพเกรด 1 ขั้นของ Survivor\u0027s Rod [1] (INT) 1 เพิ่ม MATK +10\nเมื่ออัพเกรดขั้น 10, เมื่อโจมตีทางเวทย์ มีโอกาสที่ Variable Cast Time -50% เป็นเวลา 5 วินาที\nเมื่อสวมใส่กับ Survivor\u0027s Rod [1] (DEX),ทุกๆการอัพเกรด 1 ขั้นของ Survivor\u0027s Rod [1] (DEX) เพิ่ม MATK +10\nเมื่ออัพเกรดขั้น 10, เมื่อโจมตีทางเวทย์ มีโอกาสที่ Variable Cast Time -50% เป็นเวลา 5 วินาที\nเมื่อทำสวมใส่กับ Survivor\u0027s Orb\nเพิ่ม VIT +4 ลด Variable Cast Time ลง 6%\nเพิ่มดาเมจเวทย์มนต์ธาตุ [Earth] และ [Wind] ที่ทำต่อเป้าหมายเพิ่มขึ้น 20%\nลดดาเมจที่ได้รับจาก [Demi-Human] เบาลง 4%\nเมื่อ Survivor\u0027s Circlet อัพเกรดขั้น 7 ขึ้นไป\nเพิ่ม VIT +4 ลด Variable Cast Time ลง 6%\nลดดาเมจที่ได้รับจาก [Demi-Human] เบาลง 4%\nเมื่อ Survivor\u0027s Circlet อัพเกรดขั้น 9 ขึ้นไป\nเพิ่ม VIT +4 ลด Variable Cast Time ลง 6%\nลดดาเมจที่ได้รับจาก [Demi-Human] เบาลง 4%\nประเภท : ^777777Headgear^000000 พลังป้องกัน : ^77777710^000000\nตำแหน่ง : ^777777Upper^000000 น้ำหนัก : ^77777750^000000\nเลเวลที่ต้องการ : ^77777750^000000\nอาชีพที่ใส่ได้ : ^777777ทุกอาชีพ^000000",
+                  "slots":  1,
+                  "itemTypeId":  2,
+                  "itemSubTypeId":  512,
+                  "itemLevel":  null,
+                  "attack":  null,
+                  "defense":  10,
+                  "weight":  50,
+                  "requiredLevel":  50,
+                  "location":  null,
+                  "compositionPos":  null,
+                  "usableClass":  [
+                                      "all"
+                                  ],
+                  "script":  {
+                                 "int":  [
+                                             "3",
+                                             "2---1",
+                                             "LEVEL[130]2---1"
+                                         ],
+                                 "matkPercent":  [
+                                                     "4"
+                                                 ],
+                                 "matk":  [
+                                              "EQUIP[Survivor\u0027s Rod]REFINE[weapon==1]---10"
+                                          ],
+                                 "vit":  [
+                                             "EQUIP[Survivor\u0027s Rod]4",
+                                             "EQUIP[Survivor\u0027s Rod]7===4",
+                                             "EQUIP[Survivor\u0027s Rod]9===4"
+                                         ],
+                                 "vct":  [
+                                             "EQUIP[Survivor\u0027s Rod]6",
+                                             "EQUIP[Survivor\u0027s Rod]7===6",
+                                             "EQUIP[Survivor\u0027s Rod]9===6"
+                                         ],
+                                 "m_my_element_earth":  [
+                                                            "EQUIP[Survivor\u0027s Rod]20"
+                                                        ],
+                                 "m_my_element_wind":  [
+                                                           "EQUIP[Survivor\u0027s Rod]20"
+                                                       ],
+                                 "chance__vct":  [
+                                                     "EQUIP[Survivor\u0027s Rod]10===50"
+                                                 ]
+                             }
+              },
+    "22257":  {
+                  "id":  22257,
+                  "aegisName":  "CUSTOM_Racing_Shoes",
+                  "name":  "Racing Shoes [1]",
+                  "unidName":  "Racing Shoes",
+                  "resName":  "축구화",
+                  "description":  "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้^000000\nรองเท้าสำหรับนักวิ่ง\n\nASPD +10%\nเมื่ออัพเกรดตั้งแต่ 10 ขึ้นไป ลดระยะเวลาร่ายแบบคงที่ 0.3 วินาที\nเมื่ออัพเกรดตั้งแต่ 12 ขึ้นไป ลดระยะเวลาร่ายแบบคงที่ 0.2 วินาที\n\nเมื่อสวมใส่กับ Racing Cap,\nเมื่อค่าอัพเกรดรวมกันตั้งแต่ 21 ขึ้นไป จะได้รับความสามารถดังนี้\n\n- Racing Cap(Mechanic)\nเมื่อโจมตีทางกายภาพทั่วไป มีโอกาส 12% ที่จะใช้สกิล Power Swing Lv. 10 โดยอัตโนมัติ\n\n- Racing Cap(Geneticist)\nเพิ่ม Damage สกิล Cart Tornado 30%\nลด Cooldown สกิล Cart Tornado 0.3 วินาที\n\n- Racing Cap(Guillotine Cross)\nเมื่อโจมตีทางกายภาพทั่วไป มีโอกาส 1.5% ที่จะได้รับผลของ Turisus Runestone เป็นเวลา 10 วินาที\n\n- Racing Cap(Shadow Chaser)\nMATK +100, เมื่อโจมตีทางกายภาพทั่วไป มีโอกาส 5%\nที่จะใช้สกิล Meteor Storm และ Lord of Vermilion Lv. 5 โดยอัตโนมัติ\n\n- Racing Cap(Warlock)\nลดระยะเวลาร่ายแบบแปรผันสกิล Mystical Amplification 50%\nเมื่อใช้สกิล Mystical Amplification, \nเพิ่ม Damage สกิล Tetra Vortex 15% เป็นเวลา 5 วินาที\n\n- Racing Cap(Sorcerer)\nเพิ่ม Damage สกิล Cold Bolt 50%\nเมื่อโจมตีทั่วไป มีโอกาสที่จะเพิ่ม Damage สกิลประเภท Bolt ทั้งหมด 100% เป็นเวลา 10 วินาที\n\n- Racing Cap(Rune Knight)\nเมื่อโจมตีทั่วไป มีโอกาส 5% ที่จะใช้สกิล Sonic Wave Lv. 5\n\n- Racing Cap(Royal Guard)\nลด Cooldown สกิล Shield Press 0.5 วินาที\n\n- Racing Cap(Arch Bishop)\nเมื่อโจมตีทั่วไป มีโอกาส 1.5% ที่จะเพิ่ม Damage สกิล Adoramus 100% เป็นเวลา 5 วินาที\n\n- Racing Cap(Sura)\nเมื่อใช้สกิล Knuckle Arrow มีโอกาส 3% ที่จะเพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ประเภท Boss 25% เป็นเวลา 10 วินาที\nลด Delay หลังใช้สกิล 10%\n\n- Racing Cap(Ranger)\nลด Cooldown สกิล Aimed Bolt 0.5 วินาที\nเพิ่ม Damage สกิล Aimed Bolt 15%\n\n- Racing Cap(Minstrel) \u0026 Racing Cap(Wanderer)\nเมื่อโจมตีทั่วไป มีโอกาส 1.5% ที่ ATK/MATK +200 เป็นเวลา 10 วินาที \n\n- Racing Cap(Gunslinger)\nเมื่อใช้สกิล Shatter Storm เพิ่ม Damage สกิล Vanishing Buster 30% เป็นเวลา 10 วินาที\n\n- Racing Cap(Ninja)\nลด Cooldown สกิล Swirling Petal 0.5 วินาที\n\n- Racing Cap(Super Novice)\nสามารถใช้สกิล Enchant Deadly Poison Lv. 5 ได้\n\n- Racing Cap(Summoner)\nลด Cooldown สกิล Catnip Meteor และ Lunatic Carrot Beat 1 วินาที\n\n- Racing Cap(Star Gladiator)\nCRI +15\nเมื่อใช้สกิล Seven Wind, All Status +20 เป็นเวลา 15 วินาที\n\n- Racing Cap(Soul Linker)\nลดระยะเวลาร่ายแบบแปรผัน 10%\nเมื่อใช้สกิล Seven Wind เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 30% เป็นเวลา 15 วินาที\nประเภท : ^777777Shoes^000000  พลังป้องกัน : ^77777710^000000\nน้ำหนัก : ^77777740^000000\nเลเวลที่ต้องการ : ^777777100^000000\nอาชีพที่ใส่ได้ : ^777777ทุกอาชีพ^000000",
+                  "slots":  1,
+                  "itemTypeId":  2,
+                  "itemSubTypeId":  516,
+                  "itemLevel":  null,
+                  "attack":  null,
+                  "defense":  10,
+                  "weight":  40,
+                  "requiredLevel":  100,
+                  "location":  null,
+                  "compositionPos":  null,
+                  "script":  {
+                                 "aspdPercent":  [
+                                                     "10"
+                                                 ],
+                                 "fct":  [
+                                             "10===0.3",
+                                             "12===0.2"
+                                         ],
+                                 "Cart Tornado":  [
+                                                      "EQUIP[Racing Cap(Genetic)]REFINE[headUpper,boot==21]===30"
+                                                  ],
+                                 "cd__Cart Tornado":  [
+                                                          "EQUIP[Racing Cap(Genetic)]REFINE[headUpper,boot==21]===0.3"
+                                                      ],
+                                 "matk":  [
+                                              "EQUIP[Racing Cap(Shadow Chaser)]REFINE[headUpper,boot==21]===100"
+                                          ],
+                                 "vct__Mystical Amplification":  [
+                                                                     "EQUIP[Racing Cap(Warlock)]REFINE[headUpper,boot==21]50"
+                                                                 ],
+                                 "Tetra Vortex":  [
+                                                      "EQUIP[Racing Cap(Warlock)]REFINE[headUpper,boot==21]15"
+                                                  ],
+                                 "Cold Bolt":  [
+                                                   "EQUIP[Racing Cap(Sorcerer)]REFINE[headUpper,boot==21]50"
+                                               ],
+                                 "cd__Shield Press":  [
+                                                          "EQUIP[Racing Cap(Royal Guard)]REFINE[headUpper,boot==21]0.5"
+                                                      ],
+                                 "acd":  [
+                                             "EQUIP[Racing Cap(Sura)]REFINE[headUpper,boot==21]10"
+                                         ],
+                                 "cd__Aimed Bolt":  [
+                                                        "EQUIP[Racing Cap(Ranger)]REFINE[headUpper,boot==21]0.5"
+                                                    ],
+                                 "Aimed Bolt":  [
+                                                    "EQUIP[Racing Cap(Ranger)]REFINE[headUpper,boot==21]15"
+                                                ],
+                                 "Vanishing Buster":  [
+                                                          "EQUIP[Racing Cap(Gunslinger)]REFINE[headUpper,boot==21]ACTIVE_SKILL[Shatter Storm]===30"
+                                                      ],
+                                 "cd__Swirling Petal":  [
+                                                            "EQUIP[Racing Cap(Ninja)]REFINE[headUpper,boot==21]0.5"
+                                                        ],
+                                 "cd__Catnip Meteor":  [
+                                                           "EQUIP[Racing Cap(Summoner)]REFINE[headUpper,boot==21]1"
+                                                       ],
+                                 "cd__Lunatic Carrot Beat":  [
+                                                                 "EQUIP[Racing Cap(Summoner)]REFINE[headUpper,boot==21]1"
+                                                             ],
+                                 "cri":  [
+                                             "EQUIP[Racing Cap(Star Gladiator)]REFINE[headUpper,boot==21]15"
+                                         ],
+                                 "allStatus":  [
+                                                   "EQUIP[Racing Cap(Star Gladiator)]REFINE[headUpper,boot==21]ACTIVE_SKILL[Seven Wind]===20"
+                                               ],
+                                 "vct":  [
+                                             "EQUIP[Racing Cap(Soul Linker)]REFINE[headUpper,boot==21]10"
+                                         ],
+                                 "m_my_element_all":  [
+                                                          "EQUIP[Racing Cap(Soul Linker)]REFINE[headUpper,boot==21]ACTIVE_SKILL[Seven Wind]===30"
+                                                      ],
+                                 "chance__Adoramus":  [
+                                                          "EQUIP[Racing Cap(Arch Bishop)]REFINE[headUpper,boot==21]===100"
+                                                      ],
+                                 "chance__p_class_boss":  [
+                                                              "EQUIP[Racing Cap(Sura)]REFINE[headUpper,boot==21]===25"
+                                                          ],
+                                 "chance__atk":  [
+                                                     "EQUIP[Racing Cap(Minstrel)||Racing Cap(Wanderer)]REFINE[headUpper,boot==21]===200"
+                                                 ],
+                                 "chance__matk":  [
+                                                      "EQUIP[Racing Cap(Minstrel)||Racing Cap(Wanderer)]REFINE[headUpper,boot==21]===200"
+                                                  ]
+                             },
+                  "usableClass":  [
+                                      "all"
+                                  ]
+              },
+    "31026":  {
+                  "id":  31026,
+                  "aegisName":  "As_Ragged_Golem_Card",
+                  "name":  "Stefan.J.E.Wolf Card",
+                  "unidName":  "Stefan.J.E.Wolf Card",
+                  "resName":  "이름없는카드",
+                  "description":  "เมื่อโจมตีกายภาพ จะมีโอกาส FLEE +200 เป็นเวลา 10 วินาที \nเมื่อโจมตีเวทมนตร์ จะมีโอกาสเพิ่มความเร็วเคลื่อนที่เป็นเวลา 10 วินาที \nมีโอกาสเปิดใช้งาน Auto Spell Fire Walk Lv.5 เมื่อได้รับการโจมตีทางกายภาพ\nมีโอกาสเปิดใช้งาน Auto Spell Electric Walk Lv.5 เมื่อได้รับการโจมตีเวทมนตร์\nASPD +1 เมื่อติดตั้งร่วมกับ Immortal Bloody Knight Card\nการร่ายแบบผันแปร -10% เมื่อติดตั้งร่วมกับ Immortal Wind Ghost Card\nประเภท : ^777777Card^000000\nติดตั้ง : ^777777Shoes^000000\nน้ำหนัก : ^7777771^000000",
+                  "slots":  0,
+                  "itemTypeId":  6,
+                  "itemSubTypeId":  0,
+                  "itemLevel":  null,
+                  "attack":  null,
+                  "defense":  null,
+                  "weight":  1,
+                  "requiredLevel":  null,
+                  "location":  null,
+                  "compositionPos":  64,
+                  "cardPrefix":  "Auto magic",
+                  "script":  {
+                                 "aspd":  [
+                                              "EQUIP[Immortal Bloody Knight Card]1"
+                                          ],
+                                 "vct":  [
+                                             "EQUIP[Immortal Wind Ghost Card]10"
+                                         ],
+                                 "chance__flee":  [
+                                                      "200"
+                                                  ]
+                             }
+              },
+    "32301":  {
+                  "id":  32301,
+                  "aegisName":  "Gold_Lux_IL",
+                  "name":  "Illusion Gold Lux [2]",
+                  "unidName":  "Pistol",
+                  "resName":  "Gold_Lux_IL",
+                  "description":  "ปืกพกที่สะดุดตาเพราะแสงสีทอง เน้นสวยงามแต่ไม่เน้นใช้งาน ถ้าพกติดตัวไปมาจะต้องเป็นที่จับจ้องอย่างแน่นอน \nHIT +10\nทุก ๆ การอัพเกรด 2 ขั้น เพิ่ม Damage ทางกายภาพระยะไกล 3%\nเมื่ออัพเกรดถึงขั้น 7 เพิ่ม Damage สกิล Desperado 40%\nเมื่ออัพเกรดถึงขั้น 9 ลด Cooldown สกิล Hot Barrel 5 วินาที\nเมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damage สกิล Fire Dance 30%\n^ffffff_^000000\nเมื่อสวมใส่ร่วมกับ Illusion Hot-blooded Headband, ATK +30\nเมื่อ Illusion Gold Lux และ Illusion Hot-blooded Headband อัพเกรดตั้งแต่ 7 ขึ้นไป ATK +5%\nเมื่อค่าอัพเกรดรวมกันตั้งแต่ 18 ขึ้นไป ลด Damage ที่ได้รับจากศัตรูขนาดเล็ก, กลาง 20%\nเมื่อค่าอัพเกรดรวมกันตั้งแต่ 22 ขึ้นไป เมื่อใช้สกิล Fire Dance มีโอกาสที่ ATK +100, เพิ่ม Damage ทางกายภาพระยะไกล 15% เป็นเวลา 10 วินาที\n^ffffff_^000000\nประเภท : ^777777Revolver^000000 พลังโจมตี : ^777777160^000000\nน้ำหนัก : ^777777180^000000\nเลเวลของอาวุธ : ^7777774^000000\nเลเวลที่ต้องการ : ^777777120^000000\nอาชีพที่ใส่ได้ : ^777777Gunslinger Cls^000000",
+                  "slots":  2,
+                  "itemTypeId":  1,
+                  "itemSubTypeId":  273,
+                  "itemLevel":  4,
+                  "attack":  160,
+                  "defense":  null,
+                  "weight":  180,
+                  "requiredLevel":  120,
+                  "location":  null,
+                  "compositionPos":  null,
+                  "usableClass":  [
+                                      "Gunslinger"
+                                  ],
+                  "script":  {
+                                 "hit":  [
+                                             "10"
+                                         ],
+                                 "range":  [
+                                               "2---3"
+                                           ],
+                                 "Desperado":  [
+                                                   "7===40"
+                                               ],
+                                 "cd__Hot Barrel":  [
+                                                        "9===5"
+                                                    ],
+                                 "Fire Dance":  [
+                                                    "11===30"
+                                                ],
+                                 "atk":  [
+                                             "EQUIP[Illusion Hot-blooded Headband]===30"
+                                         ],
+                                 "atkPercent":  [
+                                                    "EQUIP[Illusion Hot-blooded Headband]REFINE[weapon==7]REFINE[headUpper==7]5"
+                                                ],
+                                 "chance__atk":  [
+                                                     "EQUIP[Illusion Hot-blooded Headband]REFINE[weapon,headUpper==22]===100"
+                                                 ],
+                                 "chance__range":  [
+                                                       "EQUIP[Illusion Hot-blooded Headband]REFINE[weapon,headUpper==22]===15"
+                                                   ]
+                             }
+              },
+    "450179":  {
+                   "id":  450179,
+                   "aegisName":  "Celine_Dress",
+                   "name":  "Celine\u0027s Dress [1]",
+                   "unidName":  "Cotton Shirt",
+                   "resName":  "Bloody_Dress",
+                   "description":  "ชุดเดรสที่แม่มด Celine เคยสวมใส่\nมีรอยคราบเลือดที่ดูเหมือนจะติดมานานมากแล้ว\n \nMATK +50\nเมื่ออัพเกรดถึงขั้น 7 ลดระยะเวลาร่ายแบบแปรผัน 10%\nเมื่ออัพเกรดถึงขั้น 9 เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 10%\nเมื่ออัพเกรดถึงขั้น 11 ลด Delay หลังใช้สกิล 10%\nเมื่ออัพเกรดถึงขั้น 12 ลด Delay หลังใช้สกิลลงอีก 5%\n \nเมื่อสวมใส่ร่วมกับ Evilspirit Gloves,\nMATK +10%, เพิ่มโอกาสที่จะ Perfect Hit 10%, เพิ่ม Damage ทางเวทมนตร์ต่อศัตรูทุกขนาด 15%\nเมื่อโจมตีทางกายภาพ มีโอกาสที่จะเพิ่ม Damage ทางเวทมนตร์ต่อมอนสเตอร์ทุกเผ่ายกเว้น Player 15% เป็นเวลา 10 วินาที\n \nเมื่อสวมใส่ร่วมกับ Celine\u0027s Ribbon,\nเพิ่ม Damage ทางเวทมนตร์ธาตุ Holy, Shadow, Poison, Ghost % เท่ากับค่าอัพเกรดรวมกันของ Celine\u0027s Ribbon และ Celine\u0027s Dress\nเมื่อค่าอัพเกรดรวมกันตั้งแต่ 19 ขึ้นไป MATK +15%\nเมื่อค่าอัพเกรดรวมกันตั้งแต่ 23 ขึ้นไป เพิ่ม Damage ทางเวทมนตร์ต่อศัตรูทุกธาตุ 20%\n \nเมื่อสวมใส่ร่วมกับ Celine\u0027s Brooch K หรือ [Not For Sale] Celine\u0027s Brooch K,\nทุก ๆ การอัพเกรด 1 ขั้นของ Celine\u0027s Dress, MATK +10\nเมื่ออัพเกรด Celine\u0027s Dress ถึงขั้น 9 ลดระยะเวลาร่ายแบบแปรผัน 5%\nเมื่ออัพเกรด Celine\u0027s Dress ถึงขั้น 11 เพิ่ม Damage ทางเวทมนตร์ธาตุ Water, Wind, Earth, Fire, Neutral 10%\nเมื่ออัพเกรด Celine\u0027s Dress ถึงขั้น 13 เกราะจะไม่ถูกทำลาย\nประเภท : ^777777Armor^000000  พลังป้องกัน : ^77777740^000000\nน้ำหนัก : ^77777750^000000\nเลเวลที่ต้องการ : ^777777130^000000\nอาชีพที่ใส่ได้ : ^777777ทุกอาชีพ^000000",
+                   "slots":  1,
+                   "itemTypeId":  2,
+                   "itemSubTypeId":  513,
+                   "itemLevel":  null,
+                   "attack":  null,
+                   "defense":  40,
+                   "weight":  50,
+                   "requiredLevel":  130,
+                   "location":  null,
+                   "compositionPos":  null,
+                   "usableClass":  [
+                                       "all"
+                                   ],
+                   "script":  {
+                                  "matk":  [
+                                               "50",
+                                               "EQUIP[Celine\u0027s Brooch K]1---10"
+                                           ],
+                                  "vct":  [
+                                              "7===10",
+                                              "EQUIP[Celine\u0027s Brooch K]9===5"
+                                          ],
+                                  "m_my_element_all":  [
+                                                           "9===10"
+                                                       ],
+                                  "acd":  [
+                                              "11===10",
+                                              "12===5"
+                                          ],
+                                  "matkPercent":  [
+                                                      "EQUIP[Evilspirit Gloves]10",
+                                                      "EQUIP[Celine\u0027s Ribbon]REFINE[headUpper,armor==19]===15"
+                                                  ],
+                                  "perfectHit":  [
+                                                     "EQUIP[Evilspirit Gloves]10"
+                                                 ],
+                                  "m_size_all":  [
+                                                     "EQUIP[Evilspirit Gloves]15"
+                                                 ],
+                                  "m_element_all":  [
+                                                        "EQUIP[Celine\u0027s Ribbon]REFINE[headUpper,armor==23]===20"
+                                                    ],
+                                  "m_my_element_holy":  [
+                                                            "EQUIP[Celine\u0027s Ribbon]REFINE[headUpper,armor==1]---1"
+                                                        ],
+                                  "m_my_element_dark":  [
+                                                            "EQUIP[Celine\u0027s Ribbon]REFINE[headUpper,armor==1]---1"
+                                                        ],
+                                  "m_my_element_poison":  [
+                                                              "EQUIP[Celine\u0027s Ribbon]REFINE[headUpper,armor==1]---1"
+                                                          ],
+                                  "m_my_element_ghost":  [
+                                                             "EQUIP[Celine\u0027s Ribbon]REFINE[headUpper,armor==1]---1"
+                                                         ],
+                                  "m_my_element_water":  [
+                                                             "EQUIP[Celine\u0027s Brooch K]11===10"
+                                                         ],
+                                  "m_my_element_wind":  [
+                                                            "EQUIP[Celine\u0027s Brooch K]11===10"
+                                                        ],
+                                  "m_my_element_earth":  [
+                                                             "EQUIP[Celine\u0027s Brooch K]11===10"
+                                                         ],
+                                  "m_my_element_fire":  [
+                                                            "EQUIP[Celine\u0027s Brooch K]11===10"
+                                                        ],
+                                  "m_my_element_neutral":  [
+                                                               "EQUIP[Celine\u0027s Brooch K]11===10"
+                                                           ],
+                                  "chance__m_race_all":  [
+                                                             "EQUIP[Evilspirit Gloves]===15"
+                                                         ]
                               }
                }
 }
